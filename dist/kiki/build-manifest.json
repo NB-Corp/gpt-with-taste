@@ -27,7 +27,8 @@
         }
       },
       "mainFields": {
-        "tool.agent-send.guidance": "recipe/sol/agent-send-guidance.md"
+        "tool.agent-send.guidance": "recipe/sol/agent-send-guidance.md",
+        "tool.thread-send.guidance": "recipe/sol/thread-send-guidance.md"
       }
     }
   },

@@ -32,9 +32,9 @@ The Sol entry under `compatibility.kiki.packages` selects `recipe/sol/` through 
 
 - `textOverrides.main` replaces the named level-two section with `main-collaboration.md`. The compiler requires exactly one matching heading and preserves the rest of Main.
 - `textOverrides.agentSteer` selects `agent-steer.md` for both agent and task input. It is emitted inline in `sol.toml`, leaving the shared Astra Steer and managed export filenames intact.
-- `mainFields` maps registered Kiki prompt-field ids to Markdown authors. `agent-send-guidance.md` becomes the string value of `tool.agent-send.guidance` in `[prompts.main.fields]`.
+- `mainFields` maps registered Kiki prompt-field ids to Markdown authors. `agent-send-guidance.md` and `thread-send-guidance.md` become the string values of `tool.agent-send.guidance` and `tool.thread-send.guidance` in `[prompts.main.fields]`.
 
-`thread-send-guidance.md` is a candidate until the target Kiki runtime registers `tool.thread-send.guidance`. Add it to `mainFields` only after that field is available. This selection changes Sol's Main branch; Sub, Independent, Astra, the general Kiki bundle, and other harnesses retain their base instructions.
+Install this Sol package on a Kiki build that registers `tool.thread-send.guidance`; older builds reject the unknown field. This selection changes Sol's Main branch; Sub, Independent, Astra, the general Kiki bundle, and other harnesses retain their base instructions.
 
 ## Build one target
 

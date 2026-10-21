@@ -177,7 +177,11 @@ test('Sol selects its Main section, inline agent/task Steer and main-only guidan
     main: {file: 'recipe/sol/main-collaboration.md', section: 'Collaborate around real dependencies'},
     agentSteer: {file: 'recipe/sol/agent-steer.md'},
   });
-  assert.equal(provenance.mainFields['tool.agent-send.guidance'], 'recipe/sol/agent-send-guidance.md');
+  assert.deepEqual(Object.keys(sol.mainFields), ['tool.agent-send.guidance', 'tool.thread-send.guidance']);
+  assert.deepEqual(provenance.mainFields, {
+    'tool.agent-send.guidance': 'recipe/sol/agent-send-guidance.md',
+    'tool.thread-send.guidance': 'recipe/sol/thread-send-guidance.md',
+  });
   for (const pack of meta.compatibility.kiki.packages) {
     delete pack.textOverrides;
     delete pack.mainFields;
@@ -192,7 +196,7 @@ test('Sol selects its Main section, inline agent/task Steer and main-only guidan
 
 test('Sol author edits stay package-local and selected harnesses do not load Sol sources', async t => {
   const root = await fixture(t), before = await compile(root);
-  for (const file of ['main-collaboration.md', 'agent-steer.md', 'agent-send-guidance.md'])
+  for (const file of ['main-collaboration.md', 'agent-steer.md', 'agent-send-guidance.md', 'thread-send-guidance.md'])
     await fs.appendFile(path.join(root, 'recipe/sol', file), '\nSOL LOCAL CHANGE\n');
   const after = await compile(root);
   const changed = [...after.keys()].filter(file => after.get(file).toString() !== before.get(file).toString());

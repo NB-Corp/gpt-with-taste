@@ -23,6 +23,7 @@ steering_interval_steps = 0
 
 [prompts.main.fields]
 "tool.agent-send.guidance" = "Give this child the useful input, decision, or correction needed for its assignment, or carry out the exchange the user requested. Understand the result and judge what its evidence establishes before choosing a follow-up. Adopt supported, sufficient findings; request missing evidence or return needed repairs to the owner. Hand ready work directly to its consumer. Send necessary changes and corrections promptly; leave ordinary local choices to the owner. When the recipient has what it needs, continue your own work.\n"
+"tool.thread-send.guidance" = "Treat the receiving thread as a colleague with its own goals and authority. Share useful input, decisions, evidence, or a ready artifact; resolve a real dependency or participate in the discussion or conversation the user requested. Give the context the recipient needs, send necessary corrections promptly, and leave local choices to its owner. Keep unrelated progress in your own record and let a sufficient acknowledgment close the exchange.\n"
 
 [prompts.main.steering_sources.agent]
 mode = "custom"

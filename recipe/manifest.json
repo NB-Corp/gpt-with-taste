@@ -28,7 +28,8 @@
             "agentSteer": {"file": "sol/agent-steer.md"}
           },
           "mainFields": {
-            "tool.agent-send.guidance": "sol/agent-send-guidance.md"
+            "tool.agent-send.guidance": "sol/agent-send-guidance.md",
+            "tool.thread-send.guidance": "sol/thread-send-guidance.md"
           }
         },
         {
