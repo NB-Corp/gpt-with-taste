@@ -13,21 +13,52 @@ function relativePath(value) {
     !value.split('/').some(part => part === '' || part === '.' || part === '..');
 }
 
-export async function loadRecipe(root) {
+function replaceSection(text, section, replacement, source) {
+  const headings = [...text.matchAll(/^## ([^\r\n]+)\r?$/gm)];
+  const matches = headings.filter(match => match[1] === section);
+  if (matches.length !== 1) throw new Error(`${source}: expected one Main section "${section}"`);
+  if (replacement.split(/\r?\n/, 1)[0] !== `## ${section}`)
+    throw new Error(`${source}: replacement must start with "## ${section}"`);
+  const start = matches[0].index, end = headings[headings.indexOf(matches[0]) + 1]?.index ?? text.length;
+  const separator = replacement.endsWith('\n\n') ? '' : replacement.endsWith('\n') ? '\n' : '\n\n';
+  return text.slice(0, start) + replacement + separator + text.slice(end);
+}
+
+export async function loadRecipe(root, targets = TARGETS) {
   const meta = JSON.parse(await fs.readFile(path.join(root, 'recipe/manifest.json'), 'utf8'));
   if (meta.schemaVersion !== 1 || !meta.id || !meta.name || !meta.version)
     throw new Error('recipe/manifest.json requires schemaVersion 1, id, name and version');
+  const readAuthor = async file => {
+    if (!relativePath(file) || !file.endsWith('.md')) throw new Error(`Invalid author Markdown path: ${file}`);
+    const source = `recipe/${file}`, text = await fs.readFile(path.join(root, source), 'utf8');
+    if (!text.trim()) throw new Error(`Empty author source: ${source}`);
+    return text;
+  };
   if (!meta.texts || Object.keys(meta.texts).length !== TEXT_KEYS.length ||
       TEXT_KEYS.some(key => !relativePath(meta.texts[key]) || !meta.texts[key].endsWith('.md')))
     throw new Error(`recipe/manifest.json texts must name Markdown files for ${TEXT_KEYS.join(', ')}`);
   const texts = {};
-  for (const key of TEXT_KEYS) {
-    const source = `recipe/${meta.texts[key]}`;
-    const text = await fs.readFile(path.join(root, source), 'utf8');
-    if (!text.trim()) throw new Error(`Empty author source: ${source}`);
-    texts[key] = text;
+  for (const key of TEXT_KEYS) texts[key] = await readAuthor(meta.texts[key]);
+  const kikiPackages = [];
+  if (targets.includes('kiki')) for (const pack of meta.compatibility.kiki.packages) {
+    const selected = {...texts}, sources = {textOverrides: {}, mainFields: {}}, mainFields = {};
+    for (const [key, override] of Object.entries(pack.textOverrides ?? {})) {
+      if (!['main', 'agentSteer'].includes(key) || !override ||
+          Object.keys(override).some(key => !['file', 'section'].includes(key)) ||
+          (override.section !== undefined && (key !== 'main' || typeof override.section !== 'string' || !override.section)))
+        throw new Error(`${pack.file}: invalid text override ${key}`);
+      const text = await readAuthor(override.file);
+      selected[key] = override.section
+        ? replaceSection(texts[key], override.section, text, `recipe/${override.file}`) : text;
+      sources.textOverrides[key] = {...override, file: `recipe/${override.file}`};
+    }
+    for (const [field, file] of Object.entries(pack.mainFields ?? {})) {
+      mainFields[field] = await readAuthor(file);
+      sources.mainFields[field] = `recipe/${file}`;
+    }
+    kikiPackages.push({pack, texts: selected, mainFields, sources});
   }
-  return {meta, texts};
+  return {meta, texts, kikiPackages};
 }
 
 export function markdown(meta, texts, target, key) {
@@ -38,7 +69,7 @@ export function markdown(meta, texts, target, key) {
 export async function compile(root, targets = TARGETS) {
   if (!Array.isArray(targets) || !targets.length) throw new Error('Select at least one build target');
   for (const target of targets) if (!TARGETS.includes(target)) throw new Error(`Unknown build target: ${target}`);
-  const recipe = await loadRecipe(root);
+  const recipe = await loadRecipe(root, targets);
   const outputs = new Map();
   for (const target of [...new Set(targets)].sort()) {
     const adapter = `adapters/${target}/build.mjs`;
@@ -67,6 +98,9 @@ export async function compile(root, targets = TARGETS) {
       target,
       adapter,
       sources: Object.fromEntries(TEXT_KEYS.map(key => [key, `recipe/${recipe.meta.texts[key]}`])),
+      ...(target === 'kiki' ? {packages: Object.fromEntries(recipe.kikiPackages
+        .filter(({pack}) => pack.textOverrides || pack.mainFields)
+        .map(({pack, sources}) => [`sol-astra/${pack.file}`, sources]))} : {}),
       files: [...filesForTarget, manifestPath].sort(),
     }));
   }

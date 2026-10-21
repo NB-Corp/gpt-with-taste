@@ -46,7 +46,9 @@ Kiki continues to supply the selected role, explicit persona, environment, proje
 
 ## Existing Sol/Astra installations
 
-`dist/kiki/sol-astra/` preserves the earlier Sol and Astra package IDs, version `1.0.7`, filenames, and four-alias map. Both packages are generated from the same English author sources as the other harnesses. Use this compatibility export when updating an existing installation that tracks those manifests.
+`dist/kiki/sol-astra/` preserves the earlier Sol and Astra package IDs, version `1.0.7`, filenames, and four-alias map. Use this compatibility export when updating an existing installation that tracks those manifests.
+
+Sol's Main branch selects focused communication instructions from `recipe/sol/`: a replacement collaboration section, a shared agent/task input Steer, and AgentSend guidance under `[prompts.main.fields]`. It teaches useful input and decisions, timely corrections, direct delivery to consumers, and colleague-style thread and room exchanges. The Steer is inline in `sol.toml`; `sol-astra-main-agent-steering.md` remains Astra's base Steer. Sol's Sub and Independent branches, Astra, the general Kiki bundle, and other harnesses keep their base text. See [authoring](../authoring.md#sol-communication-instructions) for these selections.
 
 The local Kiki operations repository can regenerate its managed export with:
 

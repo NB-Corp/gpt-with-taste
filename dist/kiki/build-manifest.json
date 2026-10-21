@@ -15,6 +15,22 @@
     "subSteer": "recipe/sub-steer.md",
     "agentSteer": "recipe/agent-steer.md"
   },
+  "packages": {
+    "sol-astra/sol.toml": {
+      "textOverrides": {
+        "main": {
+          "file": "recipe/sol/main-collaboration.md",
+          "section": "Collaborate around real dependencies"
+        },
+        "agentSteer": {
+          "file": "recipe/sol/agent-steer.md"
+        }
+      },
+      "mainFields": {
+        "tool.agent-send.guidance": "recipe/sol/agent-send-guidance.md"
+      }
+    }
+  },
   "files": [
     "dist/kiki/agent-steer.md",
     "dist/kiki/build-manifest.json",

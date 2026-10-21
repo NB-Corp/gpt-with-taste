@@ -1,6 +1,6 @@
 # Change the recipe once
 
-Edit `recipe/`, then build. Every harness receives the same behavior through its own prompt and event interfaces.
+Edit `recipe/`, then build. Harnesses share six base instructions through their native prompt and event interfaces. A package can select a focused author override without changing the other exports.
 
 ```sh
 node scripts/build.mjs
@@ -26,6 +26,16 @@ Edit a source where its responsibility lives. Keep revisions integrated into the
 
 The package version lives in the recipe manifest. Its Kiki compatibility metadata retains the previous Sol/Astra package IDs, version, and exact four-alias map. Revisions can change without a version bump during refinement.
 
+### Sol communication instructions
+
+The Sol entry under `compatibility.kiki.packages` selects `recipe/sol/` through the same loader:
+
+- `textOverrides.main` replaces the named level-two section with `main-collaboration.md`. The compiler requires exactly one matching heading and preserves the rest of Main.
+- `textOverrides.agentSteer` selects `agent-steer.md` for both agent and task input. It is emitted inline in `sol.toml`, leaving the shared Astra Steer and managed export filenames intact.
+- `mainFields` maps registered Kiki prompt-field ids to Markdown authors. `agent-send-guidance.md` becomes the string value of `tool.agent-send.guidance` in `[prompts.main.fields]`.
+
+`thread-send-guidance.md` is a candidate until the target Kiki runtime registers `tool.thread-send.guidance`. Add it to `mainFields` only after that field is available. This selection changes Sol's Main branch; Sub, Independent, Astra, the general Kiki bundle, and other harnesses retain their base instructions.
+
 ## Build one target
 
 ```sh
@@ -35,7 +45,7 @@ node scripts/build.mjs --target claude --check
 
 Repeat `--target` to select several. A targeted build loads only those adapters. `--check` compares expected bytes with the explicit output list and reports stale or missing artifacts without writing.
 
-Model-facing Markdown and text resources preserve the behavior source verbatim. Author paths, source versions, generator names, and rebuild instructions belong in sidecar metadata, separate from prompt bodies and callback context. Each `dist/<harness>/build-manifest.json` records the author paths, adapter, source version, and generated files; adapter-specific `PROVENANCE.md` files retain transport attribution. For the managed Kiki operations checkout, its `build-sol-astra.mjs` bridge checks this same compiler output before mirroring the compatibility files.
+Standalone Markdown and text resources preserve their behavior authors verbatim; a selected section replacement composes Main in place. TOML inline text decodes to the exact selected author text. Author paths, source versions, generator names, and rebuild instructions belong in sidecar metadata, separate from prompt bodies and callback context. Each `dist/<harness>/build-manifest.json` records the base author paths, adapter, source version, and generated files; its Kiki `packages` table also records package-specific selections. Adapter-specific `PROVENANCE.md` files retain transport attribution. For the managed Kiki operations checkout, its `build-sol-astra.mjs` bridge checks this same compiler output before mirroring the compatibility files.
 
 ## Add a harness
 

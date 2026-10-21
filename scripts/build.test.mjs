@@ -132,9 +132,10 @@ test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legac
     for (const source of ['agent', 'task']) {
       const steer = section(text, `prompts.main.steering_sources.${source}`);
       assert.match(steer, /^mode = "custom"/);
-      const match = steer.match(/custom = \{ steering = \{ file = "([^"]+)" \}/);
+      const match = steer.match(/custom = \{ steering = \{ (file|text) = ("(?:\\.|[^"\\])*") \}/);
       assert.ok(match);
-      assert.match(content(files, `${base}/${match[1]}`), /Reconcile this message or task result/);
+      const body = match[1] === 'file' ? content(files, `${base}/${JSON.parse(match[2])}`) : JSON.parse(match[2]);
+      assert.match(body, /(?:Reconcile|Understand) this message or task result/);
       assert.match(steer, /steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0/);
       assert.match(section(text, `prompts.independent.steering_sources.${source}`), /^mode = "off"/);
     }
@@ -151,6 +152,77 @@ test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legac
   }});
   assert.match(content(files, 'dist/kiki/sol-astra/sol.toml'), /id = "gpt-6.1-sol-behavior"\nname = "GPT-6.1 Sol — 工作方式"/);
   assert.match(content(files, 'dist/kiki/sol-astra/astra.toml'), /id = "gpt-6-astra-behavior"\nname = "GPT-6 Astra — 工作方式"/);
+});
+
+test('Sol selects its Main section, inline agent/task Steer and main-only guidance without changing other exports', async t => {
+  const root = await fixture(t), selected = await compile(root), {meta, texts, kikiPackages} = await loadRecipe(root);
+  const sol = kikiPackages.find(({pack}) => pack.file === 'sol.toml');
+  const main = content(selected, 'dist/kiki/sol-astra/gpt-6.1-sol-main.md');
+  const heading = '## Collaborate around real dependencies', next = '## When the task involves research';
+  assert.equal(main.slice(0, main.indexOf(heading)), texts.main.slice(0, texts.main.indexOf(heading)));
+  assert.equal(main.slice(main.indexOf(next)), texts.main.slice(texts.main.indexOf(next)));
+  assert.equal(main.slice(main.indexOf(heading), main.indexOf(next)),
+    await fs.readFile(path.join(root, 'recipe/sol/main-collaboration.md'), 'utf8') + '\n');
+  const manifest = content(selected, 'dist/kiki/sol-astra/sol.toml');
+  const steers = [...manifest.matchAll(/custom = \{ steering = \{ text = ("(?:\\.|[^"\\])*") \}/g)];
+  assert.equal(steers.length, 2);
+  for (const [, text] of steers) assert.equal(JSON.parse(text), sol.texts.agentSteer);
+  const fields = manifest.split('[prompts.main.fields]\n')[1].split('\n[')[0];
+  for (const [key, value] of Object.entries(sol.mainFields))
+    assert.equal(JSON.parse(fields.split('\n').find(line => line.startsWith(`${JSON.stringify(key)} = `)).split(' = ').slice(1).join(' = ')), value);
+  assert.doesNotMatch(manifest, /\[prompts(?:\.independent)?\.fields\]/);
+  assertCleanContext(manifest);
+  const provenance = JSON.parse(content(selected, 'dist/kiki/build-manifest.json')).packages['sol-astra/sol.toml'];
+  assert.deepEqual(provenance.textOverrides, {
+    main: {file: 'recipe/sol/main-collaboration.md', section: 'Collaborate around real dependencies'},
+    agentSteer: {file: 'recipe/sol/agent-steer.md'},
+  });
+  assert.equal(provenance.mainFields['tool.agent-send.guidance'], 'recipe/sol/agent-send-guidance.md');
+  for (const pack of meta.compatibility.kiki.packages) {
+    delete pack.textOverrides;
+    delete pack.mainFields;
+  }
+  await fs.writeFile(path.join(root, 'recipe/manifest.json'), JSON.stringify(meta));
+  const baseline = await compile(root);
+  assert.deepEqual([...selected.keys()], [...baseline.keys()]);
+  assert.deepEqual([...selected.keys()].filter(file => selected.get(file).toString() !== baseline.get(file).toString()), [
+    'dist/kiki/build-manifest.json', 'dist/kiki/sol-astra/gpt-6.1-sol-main.md', 'dist/kiki/sol-astra/sol.toml',
+  ]);
+});
+
+test('Sol author edits stay package-local and selected harnesses do not load Sol sources', async t => {
+  const root = await fixture(t), before = await compile(root);
+  for (const file of ['main-collaboration.md', 'agent-steer.md', 'agent-send-guidance.md'])
+    await fs.appendFile(path.join(root, 'recipe/sol', file), '\nSOL LOCAL CHANGE\n');
+  const after = await compile(root);
+  const changed = [...after.keys()].filter(file => after.get(file).toString() !== before.get(file).toString());
+  assert.deepEqual(changed, ['dist/kiki/sol-astra/gpt-6.1-sol-main.md', 'dist/kiki/sol-astra/sol.toml']);
+  for (const file of changed) assert.match(content(after, file), /SOL LOCAL CHANGE/);
+  const manifestPath = path.join(root, 'recipe/manifest.json'), {meta} = await loadRecipe(root);
+  const override = meta.compatibility.kiki.packages[0].textOverrides.main;
+  override.section = 'Missing section';
+  await fs.writeFile(manifestPath, JSON.stringify(meta));
+  await assert.rejects(compile(root, ['kiki']), /expected one Main section/);
+  override.file = '../escape.md';
+  await fs.writeFile(manifestPath, JSON.stringify(meta));
+  await assert.rejects(compile(root, ['kiki']), /Invalid author Markdown path/);
+  await compile(root, ['codex']);
+});
+
+test('Sol section composition accepts CRLF and rejects an ambiguous heading or mismatched fragment', async t => {
+  const root = await fixture(t), source = path.join(root, 'recipe/main.md');
+  const shared = (await fs.readFile(source, 'utf8')).replaceAll('\n', '\r\n');
+  await fs.writeFile(source, shared);
+  const files = await compile(root, ['kiki']);
+  const main = content(files, 'dist/kiki/sol-astra/gpt-6.1-sol-main.md');
+  const heading = '## Collaborate around real dependencies', next = '## When the task involves research';
+  assert.equal(main.slice(0, main.indexOf(heading)), shared.slice(0, shared.indexOf(heading)));
+  assert.equal(main.slice(main.indexOf(next)), shared.slice(shared.indexOf(next)));
+  await fs.appendFile(source, `\r\n${heading}\r\n`);
+  await assert.rejects(compile(root, ['kiki']), /expected one Main section/);
+  await fs.writeFile(source, shared);
+  await fs.writeFile(path.join(root, 'recipe/sol/main-collaboration.md'), '## Different heading\n');
+  await assert.rejects(compile(root, ['kiki']), /replacement must start with/);
 });
 
 test('selected target does not import another adapter; invalid targets and unsafe paths fail', async t => {
@@ -187,7 +259,7 @@ test('generated compatibility prompts install, check and restore through the exi
 const authorTrace = /<!--\s*Generated from recipe\/|recipe\/manifest\.json|adapters\/[\w-]+\/build\.mjs|Edit recipe\/|node scripts\/build\.mjs|source gpt-with-taste 0\.1\.0/;
 const assertCleanContext = value => assert.doesNotMatch(JSON.stringify(value) ?? '', authorTrace);
 
-function assertBehaviorExports(files, {meta, texts}) {
+function assertBehaviorExports(files, {meta, texts, kikiPackages = []}) {
   for (const target of ['codex', 'kiki', 'pi', 'omp'])
     for (const key of TEXT_KEYS)
       assert.equal(content(files, `dist/${target}/${meta.texts[key]}`), texts[key]);
@@ -196,8 +268,10 @@ function assertBehaviorExports(files, {meta, texts}) {
     assert.equal(content(files, `prompts/${name}.md`), texts[key]);
   }
   const legacy = 'dist/kiki/sol-astra/';
-  for (const pack of meta.compatibility.kiki.packages)
-    for (const key of ['main', 'independent']) assert.equal(content(files, legacy + pack[key]), texts[key]);
+  for (const pack of meta.compatibility.kiki.packages) {
+    const selected = kikiPackages.find(item => item.pack.file === pack.file)?.texts ?? texts;
+    for (const key of ['main', 'independent']) assert.equal(content(files, legacy + pack[key]), selected[key]);
+  }
   for (const [key, name] of Object.entries({sub: 'sol-astra-sub.md', userSteer: 'sol-astra-main-steering.md',
     subSteer: 'sol-astra-sub-steering.md', agentSteer: 'sol-astra-main-agent-steering.md'}))
     assert.equal(content(files, legacy + name), texts[key]);
@@ -224,6 +298,9 @@ test('model-facing exports contain only complete behavior; provenance stays in s
 
 test('behavior sources are exported verbatim, including whitespace and literal user comments', async t => {
   const root = await fixture(t), {meta} = await loadRecipe(root), texts = {};
+  // Exercise the six standalone sources without opting into section composition.
+  for (const pack of meta.compatibility.kiki.packages) delete pack.textOverrides;
+  await fs.writeFile(path.join(root, 'recipe/manifest.json'), JSON.stringify(meta));
   for (const key of TEXT_KEYS) {
     texts[key] = ` \t\r\n# User-owned ${key}\r\n\r\nKeep this literal: <!-- Generated from my example. -->\r\n  tail\t \r\n\r\n`;
     await fs.writeFile(path.join(root, 'recipe', meta.texts[key]), texts[key]);
@@ -324,5 +401,5 @@ test('actual generated callbacks and simulated provider payloads keep author met
     assert.deepEqual(added.map(message => message.content[0].text), expected);
     assertCleanContext({system: section.text({agent}), messages: output.messages});
   }
-  assertBehaviorExports(files, {meta: (await loadRecipe(root)).meta, texts});
+  assertBehaviorExports(files, await loadRecipe(root));
 });

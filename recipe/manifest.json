@@ -22,7 +22,14 @@
           "name": "GPT-6.1 Sol — 工作方式",
           "main": "gpt-6.1-sol-main.md",
           "independent": "gpt-6.1-sol-independent.md",
-          "aliases": ["axon/gpt-6.1-sol"]
+          "aliases": ["axon/gpt-6.1-sol"],
+          "textOverrides": {
+            "main": {"file": "sol/main-collaboration.md", "section": "Collaborate around real dependencies"},
+            "agentSteer": {"file": "sol/agent-steer.md"}
+          },
+          "mainFields": {
+            "tool.agent-send.guidance": "sol/agent-send-guidance.md"
+          }
         },
         {
           "file": "astra.toml",
