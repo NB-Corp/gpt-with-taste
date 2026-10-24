@@ -127,7 +127,7 @@ test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legac
     assert.match(readSlot(main, 'system'), /Own the result the user is trying to achieve/);
     assert.match(readSlot(independent, 'system'), /Turn the user's intent/);
     assert.match(readSlot(common, 'steering'), /parent's goal/);
-    assert.match(readSlot(main, 'steering'), /user's purpose/);
+    assert.match(readSlot(main, 'steering'), /user's goal/);
     assert.match(section(text, 'prompts.steering_sources.agent'), /^mode = "inherit"/);
     for (const source of ['agent', 'task']) {
       const steer = section(text, `prompts.main.steering_sources.${source}`);
@@ -135,7 +135,7 @@ test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legac
       const match = steer.match(/custom = \{ steering = \{ (file|text) = ("(?:\\.|[^"\\])*") \}/);
       assert.ok(match);
       const body = match[1] === 'file' ? content(files, `${base}/${JSON.parse(match[2])}`) : JSON.parse(match[2]);
-      assert.match(body, /(?:Reconcile|Understand) this message or task result/);
+      assert.match(body, /Evaluate this result against the goal, contract, and actual artifact/);
       assert.match(steer, /steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0/);
       assert.match(section(text, `prompts.independent.steering_sources.${source}`), /^mode = "off"/);
     }
