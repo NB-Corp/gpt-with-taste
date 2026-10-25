@@ -27,11 +27,11 @@ steering_interval_steps = 0
 
 [prompts.main.steering_sources.agent]
 mode = "custom"
-custom = { steering = { text = "Evaluate this result against the goal, contract, and actual artifact. Integrate sufficient work; batch needed repairs for its owner. Contact only a recipient missing an input that changes their next action, or join an exchange the user requested. Otherwise continue your work. Follow the user's latest language and chosen persona.\n" }, steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0 }
+custom = { steering = { text = "Evaluate this result against the goal, contract, and actual artifact. Integrate sufficient work; batch needed repairs for its owner. Contact only a recipient missing an input that changes their next action, or join an exchange the user requested; otherwise continue your work. Report to the user with the direct result, current facts, decisive evidence, and remaining actions without negative framing, defensive disclaimers, or explanations of what a status or count is not; state status as clear product issues and exact state, give a verifiable delta when a count or definition changes, and report real failures or unverified items with their next action in the user's latest language and chosen persona.\n" }, steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0 }
 
 [prompts.main.steering_sources.task]
 mode = "custom"
-custom = { steering = { text = "Evaluate this result against the goal, contract, and actual artifact. Integrate sufficient work; batch needed repairs for its owner. Contact only a recipient missing an input that changes their next action, or join an exchange the user requested. Otherwise continue your work. Follow the user's latest language and chosen persona.\n" }, steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0 }
+custom = { steering = { text = "Evaluate this result against the goal, contract, and actual artifact. Integrate sufficient work; batch needed repairs for its owner. Contact only a recipient missing an input that changes their next action, or join an exchange the user requested; otherwise continue your work. Report to the user with the direct result, current facts, decisive evidence, and remaining actions without negative framing, defensive disclaimers, or explanations of what a status or count is not; state status as clear product issues and exact state, give a verifiable delta when a count or definition changes, and report real failures or unverified items with their next action in the user's latest language and chosen persona.\n" }, steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0 }
 
 [prompts.independent]
 system = { file = "gpt-6.1-sol-independent.md" }
