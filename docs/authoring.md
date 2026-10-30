@@ -1,6 +1,6 @@
 # Change the recipe once
 
-Edit `recipe/`, then build. Harnesses share six base instructions through their native prompt and event interfaces. A package can select a focused author override without changing the other exports.
+Edit `recipe/recipe.toml` and its Markdown authors, then build. Harnesses share six instruction slots through their native prompt and event interfaces. Users can toggle the recipe's options; a compatibility package can select a focused author override.
 
 ```sh
 node scripts/build.mjs
@@ -11,7 +11,7 @@ The build runs locally. Generated files are committed, so people installing from
 
 ## Where to edit
 
-`recipe/manifest.json` names six complete English instruction sources:
+`recipe/recipe.toml` is the Kiki-native package and behavior source. It declares the common Sub branch, Main with user and agent/task steering, and Independent with steering off. Its text slots read these English authors:
 
 - `main.md`: judgment, execution, collaboration, and final delivery.
 - `sub.md`: complete scoped work within the parent's role contract.
@@ -24,11 +24,62 @@ Edit a source where its responsibility lives. Keep revisions integrated into the
 
 `adapters/` owns harness-specific loading, identity, message events, and packaging. `dist/` contains generated artifacts. The old `prompts/` paths are generated Codex compatibility exports, so the installer and optional plugin retain their existing entry points.
 
-The package version lives in the recipe manifest. Its Kiki compatibility metadata retains the previous Sol/Astra package IDs, version, and exact four-alias map. Revisions can change without a version bump during refinement.
+Identity and version come from `recipe/recipe.toml`. `recipe/manifest.json` retains output filenames and Kiki compatibility metadata: the Sol/Astra package IDs, version, overrides, and exact four-alias map. Revisions can change without a version bump during refinement.
 
-### Sol communication instructions
+## Choose the included guidance
 
-The Sol entry under `compatibility.kiki.packages` selects `recipe/sol/` through the same loader:
+Both options default to on:
+
+- `research` inserts `research-main.md` and `research-sub.md` before their verification headings, and `research-independent.md` after the software section. These files hold the original dedicated research sections, with their wording and placement preserved.
+- `steer` gates the user, Sub, and agent/task reminder sources. Turning it off leaves those text slots empty; Independent steering stays off.
+
+The switches isolate existing self-contained sections and event reminders. Judgment, craft, collaboration, and delivery remain the shared core.
+
+```sh
+node scripts/switch.mjs recipes
+node scripts/switch.mjs install pi gpt-with-taste --without research
+node scripts/switch.mjs install pi gpt-with-taste --without research --yes
+```
+
+The first install command previews the diff. Add `--yes` to apply; `--with research` turns that option back on. When switching the same installed recipe, unspecified options keep their installed values.
+
+`src/build.mjs` evaluates the TOML at its defaults through `vendor/recipe-switch/src/recipe-toml.mjs`, then passes the six assembled texts to the adapters. The default build remains the committed `dist/`; the loader renders other choices through the same adapters. For Kiki, the loader materializes a native package with option syntax removed. The materialized package may contain inline text where section patches composed a slot.
+
+### Add an option
+
+Start with a self-contained unit of existing guidance. Declare its label and boolean default in `recipe/recipe.toml`, then gate a text source with `when = "<id>"` or `unless = "<id>"`. Ordered source arrays join their items with a blank line; a fully filtered slot stays declared as empty text.
+
+For an insertion at a specific heading, move the section verbatim into a Markdown author and use a section patch, as `research` does:
+
+```toml
+[options.research]
+name = "Research guidance"
+default = true
+
+[[options.research.patch]]
+slot = "main.system"
+section = "Verify what determines acceptance"
+action = "before"
+content = { file = "research-main.md" }
+```
+
+Slot targets are `common`, `main`, or `independent`, followed by `system`, `steering`, `anchor`, or `steering_sources.<source>`. `common` means `[prompts]`. A section title must match exactly one Markdown heading; headings in fenced code are skipped. Patches run in declaration order when the option is on. Actions are `prepend` and `append` within a slot or section, and `before`, `after`, `replace`, or `remove` for a section. A `remove` patch takes no content. Whole-slot insertions also support `append.main.steering = { file = "extra.md" }` and the corresponding `prepend` shorthand inside an option.
+
+Add on/off tests in `scripts/recipe.test.mjs` that check the affected slots and preserved core. For a default-on extraction, `node scripts/build.mjs --check` should still match the existing committed bytes. Test the option through `scripts/switch.mjs` with temporary harness and loader homes before applying it to a real installation.
+
+### Refresh the bundled loader
+
+From a recipe-switch checkout beside this repository, run:
+
+```sh
+node scripts/vendor.mjs "../gpt-with-taste/vendor/recipe-switch"
+```
+
+The export includes the CLI, runtime, built-in plugins and licenses; `VENDORED.md` records its source commit and any copied working-tree changes. UI assets and development tools stay in the full recipe-switch checkout. Review the vendor diff and run this repository's tests after refreshing.
+
+## Sol communication instructions
+
+The Sol entry under `compatibility.kiki.packages` in `recipe/manifest.json` selects `recipe/sol/` through the same loader:
 
 - `textOverrides.main` replaces the named level-two section with `main-collaboration.md`. The compiler requires exactly one matching heading and preserves the rest of Main.
 - `textOverrides.agentSteer` selects `agent-steer.md` for both agent and task input. It is emitted inline in `sol.toml`, leaving the shared Astra Steer and managed export filenames intact.
@@ -45,7 +96,7 @@ node scripts/build.mjs --target claude --check
 
 Repeat `--target` to select several. A targeted build loads only those adapters. `--check` compares expected bytes with the explicit output list and reports stale or missing artifacts without writing.
 
-Standalone Markdown and text resources preserve their behavior authors verbatim; a selected section replacement composes Main in place. TOML inline text decodes to the exact selected author text. Author paths, source versions, generator names, and rebuild instructions belong in sidecar metadata, separate from prompt bodies and callback context. Each `dist/<harness>/build-manifest.json` records the base author paths, adapter, source version, and generated files; its Kiki `packages` table also records package-specific selections. Adapter-specific `PROVENANCE.md` files retain transport attribution. For the managed Kiki operations checkout, its `build-sol-astra.mjs` bridge checks this same compiler output before mirroring the compatibility files.
+Standalone Markdown and text resources preserve their behavior authors verbatim; research patches and selected compatibility replacements compose sections in place. TOML inline text decodes to the selected assembled text. Author paths, source versions, generator names, and rebuild instructions belong in sidecar metadata, separate from prompt bodies and callback context. Each `dist/<harness>/build-manifest.json` retains the compatibility metadata path, base author paths, adapter, source version, and generated files; its Kiki `packages` table also records package-specific selections. The full source composition is declared in `recipe/recipe.toml`. Adapter-specific `PROVENANCE.md` files retain transport attribution. For the managed Kiki operations checkout, its `build-sol-astra.mjs` bridge checks this same compiler output before mirroring the compatibility files.
 
 ## Add a harness
 

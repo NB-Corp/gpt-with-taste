@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {readRecipeToml, optionValues, evaluate, sixTexts} from '../vendor/recipe-switch/src/recipe-toml.mjs';
 
 // Add a target only after its adapter is ready; unselected adapters are not loaded.
 export const TARGETS = ['codex', 'kiki', 'claude', 'pi', 'omp', 'dsh'];
@@ -25,9 +26,15 @@ function replaceSection(text, section, replacement, source) {
 }
 
 export async function loadRecipe(root, targets = TARGETS) {
+  // recipe.toml owns identity and behavior; manifest.json retains export names and legacy packages.
   const meta = JSON.parse(await fs.readFile(path.join(root, 'recipe/manifest.json'), 'utf8'));
-  if (meta.schemaVersion !== 1 || !meta.id || !meta.name || !meta.version)
-    throw new Error('recipe/manifest.json requires schemaVersion 1, id, name and version');
+  if (meta.schemaVersion !== 1) throw new Error('recipe/manifest.json requires schemaVersion 1');
+  const recipe = await readRecipeToml(path.join(root, 'recipe/recipe.toml'));
+  if (recipe.raw.schema_version !== 1 || !recipe.raw.name || !recipe.raw.version)
+    throw new Error('recipe/recipe.toml requires schema_version 1, name and version');
+  for (const key of ['id', 'name', 'version', 'description']) meta[key] = recipe.raw[key];
+  const evaluated = await evaluate(recipe, optionValues(recipe.options).values);
+  const texts = sixTexts(evaluated.manifest, evaluated.texts);
   const readAuthor = async file => {
     if (!relativePath(file) || !file.endsWith('.md')) throw new Error(`Invalid author Markdown path: ${file}`);
     const source = `recipe/${file}`, text = await fs.readFile(path.join(root, source), 'utf8');
@@ -37,8 +44,8 @@ export async function loadRecipe(root, targets = TARGETS) {
   if (!meta.texts || Object.keys(meta.texts).length !== TEXT_KEYS.length ||
       TEXT_KEYS.some(key => !relativePath(meta.texts[key]) || !meta.texts[key].endsWith('.md')))
     throw new Error(`recipe/manifest.json texts must name Markdown files for ${TEXT_KEYS.join(', ')}`);
-  const texts = {};
-  for (const key of TEXT_KEYS) texts[key] = await readAuthor(meta.texts[key]);
+  for (const key of TEXT_KEYS)
+    if (typeof texts[key] !== 'string') throw new Error(`recipe/recipe.toml must declare the ${key} text slot`);
   const kikiPackages = [];
   if (targets.includes('kiki')) for (const pack of meta.compatibility.kiki.packages) {
     const selected = {...texts}, sources = {textOverrides: {}, mainFields: {}}, mainFields = {};

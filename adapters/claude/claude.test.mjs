@@ -8,9 +8,8 @@ import { render } from './build.mjs';
 import { route } from './hook.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const meta = JSON.parse(await readFile(join(root, 'recipe/manifest.json'), 'utf8'));
-const texts = Object.fromEntries(await Promise.all(Object.entries(meta.texts).map(async ([key, file]) =>
-  [key, await readFile(join(root, 'recipe', file), 'utf8')])));
+const {loadRecipe} = await import('../../src/build.mjs');
+const {meta, texts} = await loadRecipe(root, ['claude']);
 const files = await render({ root, meta, texts });
 // Keep all fixture writes inside the adapter lease, including paths with spaces.
 const fixture = await mkdtemp(join(root, 'adapters/claude/.fixture space-'));

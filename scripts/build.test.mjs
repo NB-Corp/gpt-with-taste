@@ -14,7 +14,7 @@ async function fixture(t) {
   await fs.mkdir(scratch, {recursive: true});
   const root = await fs.mkdtemp(path.join(scratch, 'case-'));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
-  for (const dir of ['recipe', 'adapters', 'src'])
+  for (const dir of ['recipe', 'adapters', 'src', 'vendor'])
     await fs.cp(path.join(repo, dir), path.join(root, dir), {recursive: true});
   await fs.copyFile(path.join(repo, 'LICENSE'), path.join(root, 'LICENSE'));
   return root;
@@ -43,6 +43,24 @@ test('author package is complete, host-neutral and position-specific', async () 
     assert.match(texts[key], /entry points, data meaning, and conditions/);
     assert.match(texts[key], /Nonessential hash verification is prohibited/);
   }
+});
+
+test('native TOML owns identity and text sources; JSON keeps output filenames', async t => {
+  const root = await fixture(t), before = await loadRecipe(root, ['codex']);
+  const {parse, stringify} = await import('../vendor/recipe-switch/src/vendor/smol-toml/index.js');
+  const file = path.join(root, 'recipe/recipe.toml'), native = parse(await fs.readFile(file, 'utf8'));
+  native.id = 'native-source';
+  native.name = 'Native source';
+  native.version = '2.0.0';
+  native.description = 'Identity from TOML';
+  native.prompts.main.system.file = 'main-source.md';
+  await fs.rename(path.join(root, 'recipe/main.md'), path.join(root, 'recipe/main-source.md'));
+  await fs.writeFile(file, stringify(native));
+  const selected = await loadRecipe(root, ['codex']);
+  for (const key of ['id', 'name', 'version', 'description']) assert.equal(selected.meta[key], native[key]);
+  assert.equal(selected.meta.texts.main, 'main.md');
+  assert.deepEqual(selected.texts, before.texts);
+  assert.equal(content(await compile(root, ['codex']), 'dist/codex/main.md'), before.texts.main);
 });
 
 test('compile is deterministic and each generated file has a source manifest', async () => {
@@ -217,11 +235,13 @@ test('Sol section composition accepts CRLF and rejects an ambiguous heading or m
   const root = await fixture(t), source = path.join(root, 'recipe/main.md');
   const shared = (await fs.readFile(source, 'utf8')).replaceAll('\n', '\r\n');
   await fs.writeFile(source, shared);
-  const files = await compile(root, ['kiki']);
+  const files = await compile(root, ['kiki']), {texts} = await loadRecipe(root, ['kiki']);
   const main = content(files, 'dist/kiki/sol-astra/gpt-6.1-sol-main.md');
   const heading = '## Collaborate around real dependencies', next = '## When the task involves research';
   assert.equal(main.slice(0, main.indexOf(heading)), shared.slice(0, shared.indexOf(heading)));
-  assert.equal(main.slice(main.indexOf(next)), shared.slice(shared.indexOf(next)));
+  assert.equal(main.slice(main.indexOf(next)), texts.main.slice(texts.main.indexOf(next)));
+  assert.match(texts.main, /\r\n/);
+  assert.match(texts.main, /When authorized to carry a research question/);
   await fs.appendFile(source, `\r\n${heading}\r\n`);
   await assert.rejects(compile(root, ['kiki']), /expected one Main section/);
   await fs.writeFile(source, shared);
@@ -303,6 +323,11 @@ test('model-facing exports contain only complete behavior; provenance stays in s
 test('behavior sources are exported verbatim, including whitespace and literal user comments', async t => {
   const root = await fixture(t), {meta} = await loadRecipe(root), texts = {};
   // Exercise the six standalone sources without opting into section composition.
+  const {parse, stringify} = await import('../vendor/recipe-switch/src/vendor/smol-toml/index.js');
+  const nativeFile = path.join(root, 'recipe/recipe.toml');
+  const native = parse(await fs.readFile(nativeFile, 'utf8'));
+  native.options.research.default = false;
+  await fs.writeFile(nativeFile, stringify(native));
   for (const pack of meta.compatibility.kiki.packages) delete pack.textOverrides;
   await fs.writeFile(path.join(root, 'recipe/manifest.json'), JSON.stringify(meta));
   for (const key of TEXT_KEYS) {

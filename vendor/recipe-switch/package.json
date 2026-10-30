@@ -1,0 +1,14 @@
+{
+  "name": "recipe-switch",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "recipe-switch": "./bin/recipe-switch.mjs"
+  },
+  "description": "Install, switch and roll back behavior recipes across coding harnesses (CLI-only vendored runtime)."
+}

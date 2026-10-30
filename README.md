@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="#harnesses">Harnesses</a> ·
-  <a href="#install">Install Codex</a> ·
+  <a href="#install">Install</a> ·
   <a href="#what-changes">What changes</a> ·
   <a href="#featured-case">Comparison</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -45,13 +45,25 @@ Running in another host? See [docs/harnesses/porting.md](docs/harnesses/porting.
 
 <a id="install"></a>
 
-## Install · Codex
+## Install
 
-With Node.js 22 or newer installed:
+With Node.js 22 or newer installed, clone the recipe and its bundled CLI:
 
 ```sh
 git clone https://github.com/NB-Corp/gpt-with-taste.git
 cd gpt-with-taste
+node scripts/switch.mjs recipes
+node scripts/switch.mjs status
+node scripts/switch.mjs install pi gpt-with-taste --yes
+```
+
+The CLI previews changes before applying them; omit `--yes` for a dry run. `research` and `steer` default to on. Add `--without research` to omit the dedicated research sections, or `--without steer` to omit event reminders. Use `rollback <harness> --yes` to undo the last change and `uninstall <harness> --yes` to restore the original state. See [authoring and options](docs/authoring.md#choose-the-included-guidance). The bundled loader runs locally without npm packages; the optional web UI ships with the full recipe-switch checkout.
+
+### Codex with Hooks
+
+For the default recipe with Codex Desktop's event reminders, use the existing installer instead:
+
+```sh
 node scripts/install.mjs --hooks
 ```
 
