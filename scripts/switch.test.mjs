@@ -13,7 +13,9 @@ async function sandbox(t) {
   const env = {...process.env, HOME: home, USERPROFILE: home,
     RECIPE_SWITCH_HOME: path.join(home, 'state'), RECIPE_SWITCH_GWT: path.join(home, 'missing-checkout')};
   for (const key of ['CODEX_HOME', 'KIKI_HOME', 'CLAUDE_CONFIG_DIR', 'PI_CODING_AGENT_DIR',
-    'OMP_CODING_AGENT_DIR', 'GROK_HOME', 'OPENCODE_CONFIG_DIR', 'DSH_HOME', 'XDG_CONFIG_HOME']) env[key] = path.join(home, key);
+    'OMP_CODING_AGENT_DIR', 'GROK_HOME', 'OPENCODE_CONFIG_DIR', 'DSH_HOME', 'XDG_CONFIG_HOME',
+    'KIMI_CODE_HOME', 'HERMES_HOME', 'OPENCLAW_STATE_DIR', 'LOCALAPPDATA', 'APPDATA']) env[key] = path.join(home, key);
+  for (const key of ['OPENCLAW_HOME', 'OPENCLAW_CONFIG_PATH']) delete env[key];
   const invoke = args => spawnSync(process.execPath, [path.join(root, 'scripts/switch.mjs'), ...args],
     {cwd: home, env, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024});
   const run = args => {
