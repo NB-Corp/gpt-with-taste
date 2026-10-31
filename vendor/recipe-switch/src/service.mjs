@@ -1,10 +1,13 @@
 // Service layer shared by the CLI and the local web server.
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {Store, stateHome, plan, applyPlan, planUndo, applyUndo, status, targetKey} from './engine.mjs';
+import {Store, stateHome, plan, applyPlan, planUndo, applyUndo, planRestoreOriginal, applyRestoreOriginal, status, targetKey, redact, ownedUnits, deserialize} from './engine.mjs';
+import {readOriginals, originalBytes} from './originals.mjs';
 import {loadCatalog} from './sources.mjs';
 import {readJson} from './drivers/common.mjs';
-import {writeFile, toPosix, exists} from './fsx.mjs';
+import {writeFile, toPosix, exists, readFile, assertBoundary, sha256} from './fsx.mjs';
+import {render} from './units.mjs';
+import {note} from './i18n.mjs';
 import * as native from './drivers/native.mjs';
 import * as builtin from './drivers/builtin.mjs';
 import * as plugins from './drivers/plugins.mjs';
@@ -14,9 +17,9 @@ export const DRIVERS = [native.codex, native.claude, native.kiki, builtin.pi, bu
 
 /** Harnesses detected or requested that the loader deliberately does not write. */
 export const UNCOVERED = [
-  {id: 'gemini', name: 'Gemini CLI', home: '~/.gemini', reason: 'No native source checkout to confirm the global instruction slot or extension contract; only project-level GEMINI.md is documented by donors.'},
-  {id: 'cursor', name: 'Cursor', home: '~/.cursor', reason: 'User rules live in the app settings database; file rules are project-scoped (.cursor/rules). No confirmed global file target.'},
-  {id: 'qoder', name: 'Qoder', home: '~/.qoder', reason: 'Plugin manifest and hook route are known from Ponytail but no Qoder source or adapter exists here yet.'},
+  {id: 'gemini', name: 'Gemini CLI', home: '~/.gemini', reason: note('uncovered.gemini')},
+  {id: 'cursor', name: 'Cursor', home: '~/.cursor', reason: note('uncovered.cursor')},
+  {id: 'qoder', name: 'Qoder', home: '~/.qoder', reason: note('uncovered.qoder')},
 ];
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -37,7 +40,7 @@ export class Service {
   async saveConfig(next) {
     const current = await this.config();
     const value = {...current, ...next};
-    await writeFile(path.join(this.store.home, 'config.json'), Buffer.from(JSON.stringify(value, null, 2) + '\n'));
+    await writeFile(path.join(this.store.home, 'config.json'), Buffer.from(JSON.stringify(value, null, 2) + '\n'), {privateRoot: this.store.home});
     return value;
   }
   async catalog() {
@@ -83,9 +86,12 @@ export class Service {
       if (target.missing) { Object.assign(row, {present: await exists(target.home), detail: 'no profiles found', live: [], foreign: [], managed: {installed: false, history: [], drift: []}}); rows.push(row); continue; }
       try {
         const found = await driver.detect(target.home, {gwtRoot: gwt, env: this.env});
-        Object.assign(row, found, {managed: await status(this.store, driver.id, target.home)});
+        Object.assign(row, found);
+        Object.assign(row, {managed: await status(this.store, driver.id, target.home),
+          originals: await this.originals({harness: driver.id, home: target.home})});
         if (driver.choices) row.choices = await driver.choices(target.home);
-      } catch (error) { Object.assign(row, {present: false, error: error.message, live: [], foreign: [], managed: {installed: false, history: [], drift: []}}); }
+        if (found.capabilities) row.capability = {...found.capabilities, state: found.capabilities.state ?? 'unknown'};
+      } catch (error) { Object.assign(row, {present: row.present ?? await exists(target.home), error: error.message, ...(error.note ? {errorNote: error.note} : {}), live: [], foreign: [], managed: {installed: false, history: [], drift: []}}); }
       rows.push(row);
     }
     const uncovered = [];
@@ -93,7 +99,8 @@ export class Service {
       const resolved = item.home.replace(/^~/, process.env.USERPROFILE || process.env.HOME || '').split(' ')[0];
       uncovered.push({...item, detected: await exists(resolved)});
     }
-    return {stateHome: toPosix(this.store.home), targets: rows, uncovered};
+    return {stateHome: toPosix(this.store.home), displayHome: this.env.RECIPE_SWITCH_USER_HOME ? toPosix(path.resolve(this.env.RECIPE_SWITCH_USER_HOME)) : null,
+      targets: rows, uncovered, warnings: this.store.warnings};
   }
 
   async resolveTarget(harness, home) {
@@ -117,15 +124,22 @@ export class Service {
     const selection = recipeOptions || sameRecipe ? {...kept, ...recipeOptions} : undefined;
     const recipe = await this.recipe(recipeKey, selection);
     const merged = {...saved, ...options};
+    for (const option of driver.options ?? []) if (option.consent) merged[option.key] = options[option.key] === true;
     if (['codex', 'claude', 'omp', 'grok', 'opencode'].includes(driver.id) && recipe.texts.main === null)
       throw new Error(`${driver.name}: explicit main=off is unsupported by this entry point; choose a recipe with Main enabled.`);
     const {units, notes = [], launch} = await driver.desired(recipe, target, merged, {env: this.env});
     const planned = await plan({store: this.store, harness: driver.id, home: target, recipe, desired: units, notes, force});
+    const foreignEntry = item => {
+      const isForeign = (item?.what?.id ?? '').startsWith('foreign.');
+      const text = isForeign ? item.what : note('foreign.generic', {what: String(item.what ?? '')});
+      const detail = isForeign && item.detail?.id ? item.detail : note('foreign.genericDetail', {detail: String(item.detail ?? '')});
+      return {kind: 'foreign', text, detail};
+    };
     const blocking = (found.foreign ?? []).filter(item => item.blocking && !managed.installed &&
-      !(driver.id === 'kimi-code' && recipe.texts.main === null && item.what === 'Non-managed SYSTEM.md'));
-    if (blocking.length && !force) planned.blocked.push(...blocking.map(item => `${item.what}: ${item.detail}`));
-    planned.warnings = [...(found.foreign ?? []).filter(item => !item.blocking).map(item => `${item.what}: ${item.detail}`),
-      ...(recipe.unknownOptions ?? []).map(id => `Unknown recipe option ${id}; ignored.`)];
+      !(driver.id === 'kimi-code' && recipe.texts.main === null && item.what?.id === 'foreign.kimi.system'));
+    if (blocking.length && !force) planned.blocked.push(...blocking.map(foreignEntry));
+    planned.warnings = [...(found.foreign ?? []).filter(item => !item.blocking).map(foreignEntry),
+      ...(recipe.unknownOptions ?? []).map(id => note('unknownRecipeOption', {id}))];
     planned.options = merged;
     planned.launch = launch;
     planned.current = managed.recipe ?? null;
@@ -138,6 +152,7 @@ export class Service {
     if (!planned) throw new Error('Unknown or expired preview; preview again.');
     if (['rollback', 'uninstall'].includes(planned.kind)) return this.applyUndo(planId);
     this.plans.delete(planId);
+    if (planned.kind === 'restore-original') return applyRestoreOriginal(this.store, planned);
     const result = await applyPlan(this.store, planned);
     return {...result, launch: planned.launch, notes: planned.notes};
   }
@@ -146,6 +161,65 @@ export class Service {
     const {driver, home: target} = await this.resolveTarget(harness, home);
     const planned = await planUndo(this.store, driver.id, target, {all, force});
     planned.id = `undo-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
+    this.plans.set(planned.id, planned);
+    return planned;
+  }
+
+  async originals({harness, home}) {
+    const {driver, home: target} = await this.resolveTarget(harness, home);
+    return this.store.transaction(async state => {
+      const original = await readOriginals(this.store, driver.id, target);
+      if (!original) {
+        const ended = state.endedOriginals?.[targetKey(driver.id, target)];
+        if (!ended) return null;
+        let alreadyOriginal = true;
+        for (const entry of ended.files) {
+          await assertBoundary(entry.path, entry.boundary ?? target);
+          const bytes = await readFile(entry.path);
+          if ((bytes === null ? null : sha256(bytes)) !== entry.fingerprint) alreadyOriginal = false;
+        }
+        return {harness: driver.id, home: toPosix(target), capturedAt: ended.capturedAt, ended: true, alreadyOriginal, restorable: false, files: []};
+      }
+      return {harness: driver.id, home: original.home, capturedAt: original.capturedAt, manifest: original.manifest,
+        restorable: true, reconstructed: original.files.some(file => file.reconstructed),
+        reasons: original.files.filter(file => file.reconstructed).map(file => ({path: file.path, reason: file.reason})),
+        files: original.files.map(({path, existed, hash, size, mtime, capturedAt, source, reconstructed, reason}, id) => ({id, path, existed, hash, size, mtime, capturedAt, source, reconstructed, reason}))};
+    });
+  }
+  async originalText({harness, home, id}) {
+    const {driver, home: target} = await this.resolveTarget(harness, home);
+    return this.store.transaction(async () => {
+      const original = await readOriginals(this.store, driver.id, target), entry = original?.files[id];
+      if (!Number.isInteger(id) || id < 0 || !entry) throw new Error('Unknown original file.');
+      const bytes = await originalBytes(this.store, entry);
+      let text = null;
+      if (bytes !== null && !bytes.includes(0)) try { text = redact(new TextDecoder('utf-8', {fatal: true}).decode(bytes)); } catch {}
+      return {path: entry.path, existed: entry.existed, size: entry.size, text, binary: bytes !== null && text === null};
+    });
+  }
+
+  /** Managed (recipe-owned) bytes vs the live hand-edited file, for "See your edit". */
+  async driftDiff({harness, home, path: filePath}) {
+    const {driver, home: target} = await this.resolveTarget(harness, home);
+    const targetState = await this.store.target(targetKey(driver.id, target));
+    const units = [...ownedUnits(targetState).values()].map(({latest}) => latest)
+      .filter(unit => path.resolve(unit.path) === path.resolve(filePath));
+    if (!units.length) throw new Error('Not a managed file.');
+    for (const unit of units) await assertBoundary(unit.path, unit.boundary ?? target);
+    const live = await readFile(units[0].path);
+    let managed = live;
+    for (const unit of units) managed = render(unit, 'after', managed);
+    const toText = bytes => {
+      if (bytes === null) return null;
+      try { return new TextDecoder('utf-8', {fatal: true}).decode(bytes); } catch { return '(binary)'; }
+    };
+    const {unifiedDiff} = await import('./diff.mjs');
+    const diff = unifiedDiff(toText(managed), toText(live), {path: toPosix(units[0].path)});
+    return {path: toPosix(units[0].path), state: live === null ? 'missing' : 'edited', diff: redact(diff.text), added: diff.added, removed: diff.removed};
+  }
+  async previewOriginal({harness, home, force = false}) {
+    const {driver, home: target} = await this.resolveTarget(harness, home);
+    const planned = await planRestoreOriginal(this.store, driver.id, target, {force});
     this.plans.set(planned.id, planned);
     return planned;
   }

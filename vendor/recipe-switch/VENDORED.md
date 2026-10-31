@@ -1,7 +1,7 @@
 # Vendored recipe-switch
 
 Source: recipe-switch
-Source commit: `ffa222cc18439f3bda11c4df3b170072b7885dfe`
+Source commit: `a42c35ea2120052ea9406211de91ad695c576822`
 
 This export contains bin/, src/ (including vendor/), plugins/, LICENSE and the
 runtime package metadata. The CLI's ui command points to the full recipe-switch
