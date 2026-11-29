@@ -12,8 +12,8 @@
   <rect x="0.75" y="0.75" width="958.5" height="238.5" rx="13" fill="none" stroke="#30363D" stroke-width="1.5"/>
 
   <!-- Masthead kicker -->
-  <text x="64" y="54" class="kicker" fill="#8B949E">BEHAVIORAL RECIPE ACROSS HARNESSES</text>
-  <text x="896" y="54" text-anchor="end" class="kicker" fill="#FF7B54">GPT-6.1 SOL · GPT-6 ASTRA</text>
+  <text x="64" y="54" class="kicker" fill="#8B949E">BEHAVIORAL RECIPE ACROSS CODING HARNESSES</text>
+  <text x="896" y="54" text-anchor="end" class="kicker" fill="#FF7B54">GPT-6.2 SOL · GPT-6.2 ASTRA</text>
 
   <!-- Masthead double rule -->
   <rect x="64" y="66" width="832" height="3" fill="#F0F6FC"/>

@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {readRecipeToml, optionValues, evaluate, sixTexts} from '../vendor/recipe-switch/src/recipe-toml.mjs';
 
 // Add a target only after its adapter is ready; unselected adapters are not loaded.
-export const TARGETS = ['codex', 'kiki', 'claude', 'pi', 'omp', 'dsh'];
+export const TARGETS = ['codex', 'kiki', 'claude', 'cursor', 'grok', 'pi', 'omp', 'dsh'];
 export const TEXT_KEYS = ['main', 'sub', 'independent', 'userSteer', 'subSteer', 'agentSteer'];
 const json = value => JSON.stringify(value, null, 2) + '\n';
 
@@ -49,6 +49,7 @@ export async function loadRecipe(root, targets = TARGETS) {
   const kikiPackages = [];
   if (targets.includes('kiki')) for (const pack of meta.compatibility.kiki.packages) {
     const selected = {...texts}, sources = {textOverrides: {}, mainFields: {}}, mainFields = {};
+    let parentSteering, threadSteering;
     for (const [key, override] of Object.entries(pack.textOverrides ?? {})) {
       if (!['main', 'agentSteer'].includes(key) || !override ||
           Object.keys(override).some(key => !['file', 'section'].includes(key)) ||
@@ -63,7 +64,21 @@ export async function loadRecipe(root, targets = TARGETS) {
       mainFields[field] = await readAuthor(file);
       sources.mainFields[field] = `recipe/${file}`;
     }
-    kikiPackages.push({pack, texts: selected, mainFields, sources});
+    if (pack.parentSteering) {
+      const ps = pack.parentSteering;
+      if (!ps.option || !ps.name || !ps.description || !ps.output || !relativePath(ps.output) || !ps.output.endsWith('.md'))
+        throw new Error(`${pack.file}: invalid parentSteering`);
+      parentSteering = {...ps, text: await readAuthor(ps.file)};
+      sources.parentSteering = {option: ps.option, file: `recipe/${ps.file}`, output: ps.output};
+    }
+    if (pack.threadSteering) {
+      const ts = pack.threadSteering;
+      if (!ts.file || !ts.output || !relativePath(ts.output) || !ts.output.endsWith('.md'))
+        throw new Error(`${pack.file}: invalid threadSteering`);
+      threadSteering = {...ts, text: await readAuthor(ts.file)};
+      sources.threadSteering = {file: `recipe/${ts.file}`, output: ts.output};
+    }
+    kikiPackages.push({pack, texts: selected, mainFields, parentSteering, threadSteering, sources});
   }
   return {meta, texts, kikiPackages};
 }
@@ -106,7 +121,7 @@ export async function compile(root, targets = TARGETS) {
       adapter,
       sources: Object.fromEntries(TEXT_KEYS.map(key => [key, `recipe/${recipe.meta.texts[key]}`])),
       ...(target === 'kiki' ? {packages: Object.fromEntries(recipe.kikiPackages
-        .filter(({pack}) => pack.textOverrides || pack.mainFields)
+        .filter(({pack}) => pack.textOverrides || pack.mainFields || pack.parentSteering || pack.threadSteering)
         .map(({pack, sources}) => [`sol-astra/${pack.file}`, sources]))} : {}),
       files: [...filesForTarget, manifestPath].sort(),
     }));

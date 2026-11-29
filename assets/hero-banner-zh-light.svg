@@ -12,8 +12,8 @@
   <rect x="0.75" y="0.75" width="958.5" height="238.5" rx="13" fill="none" stroke="#E6E2D8" stroke-width="1.5"/>
 
   <!-- Masthead kicker -->
-  <text x="64" y="54" class="kicker" fill="#5A606D">跨宿主系统行为配方</text>
-  <text x="896" y="54" text-anchor="end" class="kicker" fill="#C84824">GPT-6.1 SOL · GPT-6 ASTRA</text>
+  <text x="64" y="54" class="kicker" fill="#5A606D">跨编程宿主的行为配方与事件提醒</text>
+  <text x="896" y="54" text-anchor="end" class="kicker" fill="#C84824">GPT-6.2 SOL · GPT-6.2 ASTRA</text>
 
   <!-- Masthead double rule -->
   <rect x="64" y="66" width="832" height="3" fill="#1C1E21"/>

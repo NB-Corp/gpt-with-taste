@@ -1,0 +1,8 @@
+Attribution: src/toml-overlay.mjs adapts the lexical scanner and targeted
+line-patching approach from nb-codex-main/src/toml-overlay.mjs, distributed
+under the MIT License, Copyright (c) 2026 X-T-E-R. No model catalog or other
+separately licensed nb-codex assets are included by that adaptation.
+
+Web fonts bundled under site/fonts/ (Inter Tight by Rasmus Andersson,
+Newsreader by Production Type, and IBM Plex Sans / IBM Plex Mono by IBM Corp.)
+are distributed under the SIL Open Font License 1.1 (see site/fonts/OFL.txt).

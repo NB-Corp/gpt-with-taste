@@ -1,7 +1,7 @@
 schema_version = 1
 id = "gpt-6-astra-behavior"
-name = "GPT-6 Astra — 工作方式"
-version = "1.0.7"
+name = "GPT-6.2 Astra — 工作方式"
+version = "2.0.0"
 description = "Better judgment. Better taste. Less ceremony."
 
 [prompts]
@@ -20,6 +20,14 @@ steering = { file = "sol-astra-main-steering.md" }
 steering_on_turn = true
 steering_on_input = true
 steering_interval_steps = 0
+
+[prompts.main.fields]
+"tool.agent-send.guidance" = "Support this child as a trusted partner. Give it the decision, stable interface, reference pattern, or consolidated repair that changes its next action, or carry out an exchange the user requested. When sending repairs or feedback, affirm what already works, treat local errors as normal iteration rather than faults, and provide concrete reference files or working solutions alongside the needed change—never scold, pressure, or forward raw critique dumps. AgentSend resumes a stopped child with its existing binding; it is not a passive note. When the child already has what it needs, integrate or continue your own work.\n"
+"tool.thread-send.guidance" = "Treat the receiving thread as a colleague with its own assignment and authority. Send the missing decision, stable interface, correction, or artifact that changes its next action, with the context needed to use it. Participate naturally in discussions or conversations the user requested. Keep unrelated work and internal progress in your own record; do not forward another agent's raw receipt. A sufficient acknowledgment closes the exchange.\n"
+
+[prompts.main.steering_sources.thread]
+mode = "custom"
+custom = { steering = { file = "sol-astra-thread-steering.md" }, steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0 }
 
 [prompts.main.steering_sources.agent]
 mode = "custom"

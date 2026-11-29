@@ -1,0 +1,21 @@
+{
+  "name": "gpt-with-taste",
+  "version": "2.0.0",
+  "description": "Better judgment. Better taste. Less ceremony.",
+  "author": {
+    "name": "NB Corp"
+  },
+  "homepage": "https://nb-corp.github.io/gpt-with-taste/",
+  "repository": "https://github.com/NB-Corp/gpt-with-taste",
+  "license": "MIT",
+  "rules": "./rules",
+  "agents": "./agents",
+  "keywords": [
+    "gpt-6-2",
+    "cursor-rules",
+    "anti-slop",
+    "plain-language",
+    "coding-agent",
+    "taste"
+  ]
+}

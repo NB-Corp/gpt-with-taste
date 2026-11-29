@@ -2,19 +2,25 @@ import {markdown, TEXT_KEYS} from '../../src/build.mjs';
 
 const quote = value => JSON.stringify(value);
 function recipe(meta, {id, name, version, main, sub, independent, userSteer, subSteer, agentSteer,
-  agentSteerText, mainFields = {}}) {
+  agentSteerText, mainFields = {}, parentSteering, threadSteering}) {
   const agentSteering = agentSteerText === undefined ? `{ file = ${quote(agentSteer)} }` : `{ text = ${quote(agentSteerText)} }`;
+  const optionsBlock = parentSteering ? `\n[options.${parentSteering.option}]\nname = ${quote(parentSteering.name)}\ndescription = ${quote(parentSteering.description)}\ndefault = false\n` : '';
+  const parentSteerLine = parentSteering ? `\nparent_steering = { file = ${quote(parentSteering.output)}, when = ${quote(parentSteering.option)} }` : '';
   const fields = Object.keys(mainFields).length ? `\n[prompts.main.fields]\n${Object.entries(mainFields)
     .map(([key, value]) => `${quote(key)} = ${quote(value)}`).join('\n')}\n` : '';
+  const threadSteer = threadSteering
+    ? `\n[prompts.main.steering_sources.thread]\nmode = "custom"\ncustom = { steering = { file = ${quote(threadSteering.output)} }, steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0 }\n`
+    : Object.prototype.hasOwnProperty.call(mainFields, 'tool.thread-send.guidance')
+      ? `\n[prompts.main.steering_sources.thread]\nmode = "inherit"\n` : '';
   return `schema_version = 1
 id = ${quote(id)}
 name = ${quote(name)}
 version = ${quote(version)}
 description = ${quote(meta.description)}
-
+${optionsBlock}
 [prompts]
 system = { file = ${quote(sub)} }
-steering = { file = ${quote(subSteer)} }
+steering = { file = ${quote(subSteer)} }${parentSteerLine}
 steering_on_turn = true
 steering_on_input = true
 steering_interval_steps = 0
@@ -28,7 +34,7 @@ steering = { file = ${quote(userSteer)} }
 steering_on_turn = true
 steering_on_input = true
 steering_interval_steps = 0
-${fields}
+${fields}${threadSteer}
 [prompts.main.steering_sources.agent]
 mode = "custom"
 custom = { steering = ${agentSteering}, steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0 }
@@ -62,10 +68,18 @@ export async function render({meta, texts, kikiPackages}) {
   for (const [key, file] of Object.entries(common))
     files.set(`sol-astra/${file}`, markdown(meta, texts, 'kiki', key));
   const models = {};
-  for (const {pack, texts: selected, mainFields} of kikiPackages) {
+  for (const {pack, texts: selected, mainFields, parentSteering, threadSteering} of kikiPackages) {
     for (const key of ['main', 'independent'])
       files.set(`sol-astra/${pack[key]}`, markdown(meta, selected, 'kiki', key));
-    files.set(`sol-astra/${pack.file}`, recipe(meta, {...pack, ...common, version: legacy.version, mainFields,
+    if (parentSteering)
+      files.set(`sol-astra/${parentSteering.output}`, parentSteering.text);
+    if (threadSteering) {
+      const target = `sol-astra/${threadSteering.output}`;
+      if (files.has(target) && files.get(target) !== threadSteering.text)
+        throw new Error(`${pack.file}: conflicting threadSteering output ${threadSteering.output}`);
+      files.set(target, threadSteering.text);
+    }
+    files.set(`sol-astra/${pack.file}`, recipe(meta, {...pack, ...common, version: legacy.version, mainFields, parentSteering, threadSteering,
       ...(pack.textOverrides?.agentSteer ? {agentSteerText: selected.agentSteer} : {})}));
     for (const alias of pack.aliases) models[alias] = pack.file;
   }

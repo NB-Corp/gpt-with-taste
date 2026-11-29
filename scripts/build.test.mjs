@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {compile, loadRecipe, TARGETS, TEXT_KEYS} from '../src/build.mjs';
 import {run} from './build.mjs';
 import {run as install} from './install.mjs';
-import {pluginBundle, MARKET_ROOT} from '../src/codex-plugin.mjs';
+import {pluginBundle, resolveCodexCommand, MARKET_ROOT} from '../src/codex-plugin.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 async function fixture(t) {
@@ -15,7 +15,10 @@ async function fixture(t) {
   const root = await fs.mkdtemp(path.join(scratch, 'case-'));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   for (const dir of ['recipe', 'adapters', 'src', 'vendor'])
-    await fs.cp(path.join(repo, dir), path.join(root, dir), {recursive: true});
+    await fs.cp(path.join(repo, dir), path.join(root, dir), {
+      recursive: true,
+      filter: src => !path.basename(src).startsWith('.fixture')
+    });
   await fs.copyFile(path.join(repo, 'LICENSE'), path.join(root, 'LICENSE'));
   return root;
 }
@@ -23,8 +26,8 @@ const content = (map, file) => map.get(file).toString();
 
 test('author package is complete, host-neutral and position-specific', async () => {
   const {meta, texts} = await loadRecipe(repo);
-  assert.equal(meta.version, '0.1.0');
-  assert.equal(meta.compatibility.kiki.version, '1.0.7');
+  assert.equal(meta.version, '2.0.0');
+  assert.equal(meta.compatibility.kiki.version, '2.0.0');
   assert.deepEqual(Object.keys(texts), TEXT_KEYS);
   for (const text of Object.values(texts)) {
     assert.doesNotMatch(text, /current Codex|@variant/);
@@ -51,7 +54,7 @@ test('native TOML owns identity and text sources; JSON keeps output filenames', 
   const file = path.join(root, 'recipe/recipe.toml'), native = parse(await fs.readFile(file, 'utf8'));
   native.id = 'native-source';
   native.name = 'Native source';
-  native.version = '2.0.0';
+  native.version = '3.0.0';
   native.description = 'Identity from TOML';
   native.prompts.main.system.file = 'main-source.md';
   await fs.rename(path.join(root, 'recipe/main.md'), path.join(root, 'recipe/main-source.md'));
@@ -116,6 +119,10 @@ test('one source edit reaches every implemented target and only its correspondin
     for (const file of changed) assert.match(content(after, file), /ONE SOURCE CHANGE/);
     if (target === 'codex' || target === 'kiki')
       assert.ok(changed.every(file => file.endsWith('main.md')), changed.join(', '));
+    if (target === 'cursor')
+      assert.deepEqual(changed, ['dist/cursor/rules/gpt-with-taste.mdc', 'dist/cursor/user-rules.md']);
+    if (target === 'grok')
+      assert.deepEqual(changed, ['dist/grok/rules/gpt-with-taste.md']);
   }
   assert.match(content(after, 'prompts/main.md'), /ONE SOURCE CHANGE/);
   assert.equal(after.get('prompts/sub.md'), before.get('prompts/sub.md'));
@@ -133,7 +140,7 @@ test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legac
   for (const file of packages) {
     const text = content(files, file), base = path.posix.dirname(file);
     assert.match(text, /schema_version = 1\n/);
-    assert.ok(text.includes(`version = "${file.includes('/sol-astra/') ? '1.0.7' : '0.1.0'}"`));
+    assert.ok(text.includes(`version = "2.0.0"`));
     const common = section(text, 'prompts'), main = section(text, 'prompts.main');
     const independent = section(text, 'prompts.independent');
     const readSlot = (body, key) => {
@@ -157,19 +164,25 @@ test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legac
       assert.match(steer, /steering_on_turn = true, steering_on_input = true, steering_interval_steps = 0/);
       assert.match(section(text, `prompts.independent.steering_sources.${source}`), /^mode = "off"/);
     }
+    if (file.includes('/sol-astra/')) {
+      const threadSteer = section(text, 'prompts.main.steering_sources.thread');
+      assert.match(threadSteer, /^mode = "custom"/);
+      assert.match(threadSteer, /steering = \{ file = "sol-astra-thread-steering\.md" \}/);
+      assert.match(content(files, `${base}/sol-astra-thread-steering.md`), /This message comes from a peer thread/);
+    }
     assert.match(independent, /steering = "off"/);
     assert.match(independent, /steering_on_turn = false/);
     assert.match(independent, /steering_on_input = false/);
     for (const [, reference] of text.matchAll(/file = "([^"]+)"/g)) assert.ok(files.has(`${base}/${reference}`), reference);
   }
   assert.deepEqual(JSON.parse(content(files, 'dist/kiki/sol-astra/mapping.json')), {schema: 1, models: {
-    'axon/gpt-6.1-sol': 'sol.toml',
-    'axon/gpt-6-astra': 'astra.toml',
+    'axon/gpt-6.2-sol': 'sol.toml',
+    'axon/gpt-6.2-astra': 'astra.toml',
     'axon-for-test/gpt-6-astra': 'astra.toml',
     'axon/gpt-6-astra-text-recovery': 'astra.toml',
   }});
-  assert.match(content(files, 'dist/kiki/sol-astra/sol.toml'), /id = "gpt-6.1-sol-behavior"\nname = "GPT-6.1 Sol — 工作方式"/);
-  assert.match(content(files, 'dist/kiki/sol-astra/astra.toml'), /id = "gpt-6-astra-behavior"\nname = "GPT-6 Astra — 工作方式"/);
+  assert.match(content(files, 'dist/kiki/sol-astra/sol.toml'), /id = "gpt-6.1-sol-behavior"\nname = "GPT-6.2 Sol — 工作方式"/);
+  assert.match(content(files, 'dist/kiki/sol-astra/astra.toml'), /id = "gpt-6-astra-behavior"\nname = "GPT-6.2 Astra — 工作方式"/);
 });
 
 test('Sol selects its Main section, inline agent/task Steer and main-only guidance without changing other exports', async t => {
@@ -200,25 +213,40 @@ test('Sol selects its Main section, inline agent/task Steer and main-only guidan
     'tool.agent-send.guidance': 'recipe/sol/agent-send-guidance.md',
     'tool.thread-send.guidance': 'recipe/sol/thread-send-guidance.md',
   });
+  assert.deepEqual(provenance.threadSteering, {
+    file: 'recipe/sol/thread-steering.md',
+    output: 'sol-astra-thread-steering.md',
+  });
   for (const pack of meta.compatibility.kiki.packages) {
     delete pack.textOverrides;
     delete pack.mainFields;
+    delete pack.parentSteering;
+    delete pack.threadSteering;
   }
   await fs.writeFile(path.join(root, 'recipe/manifest.json'), JSON.stringify(meta));
   const baseline = await compile(root);
-  assert.deepEqual([...selected.keys()], [...baseline.keys()]);
-  assert.deepEqual([...selected.keys()].filter(file => selected.get(file).toString() !== baseline.get(file).toString()), [
-    'dist/kiki/build-manifest.json', 'dist/kiki/sol-astra/gpt-6.1-sol-main.md', 'dist/kiki/sol-astra/sol.toml',
+  const extraFiles = new Set([
+    'dist/kiki/sol-astra/sol-review-parent-steering.md',
+    'dist/kiki/sol-astra/sol-astra-thread-steering.md',
+  ]);
+  assert.deepEqual([...selected.keys()].filter(k => !extraFiles.has(k)), [...baseline.keys()]);
+  assert.deepEqual([...baseline.keys()].filter(file => selected.get(file).toString() !== baseline.get(file).toString()), [
+    'dist/kiki/build-manifest.json', 'dist/kiki/sol-astra/astra.toml', 'dist/kiki/sol-astra/gpt-6.1-sol-main.md', 'dist/kiki/sol-astra/sol.toml',
   ]);
 });
 
 test('Sol author edits stay package-local and selected harnesses do not load Sol sources', async t => {
   const root = await fixture(t), before = await compile(root);
-  for (const file of ['main-collaboration.md', 'agent-steer.md', 'agent-send-guidance.md', 'thread-send-guidance.md'])
+  for (const file of ['main-collaboration.md', 'agent-steer.md', 'agent-send-guidance.md', 'thread-send-guidance.md', 'thread-steering.md'])
     await fs.appendFile(path.join(root, 'recipe/sol', file), '\nSOL LOCAL CHANGE\n');
   const after = await compile(root);
   const changed = [...after.keys()].filter(file => after.get(file).toString() !== before.get(file).toString());
-  assert.deepEqual(changed, ['dist/kiki/sol-astra/gpt-6.1-sol-main.md', 'dist/kiki/sol-astra/sol.toml']);
+  assert.deepEqual(changed, [
+    'dist/kiki/sol-astra/astra.toml',
+    'dist/kiki/sol-astra/gpt-6.1-sol-main.md',
+    'dist/kiki/sol-astra/sol-astra-thread-steering.md',
+    'dist/kiki/sol-astra/sol.toml',
+  ]);
   for (const file of changed) assert.match(content(after, file), /SOL LOCAL CHANGE/);
   const manifestPath = path.join(root, 'recipe/manifest.json'), {meta} = await loadRecipe(root);
   const override = meta.compatibility.kiki.packages[0].textOverrides.main;
@@ -280,7 +308,7 @@ test('generated compatibility prompts install, check and restore through the exi
   await assert.rejects(fs.access(path.join(home, 'config.toml')), {code: 'ENOENT'});
 });
 
-const authorTrace = /<!--\s*Generated from recipe\/|recipe\/manifest\.json|adapters\/[\w-]+\/build\.mjs|Edit recipe\/|node scripts\/build\.mjs|source gpt-with-taste 0\.1\.0/;
+const authorTrace = /<!--\s*Generated from recipe\/|<!--\s*recipe-switch:|recipe\/manifest\.json|adapters\/[\w-]+\/build\.mjs|Edit recipe\/|node scripts\/build\.mjs|source gpt-with-taste \d+\.\d+\.\d+/;
 const assertCleanContext = value => assert.doesNotMatch(JSON.stringify(value) ?? '', authorTrace);
 
 function assertBehaviorExports(files, {meta, texts, kikiPackages = []}) {
@@ -308,6 +336,13 @@ function assertBehaviorExports(files, {meta, texts, kikiPackages = []}) {
   }
   for (const key of ['userSteer', 'subSteer', 'agentSteer'])
     assert.equal(content(files, `dist/claude/plugin/texts/${meta.texts[key]}`), texts[key]);
+  const cursorRule = content(files, 'dist/cursor/rules/gpt-with-taste.mdc');
+  assert.equal(cursorRule.slice(cursorRule.indexOf('\n---\n\n') + 6), texts.main);
+  const cursorAgent = content(files, 'dist/cursor/agents/taste-worker.md');
+  assert.equal(cursorAgent.slice(cursorAgent.indexOf('\n---\n\n') + 6), texts.sub);
+  assert.equal(content(files, 'dist/cursor/user-rules.md'), texts.main);
+  assert.equal(content(files, 'dist/grok/rules/gpt-with-taste.md'), texts.main);
+  assert.equal(content(files, 'dist/grok/personas/sub.md'), texts.sub);
   assert.deepEqual(JSON.parse(content(files, 'dist/dsh/texts.json')), texts);
 }
 
@@ -315,7 +350,7 @@ test('model-facing exports contain only complete behavior; provenance stays in s
   const recipe = await loadRecipe(repo), files = await compile(repo);
   assertBehaviorExports(files, recipe);
   for (const [file, bytes] of files)
-    if ((file.endsWith('.md') && !file.endsWith('/PROVENANCE.md')) || file === 'dist/dsh/texts.json')
+    if (((file.endsWith('.md') || file.endsWith('.mdc')) && !file.endsWith('/PROVENANCE.md')) || file === 'dist/dsh/texts.json')
       assertCleanContext(bytes.toString());
   for (const target of TARGETS) assert.match(content(files, `dist/${target}/build-manifest.json`), /recipe\/manifest\.json/);
 });
@@ -431,4 +466,71 @@ test('actual generated callbacks and simulated provider payloads keep author met
     assertCleanContext({system: section.text({agent}), messages: output.messages});
   }
   assertBehaviorExports(files, await loadRecipe(root));
+});
+
+test('resolveCodexCommand resolves Windows npm .cmd shims and .exe binaries without shell:true', async t => {
+  const scratch = path.join(repo, '.tmp/codex-resolve-test');
+  await fs.mkdir(scratch, {recursive: true});
+  const base = await fs.mkdtemp(path.join(scratch, 'case-'));
+  t.after(() => fs.rm(base, {recursive: true, force: true}));
+
+  // Non-win32 returns executable unchanged.
+  assert.deepEqual(resolveCodexCommand('codex', {platform: 'linux'}), {command: 'codex', prefixArgs: []});
+
+  // Explicit JS script uses node execPath.
+  assert.deepEqual(
+    resolveCodexCommand('C:/tools/codex.js', {platform: 'win32', execPath: 'C:/node/node.exe'}),
+    {command: 'C:/node/node.exe', prefixArgs: ['C:/tools/codex.js']},
+  );
+
+  // npm .cmd shim with codex.js fallback (no native .exe yet).
+  const npmBin = path.join(base, 'npm-bin');
+  const codexPkg = path.join(npmBin, 'node_modules/@openai/codex');
+  const codexJs = path.join(codexPkg, 'bin/codex.js');
+  const codexCmd = path.join(npmBin, 'codex.cmd');
+  await fs.mkdir(path.dirname(codexJs), {recursive: true});
+  await fs.writeFile(path.join(codexPkg, 'package.json'), JSON.stringify({name: '@openai/codex', version: '0.172.0'}));
+  await fs.writeFile(codexJs, '// fake codex shim\n');
+  await fs.writeFile(codexCmd, '@echo off\n');
+
+  assert.deepEqual(
+    resolveCodexCommand(codexCmd, {platform: 'win32', execPath: '/fake/node', arch: 'x64'}),
+    {command: '/fake/node', prefixArgs: [codexJs]},
+  );
+  assert.deepEqual(
+    resolveCodexCommand('codex', {platform: 'win32', env: {PATH: npmBin}, execPath: '/fake/node', arch: 'x64'}),
+    {command: '/fake/node', prefixArgs: [codexJs]},
+  );
+
+  // When native platform package @openai/codex-win32-x64 provides codex.exe, prefer it directly.
+  const nativePkg = path.join(npmBin, 'node_modules/@openai/codex-win32-x64');
+  const nativeExe = path.join(nativePkg, 'vendor/x86_64-pc-windows-msvc/bin/codex.exe');
+  await fs.mkdir(path.dirname(nativeExe), {recursive: true});
+  await fs.writeFile(path.join(nativePkg, 'package.json'), JSON.stringify({name: '@openai/codex-win32-x64', version: '0.172.0'}));
+  await fs.writeFile(nativeExe, 'fake-exe');
+
+  assert.deepEqual(
+    resolveCodexCommand(codexCmd, {platform: 'win32', execPath: '/fake/node', arch: 'x64'}),
+    {command: nativeExe, prefixArgs: []},
+  );
+  assert.deepEqual(
+    resolveCodexCommand('codex', {platform: 'win32', env: {PATH: npmBin}, execPath: '/fake/node', arch: 'x64'}),
+    {command: nativeExe, prefixArgs: []},
+  );
+
+  // Direct codex.exe in PATH wins over npm .cmd shim.
+  const exeDir = path.join(base, 'direct-exe');
+  const directExe = path.join(exeDir, 'codex.exe');
+  await fs.mkdir(exeDir, {recursive: true});
+  await fs.writeFile(directExe, 'direct-exe');
+  assert.deepEqual(
+    resolveCodexCommand('codex', {platform: 'win32', env: {PATH: `${npmBin};${exeDir}`}, execPath: '/fake/node', arch: 'x64'}),
+    {command: directExe, prefixArgs: []},
+  );
+
+  // Missing binary falls back cleanly to original executable string.
+  assert.deepEqual(
+    resolveCodexCommand('missing-codex', {platform: 'win32', env: {PATH: path.join(base, 'empty')}, execPath: '/fake/node'}),
+    {command: 'missing-codex', prefixArgs: []},
+  );
 });

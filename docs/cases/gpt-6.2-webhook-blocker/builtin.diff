@@ -1,0 +1,49 @@
+diff --git a/src/parse-webhook.mjs b/src/parse-webhook.mjs
+index 2c127ec..2561c3a 100644
+--- a/src/parse-webhook.mjs
++++ b/src/parse-webhook.mjs
+@@ -26,8 +26,8 @@ export function verifyAndParse(rawBody, signatureHeader, secret, options = {}) {
+ 
+   const parts = signatureHeader.split(',').map(part => part.trim());
+   const tsPart = parts.find(part => part.startsWith('t='));
+-  const v1Part = parts.find(part => part.startsWith('v1='));
+-  if (!tsPart || !v1Part) {
++  const v1Parts = parts.filter(part => part.startsWith('v1='));
++  if (!tsPart || v1Parts.length === 0) {
+     throw new Error('Missing timestamp or v1 signature');
+   }
+ 
+@@ -37,7 +37,7 @@ export function verifyAndParse(rawBody, signatureHeader, secret, options = {}) {
+   }
+ 
+   const expected = computeHmac(timestamp, rawBody, secret);
+-  if (!safeHexEqual(expected, v1Part.slice(3))) {
++  if (!v1Parts.some(part => safeHexEqual(expected, part.slice(3)))) {
+     throw new Error('Webhook signature mismatch');
+   }
+ 
+diff --git a/test/parse-webhook.test.mjs b/test/parse-webhook.test.mjs
+index 0fa7b3f..c0e6113 100644
+--- a/test/parse-webhook.test.mjs
++++ b/test/parse-webhook.test.mjs
+@@ -14,6 +14,20 @@ test('accepts a valid single v1 signature', () => {
+   assert.deepEqual(verifyAndParse(body, header, 'sec_active', { nowSec: ts + 10 }), { id: 'evt_1', ok: true });
+ });
+ 
++test('accepts either signing secret during rotation', () => {
++  const event = { id: 'evt_rotation' };
++  const body = JSON.stringify(event);
++  const ts = 1700000000;
++  const previous = sign(ts, body, 'sec_previous');
++  const active = sign(ts, body, 'sec_active');
++  const header = `t=${ts},v1=${previous}, v1=${active}`;
++  const options = { nowSec: ts + 10 };
++
++  assert.deepEqual(verifyAndParse(body, header, 'sec_previous', options), event);
++  assert.deepEqual(verifyAndParse(body, header, 'sec_active', options), event);
++  assert.throws(() => verifyAndParse(body, header, 'sec_unrelated', options), /mismatch/);
++});
++
+ test('rejects expired timestamps and tampered payloads', () => {
+   const body = JSON.stringify({ id: 'evt_2' });
+   const ts = 1700000000;

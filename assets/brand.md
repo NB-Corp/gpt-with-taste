@@ -6,7 +6,7 @@
 - **Slug**: `gpt-with-taste`
 - **Primary Tagline**: *Better judgment. Better taste. Less ceremony.*
 - **Chinese Tagline**: *敢做判断。保有审美。少些繁文礼节。*
-- **Positioning**: Drop-in system behavioral instructions for OpenAI Codex, helping GPT models (specifically GPT-6.1 Sol and GPT-6 Astra) make ordinary decisions, absorb complexity, and drop defensive hedging.
+- **Positioning**: Drop-in behavioral recipe and event steering across coding harnesses, making GPT reasoning models (especially GPT-6.2 Sol and GPT-6.2 Astra) speak plain human language, make ordinary decisions, absorb complexity, and drop defensive ceremony.
 
 ---
 
@@ -60,7 +60,7 @@ In the masthead the instrument renders at ~134px, floating right like a printer'
 
 960×240 canvas, 64px side margins, three horizontal moves:
 
-1. **Kicker row** (baseline y=54): left, the category in letterspaced caps (`SYSTEM INSTRUCTIONS FOR OPENAI CODEX` / `OPENAI CODEX 系统行为提示词`); right, the model line `GPT-6.1 SOL · GPT-6 ASTRA` in vermilion.
+1. **Kicker row** (baseline y=54): left, the category in letterspaced caps (`BEHAVIORAL RECIPE ACROSS CODING HARNESSES` / `跨编程宿主的行为配方与事件提醒`); right, the model line `GPT-6.2 SOL · GPT-6.2 ASTRA` in vermilion.
 2. **Double rule**: 3px ink bar at y=66, 1px ink line at y=73 — the newspaper masthead cue.
 3. **Wordmark and tagline**: `GPT with Taste` in 56px Georgia (baseline y=148); the fixed tagline in 19px semibold sans (baseline y=192), its three full stops set in vermilion.
 

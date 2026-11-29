@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "gpt-with-taste",
   "name": "GPT with Taste",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "description": "Better judgment. Better taste. Less ceremony.",
   "texts": {
     "main": "main.md",
@@ -14,15 +14,26 @@
   },
   "compatibility": {
     "kiki": {
-      "version": "1.0.7",
+      "version": "2.0.0",
       "packages": [
         {
           "file": "sol.toml",
           "id": "gpt-6.1-sol-behavior",
-          "name": "GPT-6.1 Sol — 工作方式",
+          "name": "GPT-6.2 Sol — 工作方式",
           "main": "gpt-6.1-sol-main.md",
           "independent": "gpt-6.1-sol-independent.md",
-          "aliases": ["axon/gpt-6.1-sol"],
+          "aliases": ["axon/gpt-6.2-sol"],
+          "parentSteering": {
+            "option": "review_calibration",
+            "name": "Review parent calibration",
+            "description": "Calibrate the parent agent against over-defensive nitpicking when this Sol subagent returns or messages as an independent reviewer.",
+            "file": "sol/review-parent-steering.md",
+            "output": "sol-review-parent-steering.md"
+          },
+          "threadSteering": {
+            "file": "sol/thread-steering.md",
+            "output": "sol-astra-thread-steering.md"
+          },
           "textOverrides": {
             "main": {"file": "sol/main-collaboration.md", "section": "Collaborate around real dependencies"},
             "agentSteer": {"file": "sol/agent-steer.md"}
@@ -35,14 +46,22 @@
         {
           "file": "astra.toml",
           "id": "gpt-6-astra-behavior",
-          "name": "GPT-6 Astra — 工作方式",
+          "name": "GPT-6.2 Astra — 工作方式",
           "main": "gpt-6-astra-main.md",
           "independent": "gpt-6-astra-independent.md",
           "aliases": [
-            "axon/gpt-6-astra",
+            "axon/gpt-6.2-astra",
             "axon-for-test/gpt-6-astra",
             "axon/gpt-6-astra-text-recovery"
-          ]
+          ],
+          "threadSteering": {
+            "file": "sol/thread-steering.md",
+            "output": "sol-astra-thread-steering.md"
+          },
+          "mainFields": {
+            "tool.agent-send.guidance": "sol/agent-send-guidance.md",
+            "tool.thread-send.guidance": "sol/thread-send-guidance.md"
+          }
         }
       ]
     }

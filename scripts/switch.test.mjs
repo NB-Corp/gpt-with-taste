@@ -31,7 +31,7 @@ test('bundled CLI lists this recipe and its options from any cwd with no separat
   await fs.mkdir(env.RECIPE_SWITCH_HOME, {recursive: true});
   await fs.writeFile(path.join(env.RECIPE_SWITCH_HOME, 'config.json'), JSON.stringify({gwt: '/missing', sources: []}));
   const recipes = run(['recipes']);
-  assert.match(recipes, /gpt-with-taste@0\.1\.0.*GPT with Taste/);
+  assert.match(recipes, /gpt-with-taste@2\.0\.0.*GPT with Taste/);
   assert.match(recipes, /\[x\] research\s+Research guidance/);
   assert.match(recipes, /\[x\] steer\s+Per-turn reminders/);
   const status = JSON.parse(run(['status', '--json']));

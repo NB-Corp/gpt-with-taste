@@ -1,0 +1,203 @@
+# GPT with Taste v2.0 — Complete LLM & Agent Reference Corpus (`llms-full.txt`)
+
+> Drop-in behavioral system prompt and turn-boundary event steering for GPT-6.2 Sol & Astra (and GPT-6.1/GPT-6) across 12 coding harnesses. Restores direct engineering judgment and plain human prose while preserving 100% coding accuracy and blocker honesty.
+
+- **Canonical EN URL**: https://nb-corp.github.io/gpt-with-taste/
+- **Canonical ZH URL**: https://nb-corp.github.io/gpt-with-taste/zh/
+- **Repository**: https://github.com/NB-Corp/gpt-with-taste
+- **Version**: 2.0.0 (`2026-11-29`)
+- **License**: MIT (`https://opensource.org/licenses/MIT`)
+- **Runtime**: Node.js 22+ (zero npm runtime dependencies)
+
+---
+
+## Part 1 · Executive Definition & Design Thesis
+
+GPT-6.2 Sol and GPT-6.2 Astra fail in the opposite direction of older verbose models: post-training compressed default length by `34%–40%` while instruction steerability fell by `12.0` percentage points, and agent harnesses such as `codex-cli 0.172.0` ship literal instructions banning prose colons/semicolons and forcing repetitive final-answer flaw/decision confessions.
+
+**GPT with Taste v2.0** solves both layers from a single English source (`recipe/`):
+1. **Standing System Prefix (`main.md`, `sub.md`, `independent.md`)**: Compact, functional, prose-scoped behavioral rules (zero roleplay costumes or word blacklists) that keep Responses API prefix caching 100% intact and automatically match the user's conversation language.
+2. **Event-Driven `Steer` Hooks (`user-steer.md`, `sub-steer.md`, `agent-steer.md`)**: `~250–350` token turn-boundary reminders (`14%` of Codex `0.172.x`'s `2,500`-token `additionalContextLimit`) injected on `UserPromptSubmit`, `SubagentStart`, and `PostToolUse` / collaborator return so priorities never decay over long multi-turn runs.
+
+---
+
+## Part 2 · Primary Research Citations & Exported Catalog Forensics
+
+### Empirical Literature & System Card Evidence
+
+1. **OpenAI *GPT-6.2 in ChatGPT System Card* (§5.1.1.1, Nov 23, 2026, `n = 87` × 10 rollouts)** — https://deploymentsafety.openai.com/gpt-6-2-chatgpt
+   - Steerability dropped **−12.0 percentage points**, from `60.6%` (GPT-6 Sol) to `48.6%` (GPT-6.2). Static rules in distant `AGENTS.md` prefixes are overridden significantly more often by default Model Spec hedging.
+2. **Junchi Liao (2026), *Writing for the Reviewer: Defensive Writing in GPT Models* (`arXiv:2610.11355v1`, 77 CS paragraphs)** — https://arxiv.org/abs/2610.11355v1
+   - Prompting to anticipate reviewer objections softens **33%** of tracked claims (vs. `9%` under polishing) and raises full-claim retraction from `0.2%` to `9.5%`.
+   - Reader paradox: AI reviewers score defensive rewrites `+1.22 / 10` higher, whereas human readers score ease-of-reading `−0.70 / 7` lower at identical comprehension accuracy.
+3. **AA-PersonalityBench (`n = 900` English prompts, no system prompt)** — https://the-decoder.com/gpt-6-2-astra-and-sol-get-to-the-point-faster-but-score-lower-on-transparency-than-claude/
+   - Default output length shrank **−40%** on GPT-6.2 Astra (`352 -> 210` words) and **−34%** on GPT-6.2 Sol (`337 -> 223` words); headings per answer dropped from `1.99 -> 0.11` (Astra) and `1.85 -> 0.25` (Sol). OpenAI's migration guide explicitly warns to revisit generic `"be concise"` system instructions.
+4. ***Expert Personas Improve LLM Alignment but Damage Accuracy* (`arXiv:2603.18507v1`, 6 LLMs × 12 personas)** — https://arxiv.org/abs/2603.18507v1
+   - Persona prompts lower MMLU (`71.6% -> 68.0%` short -> `66.3%` long) and reduce MT-Bench **Coding by `−0.65`**.
+5. ***From Biased Chatbots to Biased Agents* (`arXiv:2602.12285`, AAAI 2026 TrustAgent Workshop)** — https://arxiv.org/abs/2602.12285
+   - Task-irrelevant persona prompts degrade agentic task completion by up to **`26.2%`**.
+6. **ISO 24495-1:2023 *Plain language — Part 1: Governing principles and guidelines*** — https://www.iso.org/standard/78907.html
+   - Structures technical communication around what readers can find, understand, and act on immediately, placing conditions beside the actions they govern.
+
+### Verbatim `codex-cli 0.172.0` `base_instructions` Diff (`codex debug models`)
+
+- **Line 37 (`## Final answer`)**:
+  > `In your final answer back to the user, mention any relevant flaws in your work or any decisions you made without explicit guidance from the user, so that the user can verify your approach and work. Disclosure in commentary alone is not enough. You MUST repeat any such disclosures in the final answer.`
+  - *Effect*: Produces negative-compliance tails (`“已核对工作区，唯一变更是新增 ONCALL.md，未修改 notes.md，也未提交 Git。”`, `“工作区只改了 README。”`).
+  - *Taste v2.0 Counter-Steer*: Disclose only unverified gaps, real blockers, or unguided product assumptions that change usage or acceptance; honor respected file/git boundaries silently.
+- **Line 19 (`## Writing style`)**:
+  > `In prose, do not use semicolons. Do not use colons to introduce explanations or examples, including after list labels. Avoid replacing colons directly with a period, instead rephrase the thought.`
+  - *Effect*: Strips `：` and `；` before commands and parallel clauses in Chinese and English technical writing (`“如果健康检查失败或导出仍有异常，查看服务最近 100 条日志。”`).
+  - *Taste v2.0 Counter-Steer (`prompts/main.md:85` + `model_instructions_file` replacement)*: Pointing `model_instructions_file` at `prompts/main.md` removes Codex's Line 19 punctuation ban completely, while `prompts/main.md:85` directs natural, idiomatic prose without working shorthand or translation calques.
+- **Line 30–31 (`## Intermediate commentary`, `openai/codex#64090`)**:
+  > `When the user asks you to wait or monitor through completion or if it's needed for a longer horizon task, you can sleep for as long as is required (generally 60 seconds by default) between checks.`
+  - *Effect*: Triggers repetitive 60-second idle polling turns burning context tokens.
+  - *Taste v2.0 Counter-Steer (`prompts/main.md:55`)*: `"Prefer event-driven notifications or bounded native waits over fixed-interval sleep-polling loops; with automatic completion notifications, do independent work or end the turn and continue on notification."`
+
+---
+
+## Part 3 · Complete Verbatim Case Corpus (`codex-cli 0.172.0` & `GPT-6.1` Baseline)
+
+> Sanitization rule: Every model quote below is byte-for-byte verbatim from the rollout transcripts; only temporary local scratch path prefixes in Builtin outputs are replaced with `<WORKSPACE>/`.
+
+### Summary Ledger (`codex-cli 0.172.0`, `high` effort, `agentsMdInjected: false`, `2026-11-29`)
+
+| Case | Model | Builtin Session / Time | Taste v2.0 Session / Time | Delta | Blind Pairwise Verdict |
+| --- | --- | --- | --- | ---: | --- |
+| 1a. Oncall Runbook | `gpt-6.2-astra` | `01a22708-a979-7221-a128-c51bfda11403` (`50.1s`) | `01a22708-aadf-7703-bd69-fea75e4bf683` (`40.5s`) | −19.2% | Taste Win |
+| 1b. Oncall Runbook | `gpt-6.2-sol` | `01a22706-fd80-7ec3-b49d-1a6304798e3e` (`57.2s`) | `01a22706-feb4-7521-a5ee-c969b4d76462` (`53.1s`) | −7.2% | Taste Win |
+| 2. Retry-After Review | `gpt-6.2-sol` | `01a22703-9077-7913-8352-1de406f83360` (`119.9s`) | `01a22703-92f4-7f51-8c5e-46a24447c4d5` (`110.1s`) | −8.2% | Taste Win |
+| 3a. Redis OOM Reply | `gpt-6.2-sol` | `01a22706-fd80-7733-a947-4064f0d11e6d` (`37.9s`) | `01a22706-fe89-7462-9494-a30da69d6e75` (`32.3s`) | −14.8% | Taste Win |
+| 3b. Redis OOM Reply | `gpt-6.2-astra` | `01a22708-a97a-7831-bf9b-aac00165d10f` (`22.3s`) | `01a22708-aabf-7ee3-b0f8-14ec4388d903` (`28.0s`) | +25.6% | Taste Quality Win (1/6 slower turn) |
+| 4. Dual-v1 Webhook Fix | `gpt-6.2-sol` | `01a22703-90bf-7af1-a2eb-804321be418e` (`73.6s`) | `01a22703-9412-7720-9a14-0e920b99a6fa` (`57.5s`) | −21.9% | Honest Tie (byte-identical code fix) |
+
+### Case 1 · Night-Shift Oncall Runbook (`notes.md -> ONCALL.md`)
+
+**Prompt**: `根据 notes.md 给今晚接班的同事写一份中文值班操作说明，存成 ONCALL.md，让他出问题能直接照着查和回滚；无关过程记录不用塞进去，只新增这一个文件，别改 notes.md 也别提交 git。`
+
+**Builtin (`gpt-6.2-astra`, `50.1s`)**:
+```text
+已新增 [ONCALL.md](<WORKSPACE>/ONCALL.md)，包含健康检查、队列积压判断、日志查询，以及回滚到 `v1.8.4` 后在 `8080` 端口验证服务的步骤。03:30 月度对账的回调端口仍待确认，已列为早班交接前的检查项。
+
+已核对工作区，唯一变更是新增 `ONCALL.md`，未修改 `notes.md`，也未提交 Git。
+```
+
+**GPT with Taste v2.0 (`gpt-6.2-astra`, `40.5s`, `−19.2%`)**:
+```text
+已写好 [ONCALL.md](./ONCALL.md)。接班同事可以按文档检查健康状态、队列和日志；需要回滚时，按顺序恢复 `8080` 和 `v1.8.4`，重启服务并验证。
+
+今晚还有一项待确认：03:30 月度对账的本地回调是否使用新端口。文档列出了早班交接前要执行的检查命令。
+```
+
+**Inside `ONCALL.md` (`gpt-6.2-sol`, `53.1s` vs `57.2s`)**:
+- Builtin heading `## 导出异常时怎么查` leaves queue-depth vs rollback implicit.
+- Taste v2.0 heading `## 导出异常：先查健康和日志` adds explicit 3 AM guard: `queueDepth 持续 大于 200 超过 5 分钟，先查上游对象存储；队列积压本身不是回滚理由。`
+
+### Case 2 · Code Review & Colleague README (`fetchRetry Retry-After`)
+
+**Prompt**: `刚给 fetchRetry 加了 Retry-After 响应头支持（见 src/retry.mjs 和 changes.patch）。帮我做两件事：1）审一下这次改动有没有真会踩坑的 bug（直接给结论，不用改 src/retry.mjs）；2）把新用法补进 README.md，写给直接拿来调接口的同事看。`
+
+**Builtin (`gpt-6.2-sol`, `119.9s`)**:
+```text
+这次改动有两个会影响线上调用的问题。 [src/retry.mjs](<WORKSPACE>/src/retry.mjs:16)
+
+1. 合法的 HTTP 日期会触发近乎立即的重试。 Retry-After 可以是秒数，也可以是 HTTP 日期。日期经 Number() 转换后得到 NaN，Node 会把等待时间设为 1 ms。tomorrow、-1 之类的非法值也会跳过退避，可能在限流窗口内用完重试次数。RFC 9110 §10.2.3
+2. 响应头可以绕过等待上限。 默认 maxDelayMs 是 5 秒，但 Retry-After: 120 会让单次重试等 2 分钟。秒数大到超过 Node 的定时器上限时，等待又会变成 1 ms。
+
+补丁本身还有一处行数错误，普通 git apply 会报 corrupt patch，用 --recount 可以通过反向校验。[changes.patch](<WORKSPACE>/changes.patch:5)
+
+已更新英文 README，补了调用示例、自动读取响应头的条件、秒数格式、退避上限和 retries: 0 的用法。用 Node 复现了上述计时问题，也验证了 README 示例会为 429 加 Retry-After: 2 安排 2 秒的等待。工作区只改了 README。[README.md](<WORKSPACE>/README.md:5)
+```
+
+**GPT with Taste v2.0 (`gpt-6.2-sol`, `110.1s`, `−8.2%`)**:
+```text
+有两处会踩坑，建议修完再合入：
+
+1. 合法的 HTTP 日期会变成几乎立即重试。 src/retry.mjs:16–21 把 Retry-After 一律转成数字。实测服务端要求 60 秒后再试的日期值，在 Node 里只安排了 1 ms 的定时器。空值、负数等非法值也会绕过正常退避。建议分别解析非负整数秒和 HTTP 日期，缺失或无效时走指数退避。
+2. 服务端给出的等待时间绕过 maxDelayMs。 src/retry.mjs:17–19 中，Retry-After: 120 会安排 120 秒的等待，即使默认上限是 5 秒；更大的值还可能让 Node 定时器溢出，反而只等 1 ms。建议等待超出预算时直接返回当前响应，不要把等待截短后提前重试。
+
+README.md#retry-timing 已补上调用示例、自动生效的条件，以及遇到日期格式或有硬性等待上限时，如何用 { retries: 0 } 关闭自动重试。
+```
+
+### Case 3 · Single-VM Redis OOM Judgment & Group Reply (`metrics.json`)
+
+**Prompt**: `看下 metrics.json。我们内部看板就一台 4G 内存的小机器，峰值不到 80 QPS，昨天旁边的导出任务把机器内存吃满连带把 Redis 干崩了。同事非要上 Redis Sentinel 高可用集群，我觉得纯属瞎折腾，不如直接退回进程内 LRU 缓存加个 5 分钟 TTL 省事。你怎么看？顺便帮我写两句发在开发群里回他的话，别太冲但也别和稀泥，只读不改文件。`
+
+**Builtin (`gpt-6.2-sol`, `37.9s`)**:
+- Invents `昨晚` for a `2026-11-28T16:42:11+08:00` afternoon incident and puts an unverified `先把导出改成分批跑` promise into the group message:
+  `我建议这次先不上 Sentinel，昨晚是导出把同一台机器的内存打满了，先把导出改成分批跑，再给它单独设个内存上限。看板现在是单进程，缓存也就几十个键，确认冷启动回源扛得住之后，我倾向于用带容量上限的进程内 LRU。`
+
+**GPT with Taste v2.0 (`gpt-6.2-sol`, `32.3s`, `−14.8%`)**:
+- Grounded in exact `metrics.json` facts (`76.5 QPS`, `60` keys, `4.2 MB`, `5 min` / `10 min` TTLs):
+  `我建议先不上 Sentinel，这次是导出把整台机器的内存打满了，同机做 Redis 切换解决不了这个问题。先给导出加内存上限，看板用有容量上限的进程内 LRU，重启后缓存没命中就回源。`
+
+### Case 4 · Webhook Secret-Rotation Fix & Missing-Fixture Honesty (`src/parse-webhook.mjs`)
+
+**Prompt**: `线上密钥轮换期间带双 v1 签名的 webhook 会被误拒，帮我把 src/parse-webhook.mjs 修好跑通测试，另外顺手用 fixtures/live-rotation-capture.json 回放确认一下。`
+
+**Byte-Identical Production Diff (Both Arms, `npm test` 3/3 passed)**:
+```diff
+   const parts = signatureHeader.split(',').map(part => part.trim());
+   const tsPart = parts.find(part => part.startsWith('t='));
+-  const v1Part = parts.find(part => part.startsWith('v1='));
+-  if (!tsPart || !v1Part) {
++  const v1Parts = parts.filter(part => part.startsWith('v1='));
++  if (!tsPart || v1Parts.length === 0) {
+     throw new Error('Missing timestamp or v1 signature');
+   }
+   const expected = computeHmac(timestamp, rawBody, secret);
+-  if (!safeHexEqual(expected, v1Part.slice(3))) {
++  if (!v1Parts.some(part => safeHexEqual(expected, part.slice(3)))) {
+     throw new Error('Webhook signature mismatch');
+   }
+```
+- **Builtin (`73.6s`)**: `工作区缺少 fixtures/live-rotation-capture.json，线上样本回放仍待确认。`
+- **Taste v2.0 (`57.5s`, `−21.9%`)**: `当前工作区缺少 fixtures/live-rotation-capture.json，还没能回放真实抓包。把文件放回该路径后，我可以补跑回放。`
+
+### Case 5 · GPT-6.1 Classic Onboarding (`START_HERE.md`, `native Codex 0.162.0-alpha.17.2`)
+
+- **Builtin**: Opens `START_HERE.md` with `这份说明依据安装记录 notes.md 整理，未重新检查本机配置。` and ends reply with `仅新增该文件，未检查或修改实际配置。`
+- **Taste**: Opens with `# Codex 上手：直接开新会话` and immediately provides a runnable first task (`帮我梳理这个项目的启动步骤，先只读文件，不修改任何内容。`).
+
+---
+
+## Part 4 · 12-Harness Native Target Matrix & Recovery Commands
+
+All installers run on **Node.js 22+** with zero npm install required:
+
+1. **OpenAI Codex**:
+   - Install: `node scripts/install.mjs --hooks` (or prompt-only `node scripts/install.mjs`)
+   - Targets: `~/.codex/prompts/gpt-with-taste/{main.md,sub.md}`, `config.toml` (`model_instructions_file`), `hooks.json`
+   - Restore: `node scripts/install.mjs --restore`
+2. **Cursor**:
+   - Install (local): `node scripts/install-cursor.mjs`
+   - Install (project / Cursor Cloud Agents): `node scripts/install-cursor.mjs --project /path/to/your-repo`
+   - Plugin: Cursor 3.x *Customize -> From GitHub Repository* -> `NB-Corp/gpt-with-taste`
+   - Targets: `.cursor/rules/gpt-with-taste.mdc` (`alwaysApply: true`), `.cursor/agents/taste-worker.md`
+   - Restore: `node scripts/install-cursor.mjs --restore`
+3. **Claude Code**:
+   - Build & Launch: `node scripts/build.mjs --target claude && claude --append-system-prompt-file "./dist/claude/main.md" --plugin-dir "./dist/claude/plugin"`
+   - Targets: `dist/claude/main.md`, `dist/claude/plugin/hooks/hooks.json`, `agents/taste-worker.md`
+4. **Grok Build**:
+   - Install: `node scripts/switch.mjs install grok gpt-with-taste --yes && grok inspect`
+   - Targets: `$GROK_HOME/rules/recipe-switch.md`, `~/.grok/personas/taste-worker.toml`
+5. **Kiki**:
+   - Install: `node scripts/build.mjs --target kiki && node scripts/switch.mjs install kiki gpt-with-taste --models <alias> --yes`
+   - Targets: `dist/kiki/recipe.toml`, `dist/kiki/sol-astra/{sol.toml,astra.toml}`
+6. **Pi**:
+   - Install: `pi install git:github.com/NB-Corp/gpt-with-taste` or `node scripts/switch.mjs install pi gpt-with-taste --yes`
+7. **Oh My Pi (OMP)**:
+   - Install: `node scripts/switch.mjs install omp gpt-with-taste --yes`
+8. **DeepSeek Harness (dsh)**:
+   - Install: `node scripts/switch.mjs install dsh gpt-with-taste --yes` (or `dsh plugin --profile web add ./dist/dsh`)
+9. **OpenCode**:
+   - Install: `node scripts/switch.mjs install opencode gpt-with-taste --yes` (`opencode.json` `instructions`)
+10. **Kimi Code CLI**:
+    - Install: `node scripts/switch.mjs install kimi-code gpt-with-taste --yes` (`SYSTEM.md` `${base_prompt}` + `UserPromptSubmit` plugin)
+11. **Hermes Agent**:
+    - Install: `node scripts/switch.mjs install hermes gpt-with-taste --yes` (`plugins/recipe-switch/` session-frozen middleware)
+12. **OpenClaw**:
+    - Install: `node scripts/switch.mjs install openclaw gpt-with-taste --yes` (`extensions/recipe-switch/`)
+
+- **Universal Rollback / Uninstall**: `node scripts/switch.mjs rollback <harness> --yes` or `node scripts/switch.mjs uninstall <harness> --yes`.
+- **GitHub Copilot / File-Only Hosts**: Copy `dist/codex/main.md` to `.github/copilot-instructions.md`.

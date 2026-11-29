@@ -1,0 +1,17 @@
+diff --git a/src/retry.mjs b/src/retry.mjs
+index 4a11c02..9c82e15 100644
+--- a/src/retry.mjs
++++ b/src/retry.mjs
+@@ -13,7 +13,10 @@ export async function fetchRetry(url, init = {}, options = {}) {
+       return response;
+     }
+ 
+-    const delayMs = Math.min(maxDelayMs, baseDelayMs * (2 ** attempt));
++    const retryAfter = response.headers.get('retry-after');
++    const delayMs = retryAfter !== null
++      ? Number(retryAfter) * 1000
++      : Math.min(maxDelayMs, baseDelayMs * (2 ** attempt));
++
+     await new Promise(resolve => setTimeout(resolve, delayMs));
+     attempt += 1;
+   }

@@ -1,10 +1,10 @@
 {
   "name": "gpt-with-taste",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Better judgment. Better taste. Less ceremony. One GPT behavior recipe, compiled for your harness.",
+  "description": "Make GPT-6.2 & coding agents speak plain human language with real judgment and zero defensive ceremony — one behavioral recipe across Codex, Cursor, Claude Code, Kiki, Grok Build, and 7 more harnesses.",
   "repository": { "type": "git", "url": "https://github.com/NB-Corp/gpt-with-taste.git" },
-  "homepage": "https://github.com/NB-Corp/gpt-with-taste#readme",
+  "homepage": "https://nb-corp.github.io/gpt-with-taste/",
   "bugs": { "url": "https://github.com/NB-Corp/gpt-with-taste/issues" },
   "license": "MIT",
   "type": "module",
@@ -13,10 +13,11 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:check": "node scripts/build.mjs --check",
-    "test": "node --test scripts/install.test.mjs scripts/check-updates.test.mjs hooks/steer.test.mjs scripts/build.test.mjs scripts/recipe.test.mjs scripts/switch.test.mjs adapters/claude/claude.test.mjs && node adapters/pi/test.mjs && node adapters/omp/test.mjs",
+    "test": "node --test scripts/install.test.mjs scripts/check-updates.test.mjs hooks/steer.test.mjs scripts/build.test.mjs scripts/recipe.test.mjs scripts/switch.test.mjs adapters/claude/claude.test.mjs adapters/cursor/cursor.test.mjs adapters/grok/grok.test.mjs && node adapters/pi/test.mjs && node adapters/omp/test.mjs",
     "test:codex-plugin": "node --test scripts/plugin-install.test.mjs",
     "test:dsh": "node --test adapters/dsh/dsh.test.mjs",
     "check-updates": "node scripts/check-updates.mjs",
-    "install:codex": "node scripts/install.mjs"
+    "install:codex": "node scripts/install.mjs",
+    "install:cursor": "node scripts/install-cursor.mjs"
   }
 }

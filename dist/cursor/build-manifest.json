@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "recipe": {
+    "id": "gpt-with-taste",
+    "version": "2.0.0",
+    "manifest": "recipe/manifest.json"
+  },
+  "target": "cursor",
+  "adapter": "adapters/cursor/build.mjs",
+  "sources": {
+    "main": "recipe/main.md",
+    "sub": "recipe/sub.md",
+    "independent": "recipe/independent.md",
+    "userSteer": "recipe/user-steer.md",
+    "subSteer": "recipe/sub-steer.md",
+    "agentSteer": "recipe/agent-steer.md"
+  },
+  "files": [
+    "dist/cursor/.cursor-plugin/plugin.json",
+    "dist/cursor/agents/taste-worker.md",
+    "dist/cursor/build-manifest.json",
+    "dist/cursor/rules/gpt-with-taste.mdc",
+    "dist/cursor/user-rules.md"
+  ]
+}

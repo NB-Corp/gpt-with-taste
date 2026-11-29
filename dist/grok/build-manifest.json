@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "recipe": {
+    "id": "gpt-with-taste",
+    "version": "2.0.0",
+    "manifest": "recipe/manifest.json"
+  },
+  "target": "grok",
+  "adapter": "adapters/grok/build.mjs",
+  "sources": {
+    "main": "recipe/main.md",
+    "sub": "recipe/sub.md",
+    "independent": "recipe/independent.md",
+    "userSteer": "recipe/user-steer.md",
+    "subSteer": "recipe/sub-steer.md",
+    "agentSteer": "recipe/agent-steer.md"
+  },
+  "files": [
+    "dist/grok/build-manifest.json",
+    "dist/grok/personas/sub.md",
+    "dist/grok/personas/taste-worker.toml",
+    "dist/grok/rules/gpt-with-taste.md"
+  ]
+}

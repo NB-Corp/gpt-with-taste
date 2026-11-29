@@ -1,0 +1,3 @@
+name = "taste-worker"
+description = "Own a bounded task with judgment, craft, and verification."
+instructions_file = "sub.md"

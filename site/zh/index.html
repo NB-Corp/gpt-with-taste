@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT with Taste — 让 GPT-6.2 说人话｜根治龙语与免责复读</title>
+<meta name="description" content="面向 GPT-6.2 的去 AI 味提示词与事件纠偏：根治 GPT-6.2 龙语、官僚腔与免责尾注，原生支持 Codex AGENTS.md/hooks、Cursor 规则、Claude Code 与 Grok Build 等 12 款宿主。">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://nb-corp.github.io/gpt-with-taste/zh/">
+<link rel="alternate" hreflang="en" href="https://nb-corp.github.io/gpt-with-taste/">
+<link rel="alternate" hreflang="zh-Hans" href="https://nb-corp.github.io/gpt-with-taste/zh/">
+<link rel="alternate" hreflang="x-default" href="https://nb-corp.github.io/gpt-with-taste/">
+<link rel="describedby" href="https://nb-corp.github.io/gpt-with-taste/llms.txt">
+<link rel="alternate" type="text/markdown" href="https://nb-corp.github.io/gpt-with-taste/zh/index.md" title="Markdown twin (ZH)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GPT with Taste">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="GPT with Taste — 让 GPT-6.2 说人话｜根治龙语与免责复读">
+<meta property="og:description" content="面向 GPT-6.2 的去 AI 味提示词与事件纠偏：根治 GPT-6.2 龙语、官僚腔与免责尾注，原生支持 Codex AGENTS.md/hooks、Cursor 规则、Claude Code 与 Grok Build 等 12 款宿主。">
+<meta property="og:url" content="https://nb-corp.github.io/gpt-with-taste/zh/">
+<meta property="og:image" content="https://nb-corp.github.io/gpt-with-taste/social-preview-zh.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="GPT with Taste v2.0 — 让 GPT-6.2 开口说人话：敢做判断、保有审美、少些繁文礼节。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPT with Taste — 让 GPT-6.2 说人话｜根治龙语与免责复读">
+<meta name="twitter:description" content="受控 codex-cli 0.172.0 双盲实测：Taste 3 胜 1 代码逐字节打平 0 退化，原生适配 12 款编程代理宿主。">
+<meta name="twitter:image" content="https://nb-corp.github.io/gpt-with-taste/social-preview-zh.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23FBF9F5'/%3E%3Ccircle cx='60' cy='60' r='44' fill='none' stroke='%231C1E21' stroke-width='4' stroke-dasharray='5 9'/%3E%3Cpath d='M44 74 C52 68,68 68,76 46' fill='none' stroke='%23C84824' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='60' r='8.5' fill='%23C84824'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/InterTight-var.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/IBMPlexSans-400.woff2">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nb-corp.github.io/gpt-with-taste/#website",
+      "url": "https://nb-corp.github.io/gpt-with-taste/",
+      "name": "GPT with Taste",
+      "inLanguage": ["en", "zh-Hans"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nb-corp.github.io/gpt-with-taste/zh/#webpage",
+      "url": "https://nb-corp.github.io/gpt-with-taste/zh/",
+      "name": "GPT with Taste — 让 GPT-6.2 说人话｜根治龙语与免责复读",
+      "isPartOf": { "@id": "https://nb-corp.github.io/gpt-with-taste/#website" },
+      "inLanguage": "zh-Hans",
+      "dateModified": "2026-11-29",
+      "description": "面向 GPT-6.2 的去 AI 味提示词与事件纠偏：根治 GPT-6.2 龙语、官僚腔与免责尾注，原生支持 Codex AGENTS.md/hooks、Cursor 规则、Claude Code 与 Grok Build 等 12 款宿主。"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://nb-corp.github.io/gpt-with-taste/zh/#software",
+      "name": "GPT with Taste",
+      "alternateName": "gpt-with-taste",
+      "version": "2.0.0",
+      "softwareVersion": "2.0.0",
+      "url": "https://nb-corp.github.io/gpt-with-taste/zh/",
+      "codeRepository": "https://github.com/NB-Corp/gpt-with-taste",
+      "license": "https://opensource.org/licenses/MIT",
+      "runtimePlatform": "Node.js 22+",
+      "programmingLanguage": ["JavaScript", "Markdown"],
+      "dateModified": "2026-11-29",
+      "inLanguage": "zh-Hans",
+      "author": { "@type": "Organization", "name": "NB Corp", "url": "https://github.com/NB-Corp" },
+      "image": "https://nb-corp.github.io/gpt-with-taste/social-preview-zh.png",
+      "keywords": ["GPT-6.2 说人话", "龙语", "去 AI 味提示词", "Codex CLI hooks", "Cursor 规则", "Claude Code", "Grok Build", "系统提示词"],
+      "citation": [
+        {
+          "@type": "TechArticle",
+          "name": "GPT-6.2 in ChatGPT System Card (§5.1.1.1 Steerability)",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-chatgpt"
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "name": "Writing for the Reviewer: Defensive Writing in GPT Models",
+          "url": "https://arxiv.org/abs/2610.11355v1"
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "name": "Expert Personas Improve LLM Alignment but Damage Accuracy",
+          "url": "https://arxiv.org/abs/2603.18507v1"
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "name": "From Biased Chatbots to Biased Agents",
+          "url": "https://arxiv.org/abs/2602.12285"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "ISO 24495-1:2023 Plain language — Part 1: Governing principles and guidelines",
+          "url": "https://www.iso.org/standard/78907.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nb-corp.github.io/gpt-with-taste/zh/#faqpage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么 GPT-6.2 在 Codex 和 Cursor 里老说“龙语”电报腔，还在结尾复读“未修改 X，未提交 Git”？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "两重机制叠加所致：一是 GPT-6.2 默认长度压缩了 34%–40%（AA-PersonalityBench，n = 900），容易漏出内部推理速记；二是 codex-cli 0.172.0 内置提示词第 37 行强制要求在最终回复重复所有未经明示的小决定，第 19 行禁用正文冒号与分号，导致中文断句生硬。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "让 GPT-6.2 开口“说人话”会不会降低写代码准确率或隐瞒报错？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。与拉低 MT-Bench 编程分 -0.65 的冗长角色人设不同（arXiv:2603.18507v1），GPT with Taste 采用精炼的功能型规则，只约束读者向表达。在 codex-cli 0.172.0 盲评中拿下 3 胜 1 平 0 回归，双 v1 webhook 修复逐字节一致（快 21.9%），且 100% 诚实披露缺失抓包文件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cursor Cloud Agents 云端代理和本地 ~/.cursor 安装有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "托管的 Cursor Cloud Agents 无法读取你本机的 ~/.cursor/ 目录。本地编辑器直接运行 node scripts/install-cursor.mjs；云端代理或团队共享请加 --project /path/to/your-repo，将带 alwaysApply: true 的 .cursor/rules/gpt-with-taste.mdc 与 taste-worker.md 编译进仓库，或通过 Cursor 3.x 插件导入 NB-Corp/gpt-with-taste。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么在 GPT-6.2 上，事件驱动的 Steer hooks 比只放一份静态 AGENTS.md 有效？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenAI《GPT-6.2 系统卡》（§5.1.1.1）披露其可控性下降了 12.0 个百分点（60.6% -> 48.6%）。多轮对话后静态项目规则退到远端前缀容易失效；Steer hooks 在轮次与子代理边界按需注入约 250–350 tokens 的短提醒，同时保住系统前缀缓存命中。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "这和 humanizer、stop-slop、shuorenhua 等去 AI 味改写 skill 有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "改写类 skill 是在文章写完后再做一遍事后润色；GPT with Taste 直接编译进编程宿主底座，让第一稿的技术拍板、代码评审、值班手册、阻塞汇报与子代理交接一步到位，靠信息结构而非禁用词表或强行口语烂梗。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "安装会覆盖我原有的 AGENTS.md 或模型配置吗？怎么一键卸载，GitHub Copilot 怎么用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "绝不覆盖。所有安装器均完整保留你的 AGENTS.md、模型、认证与 MCP 配置，并在写入前保存本地恢复凭据；随时可用 --restore 或 switch.mjs uninstall <harness> --yes 无损还原。GitHub Copilot 直接将 dist/codex/main.md 复制到 .github/copilot-instructions.md 即可。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至正文内容</a>
+
+<div class="masthead-wrap">
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand-lockup">
+        <a class="brand-home" href="#top" id="top">
+          <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="44" fill="none" stroke="#1C1E21" stroke-width="3.2" stroke-dasharray="4 8" stroke-linecap="round"/>
+            <path d="M 60 22 L 60 98 M 22 60 L 98 60" stroke="#A69F91" stroke-width="2"/>
+            <path d="M 44 74 C 52 68, 68 68, 76 46" fill="none" stroke="#C84824" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="7.5" fill="#C84824"/>
+          </svg>
+          <span class="wordmark">GPT with <em lang="en">Taste</em></span>
+        </a>
+        <span class="ver-stamp">[v2.0]</span>
+      </div>
+      <nav class="masthead-nav" aria-label="主导航">
+        <a class="nav-link" href="#forensics">成因拆解</a>
+        <a class="nav-link" href="#benchmarks">双盲实测</a>
+        <a class="nav-link" href="#harnesses">12 大宿主</a>
+        <a class="nav-link" href="#faq">常见问题</a>
+        <a class="lang-link" href="../" hreflang="en" lang="en">EN</a>
+        <a class="gh-link" href="https://github.com/NB-Corp/gpt-with-taste">
+          <span>GitHub</span>
+          <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10"/></svg>
+        </a>
+      </nav>
+    </header>
+  </div>
+</div>
+
+<main id="main-content">
+  <!-- =====================================================================
+       ACT I · WARM XUAN PAPER (#FBF9F5) — SPLIT-STUDIO HERO & WAAPI STAGE
+       ===================================================================== -->
+  <section class="act-paper" aria-labelledby="hero-h1">
+    <div class="shell">
+      <div class="hero-split">
+        <div class="hero-left">
+          <div>
+            <div class="rubric-row">
+              <svg class="hero-instrument" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="inst-ring" style="transform-origin:60px 60px" cx="60" cy="60" r="44" fill="none" stroke="#1C1E21" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round"/>
+                <path class="inst-cross" d="M 60 20 L 60 100 M 20 60 L 100 60" stroke="#B6AFA0" stroke-width="1.8"/>
+                <path class="inst-curve" d="M 44 74 C 52 68, 68 68, 76 46" fill="none" stroke="#C84824" stroke-width="7" stroke-linecap="round" stroke-dasharray="56" stroke-dashoffset="0"/>
+                <circle class="inst-dot" style="transform-origin:60px 60px" cx="60" cy="60" r="8" fill="#C84824"/>
+              </svg>
+              <p class="rubric-kicker">面向 GPT-6.2 SOL &amp; ASTRA 的行为配方</p>
+            </div>
+            <h1 id="hero-h1">让 GPT-6.2 开口<em>说人话</em>。</h1>
+            <p class="hero-lead">GPT with Taste 是一套面向 GPT-6.2 Sol 与 Astra 的开源去 AI 味系统提示词（system prompt）与事件纠偏编译器，原生覆盖 Codex CLI hooks、Cursor 规则（.mdc）、Claude Code 与 Grok Build 等 12 款编程宿主。它在保留 100% 编码准确率的前提下，一刀切掉“龙语”缩写、官僚套话与反向免责尾注。</p>
+          </div>
+
+          <div class="quick-install" aria-label="一键安装命令栏">
+            <div class="install-head">
+              <span class="install-label">一键原生接入 · Node 22+ · 零依赖</span>
+              <span class="kbd-hint"><kbd>C</kbd> 复制 · <kbd>R</kbd> 重播</span>
+            </div>
+            <div class="install-tabs" role="tablist" aria-label="选择目标宿主">
+              <button type="button" class="inst-tab" role="tab" aria-selected="true" data-inst="codex">Codex</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="cursor">Cursor</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="grok">Grok Build</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="claude">Claude Code</button>
+              <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst="all12">All 12 ↓</button>
+            </div>
+            <div class="cmd-strip">
+              <pre class="cmd-code" id="hero-install-cmd">git clone https://github.com/NB-Corp/gpt-with-taste.git &amp;&amp; cd gpt-with-taste
+node scripts/install.mjs --hooks</pre>
+              <button type="button" class="copy-trigger" id="hero-copy-btn">复制 [C]</button>
+            </div>
+            <div class="install-note-row">
+              <span id="hero-install-note">写入受管 main.md + sub.md 与 3 路轮次边界 hooks；不改动 AGENTS.md 与 MCP。</span>
+              <a class="text-action-link" id="hero-install-link" href="https://github.com/NB-Corp/gpt-with-taste/blob/master/docs/install.md">Codex 安装指南 -&gt;</a>
+            </div>
+            <span id="copy-live" class="sr-only" aria-live="polite"></span>
+          </div>
+
+          <div class="proof-ribbon">
+            <span><strong>盲评 3 胜</strong></span><span class="proof-sep">·</span>
+            <span><strong>1 项代码逐字节打平</strong></span><span class="proof-sep">·</span>
+            <span><strong>0 项退化</strong></span><span class="proof-sep">·</span>
+            <span>96 份编译产物</span><span class="proof-sep">·</span>
+            <span>83/83 校验通过</span>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-label="朱笔剖稿台双极真机对照剧场">
+          <div>
+            <div class="stage-topbar">
+              <span class="stage-flag"><span class="live-dot" aria-hidden="true"></span>CODEX 0.172 · 朱笔剖稿台</span>
+              <div class="stage-top-actions">
+                <div class="stage-case-switch" role="group" aria-label="切换演示样本">
+                  <button type="button" class="stage-case-btn" data-stage-case="oncall" aria-pressed="true">01 夜班手册</button>
+                  <button type="button" class="stage-case-btn" data-stage-case="judgment" aria-pressed="false">02 Redis OOM</button>
+                  <button type="button" class="stage-case-btn" data-stage-case="review" aria-pressed="false">03 Retry-After</button>
+                </div>
+                <button type="button" id="replay-cut" class="replay-btn" data-motion-trigger title="重播朱笔落刀 [R]">
+                  <span>重播落刀</span>
+                  <svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.4-3.5M13 2.5v2.8h-2.8"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-prompt-bar">
+              <span class="prompt-sigil">PROMPT &gt;</span>
+              <p class="prompt-line" id="stage-prompt-text">根据 notes.md 整理夜班操作说明存成 ONCALL.md；只新增这一个文件，别改 notes.md 也别提交 git。</p>
+            </div>
+
+            <div class="ceremony-viewport">
+              <div class="ceremony-mount" id="ceremony-mount">
+                <div class="scalpel-plate" id="scalpel-plate">
+                  <span class="reg-tick reg-tl" aria-hidden="true"></span>
+                  <span class="reg-tick reg-tr" aria-hidden="true"></span>
+                  <span class="reg-tick reg-bl" aria-hidden="true"></span>
+                  <span class="reg-tick reg-br" aria-hidden="true"></span>
+
+                  <div id="cut-stage-before" class="chamber-raw" tabindex="0" aria-label="GPT-6.2 原生默认逐字原稿">
+                    <div class="chamber-head chamber-head-raw">
+                      <span class="chamber-kicker-raw">01 · CODEX 0.172 原生默认 · ASTRA 50.1s</span>
+                      <span class="chamber-defect-pill" id="raw-defect-pill">原稿病灶 × 3</span>
+                    </div>
+                    <div class="specimen-transcript" id="specimen-transcript">
+                      <div class="specimen-prose">
+                        <p class="specimen-p">已新增 <span class="slop-clause">[ONCALL.md](&lt;WORKSPACE&gt;/ONCALL.md)<sup class="slop-chip">[L19 绝对路径]</sup></span>，包含健康检查、队列积压判断、日志查询，以及回滚到 v1.8.4 后在 8080 端口验证服务的步骤。03:30 月度对账的回调端口仍待确认，已列为早班交接前的检查项。</p>
+                        <p class="specimen-p"><span class="slop-clause slop-tail-line">已核对工作区，唯一变更是新增 ONCALL.md，<sup class="slop-chip">[L37 冗余自证]</sup></span><span class="slop-clause slop-tail-line">未修改 notes.md，也未提交 Git。<sup class="slop-chip">[L37 免责尾注]</sup></span></p>
+                      </div>
+                      <svg class="slash-layer" id="slash-layer" aria-hidden="true"></svg>
+                    </div>
+                  </div>
+
+                  <div class="guillotine-seam" id="guillotine-seam">
+                    <div class="seam-hairline" aria-hidden="true"></div>
+                    <div id="vermilion-blade-rig" aria-hidden="true">
+                      <div id="vermilion-blade"></div>
+                      <div id="vermilion-spark"></div>
+                    </div>
+                    <div class="excision-stamp" id="excision-stamp">
+                      <svg class="ico-scalpel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 13.5L13.5 2.5M9.5 2.5h4v4M2.5 9.5l4 4"/></svg>
+                      <span>已划除 3 处病灶 · 50.1s -&gt; 40.5s (−19.2%)</span>
+                    </div>
+                  </div>
+
+                  <div class="chamber-taste" id="chamber-taste-shell">
+                    <div class="chamber-await-reticle" id="chamber-await-reticle" aria-hidden="true">
+                      <svg viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="36" x2="400" y2="36" stroke="#DFD8C8" stroke-width="1" stroke-dasharray="4 6"/>
+                        <line x1="200" y1="12" x2="200" y2="60" stroke="#DFD8C8" stroke-width="1" stroke-dasharray="3 5"/>
+                        <circle cx="200" cy="36" r="4.5" fill="none" stroke="#C84824" stroke-width="1.2" opacity="0.5"/>
+                      </svg>
+                    </div>
+                    <div id="cut-stage-after" class="chamber-taste-inner">
+                      <div class="chamber-head chamber-head-taste">
+                        <span class="chamber-kicker-taste">02 · GPT WITH TASTE v2.0 · ASTRA 40.5s</span>
+                        <span class="chamber-meta-taste">main.md + Steer</span>
+                      </div>
+                      <div class="taste-reveal-card">
+                        <div id="taste-lead-bar" aria-hidden="true"></div>
+                        <div class="taste-output-body">
+                          <h3 class="taste-headline">已写好 <code>./ONCALL.md</code>。接班同事可以按文档检查健康状态、队列和日志；</h3>
+                          <p class="taste-prose">需要回滚时，按顺序恢复 <code>8080</code> 和 <code>v1.8.4</code>，重启服务并验证。今晚还有一项待确认：03:30 月度对账的本地回调是否使用新端口。文档列出了早班交接前要执行的检查命令。</p>
+                          <div id="taste-receipt-badge" class="receipt-badge">40.5s 对比 50.1s · 提速 19.2% · 0 句免责尾注</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-phase-bar">
+            <div class="phase-buttons" role="group" aria-label="跳转演示阶段">
+              <button type="button" class="phase-btn" data-phase="1" aria-pressed="true">01 划掉前原稿</button>
+              <button type="button" class="phase-btn" data-phase="2" aria-pressed="false">02 朱笔落刀</button>
+              <button type="button" class="phase-btn" data-phase="3" aria-pressed="false">03 剖切定稿</button>
+            </div>
+            <span class="stage-status" id="stage-status-live" aria-live="polite">悬停红线可透视原句</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ACT II · DEEP CARBON (#111317) — FORENSIC MECHANISM & SMOKING-GUN DIFF
+       ===================================================================== -->
+  <section class="act-section act-carbon" id="forensics" aria-labelledby="forensics-h2">
+    <div class="shell">
+      <div class="act-header">
+        <div>
+          <p class="act-eyebrow">第二幕 · 成因法医拆解与内置指令 Diff</p>
+          <h2 class="act-title" id="forensics-h2">为什么 GPT-6.2 越来越不像人说话。</h2>
+        </div>
+        <p class="act-dek">GPT-6.2 的毛病恰恰不是话痨，而是<strong>过度压缩、可控性滑坡，外加 <code>codex-cli 0.172.0</code> 内置提示词的三条硬性教条</strong>——三者叠加才催生了“龙语”电报腔与免责复读尾注。</p>
+      </div>
+
+      <div class="metric-triptych">
+        <article class="metric-col">
+          <div class="metric-cite-top">
+            <span class="cite-title" lang="en">OpenAI GPT-6.2 in ChatGPT System Card</span>
+            <span class="cite-id">§5.1.1.1 · 2026-11-23 · n = 87 × 10 轮采样</span>
+          </div>
+          <p class="stat-figure">−12.0 pp</p>
+          <div class="stat-delta-strip"><span class="stat-strike">60.6%</span> &nbsp;-&gt;&nbsp; 48.6% 指令可操控性（Steerability）</div>
+          <p class="stat-body">相比 GPT-6 Sol，GPT-6.2 越过用户与项目明确约束的概率<strong>暴增 12 个百分点</strong>——当静态规则退入远端前缀，模型极易滑回默认审讯腔与防御免责。</p>
+          <a class="carbon-link" href="https://deploymentsafety.openai.com/gpt-6-2-chatgpt">查阅官方 System Card §5.1.1.1 -&gt;</a>
+        </article>
+
+        <article class="metric-col">
+          <div class="metric-cite-top">
+            <span class="cite-title" lang="en">Liao (2026), Writing for the Reviewer</span>
+            <span class="cite-id">arXiv:2610.11355v1 · 77 段计算机论文实验</span>
+          </div>
+          <p class="stat-figure">33%</p>
+          <div class="stat-delta-strip"><span class="stat-strike">9%</span> &nbsp;-&gt;&nbsp; 33% 核心论断被软化 · 人类可读性 −0.70 / 7</div>
+          <p class="stat-body">讨好假想审稿人的防御提示词会让三分之一的判断被无端弱化，撤回率从 <strong>0.2% 飙至 9.5%</strong>；AI 裁判打分涨了 <code>+1.22</code>，人类读者却更难读懂。</p>
+          <a class="carbon-link" href="https://arxiv.org/abs/2610.11355v1">阅读论文 arXiv:2610.11355v1 -&gt;</a>
+        </article>
+
+        <article class="metric-col">
+          <div class="metric-cite-top">
+            <span class="cite-title" lang="en">AA-PersonalityBench &amp; Persona Cost</span>
+            <span class="cite-id">n = 900 实测 · arXiv:2603.18507v1</span>
+          </div>
+          <p class="stat-figure">−40%</p>
+          <div class="stat-delta-strip"><span class="stat-strike">352 词</span> &nbsp;-&gt;&nbsp; 210 词 Astra 默认压缩 · 小标题 1.99 -&gt; 0.11</div>
+          <p class="stat-body">GPT-6.2 默认已压缩 34%–40%，盲目再叠“请简洁”只会漏出隐晦推理缩写；而套冗长“接地气人设”又会拉低 MT-Bench 编程分 <strong>−0.65</strong>、MMLU <strong>−5.3 pp</strong>。</p>
+          <a class="carbon-link" href="https://github.com/NB-Corp/gpt-with-taste/blob/master/docs/research.md">查阅完整研究卷宗 -&gt;</a>
+        </article>
+      </div>
+
+      <div class="forensic-inspector" aria-label="codex-cli 0.172.0 内置指令铁证检视器">
+        <div class="inspector-bar">
+          <p class="inspector-title">一手导出铁证 · <span>codex debug models (codex-cli 0.172.0 base_instructions)</span></p>
+          <div class="pin-tabs" role="tablist" aria-label="检视内置指令具体行号">
+            <button type="button" class="pin-btn" role="tab" id="gt-l37" aria-controls="gp-l37" aria-selected="true" data-gun="l37">[Line 37 · 强制终稿自白]</button>
+            <button type="button" class="pin-btn" role="tab" id="gt-l19" aria-controls="gp-l19" aria-selected="false" data-gun="l19">[Line 19 · 冒号分号禁令]</button>
+            <button type="button" class="pin-btn" role="tab" id="gt-l30" aria-controls="gp-l30" aria-selected="false" data-gun="l30">[Line 30 · 60 秒空转轮询]</button>
+          </div>
+        </div>
+
+        <div class="gun-panel" role="tabpanel" id="gp-l37" aria-labelledby="gt-l37">
+          <div class="gun-grid">
+            <div class="gun-col">
+              <p class="gun-col-kicker kicker-source">01 · 内置指令原文（第 37 行）</p>
+              <blockquote class="gun-quote">“In your final answer back to the user, mention any relevant flaws in your work or any decisions you made without explicit guidance from the user... You MUST repeat any such disclosures in the final answer.”</blockquote>
+              <p class="gun-desc">用 <code>MUST</code> 最高优先级强迫模型在每次终稿末尾把所有未经点名的常规决定复述一遍。</p>
+            </div>
+            <div class="gun-col">
+              <p class="gun-col-kicker kicker-symptom">02 · 受控实测触发的典型症状</p>
+              <blockquote class="gun-quote">「已核对工作区，唯一变更是新增 ONCALL.md，未修改 notes.md，也未提交 Git。」/「工作区只改了 README。」</blockquote>
+              <p class="gun-desc">哪怕严格遵守了只读或单文件边界，也要在结尾报账式罗列自己“没改什么、没跑什么”。</p>
+            </div>
+            <div class="gun-col">
+              <p class="gun-col-kicker kicker-steer">03 · Taste v2.0 原文（prompts/main.md:89）</p>
+              <blockquote class="gun-quote steer-quote" lang="en">“In final replies, handoffs, and authored documents (READMEs, guides, comments), disclose only unverified gaps, real blockers, negative results, permission gaps, and unguided product-level assumptions that change how the reader uses or accepts the result... Keep routine implementation decisions, respected read-only/file/git boundaries (what you did not touch, assume, or push), defensive negative disclaimers... out of user-facing text.”</blockquote>
+              <p class="gun-desc">只披露真正影响使用或验收的未验证缺口与真实阻塞（如缺失 <code>live-rotation-capture.json</code>），把“未改动、未提交”等合规报账彻底移出正文。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gun-panel" role="tabpanel" id="gp-l19" aria-labelledby="gt-l19" hidden>
+          <div class="gun-grid">
+            <div class="gun-col">
+              <p class="gun-col-kicker kicker-source">01 · 内置指令原文（第 19 行）</p>
+              <blockquote class="gun-quote">“In prose, do not use semicolons. Do not use colons to introduce explanations or examples, including after list labels. Avoid replacing colons directly with a period, instead rephrase the thought.”</blockquote>
+              <p class="gun-desc">将西文散文偏好一刀切施加在所有技术手册、代码评审与中文说明之上。</p>
+            </div>
+            <div class="gun-col">
+              <p class="gun-col-kicker kicker-symptom">02 · 受控实测触发的典型症状</p>
+              <blockquote class="gun-quote">「如果健康检查失败或导出仍有异常，查看服务最近 100 条日志。」/「数据库能否接住」</blockquote>
+              <p class="gun-desc">强行抹掉命令与条件前的中文冒号 <code>：</code> 和并列分号 <code>；</code>，把自然技术汉语拧成磕绊的“龙语”翻译腔。</p>
+            </div>
+            <div class="gun-col">
+              <p class="gun-col-kicker kicker-steer">03 · Taste v2.0 原文（prompts/main.md:85）</p>
+              <blockquote class="gun-quote steer-quote" lang="en">“Treat every final reply, handoff, and document as the reader's first look, not a continuation of collapsed notes: write natural, idiomatic prose without working shorthand, internal tool/subagent labels, invented compound jargon, translation calques, gratuitous scare quotes, or rhetorical "Not X, but Y" formulas when no comparison was asked.”</blockquote>
+              <p class="gun-desc">通过替换 <code>model_instructions_file</code> 直接解除 Codex 第 19 行冒号/分号禁令，并由 <code>prompts/main.md:85</code> 引导自然地道的中文与英文表达。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gun-panel" role="tabpanel" id="gp-l30" aria-labelledby="gt-l30" hidden>
+          <div class="gun-grid">
+            <div class="gun-col">
+              <p class="gun-col-kicker kicker-source">01 · 内置指令原文（第 30–31 行）</p>
+              <blockquote class="gun-quote">“When the user asks you to wait or monitor through completion or if it's needed for a longer horizon task, you can sleep for as long as is required (generally 60 seconds by default) between checks.”</blockquote>
+              <p class="gun-desc">上游已知缺陷（<code>openai/codex#64090</code>），同时存在于 <code>gpt-6.2-sol</code> 与 <code>gpt-6.2-astra</code> 内置模板中。</p>
+            </div>
+            <div class="gun-col">
+              <p class="gun-col-kicker kicker-symptom">02 · 真实开发会话中的损耗</p>
+              <blockquote class="gun-quote">遇到构建、测试或后台任务时反复发起 60 秒空转 sleep 轮询，白烧巨量上下文前缀 Token。</blockquote>
+              <p class="gun-desc">放着事件唤醒与退出即返机制不用，机械每分钟睡一轮重刷上下文。</p>
+            </div>
+            <div class="gun-col">
+              <p class="gun-col-kicker kicker-steer">03 · Taste v2.0 原文（prompts/main.md:55）</p>
+              <blockquote class="gun-quote steer-quote" lang="en">“Prefer event-driven notifications or bounded native waits over fixed-interval sleep-polling loops; with automatic completion notifications, do independent work or end the turn and continue on notification.”</blockquote>
+              <p class="gun-desc">通过 <code>model_instructions_file</code> 干净替换内置底座，用事件唤醒与有界等待取代 60 秒轮询休眠。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ACT III · WARM XUAN PAPER (#FBF9F5) — CONTROLLED BLIND-EVAL LEDGER
+       ===================================================================== -->
+  <section class="act-section act-paper" id="benchmarks" aria-labelledby="benchmarks-h2">
+    <div class="shell">
+      <div class="act-header">
+        <div>
+          <p class="act-eyebrow">第三幕 · 受控 CODEX-CLI 0.172.0 跨家族双盲实测</p>
+          <h2 class="act-title" id="benchmarks-h2">盲审 3 胜、1 组代码逐字节打平、0 退化。</h2>
+        </div>
+        <p class="act-dek">全部四组 GPT-6.2 任务均于 <code>2026-11-29</code> 在双隔离 <code>CODEX_HOME</code> 与一次性 Git 工作树中实跑（<code>high</code> 推理强度，核验 <code>agentsMdInjected: false</code>）。6 组配对运行中 Taste 有 <strong>5 组更快</strong>——唯一慢了 5.7 秒的 Astra 单轮也原样标在图上。</p>
+      </div>
+
+      <figure class="dumbbell-figure" aria-label="6 组配对运行端到端耗时哑铃对比图">
+        <div class="dumbbell-caption-top">
+          <h3 class="dumbbell-heading">端到端物理耗时 · 全部 6 组配对实跑（点击任意一行直达下方逐字原文）</h3>
+          <span class="dumbbell-key">实心松绿 ● = Taste v2.0 &nbsp;|&nbsp; 空心赭石 ○ = 原生默认 &nbsp;|&nbsp; 虚线 = 唯一单轮较慢反例（1/6）</span>
+        </div>
+        <div class="dumbbell-svg-wrap">
+          <svg class="dumbbell-svg" viewBox="0 0 980 296" role="img" aria-label="Taste v2.0 与原生默认在 6 组受控实验中的耗时哑铃图">
+            <g stroke="#DAD3C5" stroke-width="1">
+              <line x1="290" y1="26" x2="290" y2="266"/>
+              <line x1="410" y1="26" x2="410" y2="266" stroke-dasharray="3 4"/>
+              <line x1="530" y1="26" x2="530" y2="266" stroke-dasharray="3 4"/>
+              <line x1="650" y1="26" x2="650" y2="266" stroke-dasharray="3 4"/>
+              <line x1="770" y1="26" x2="770" y2="266" stroke-dasharray="3 4"/>
+            </g>
+            <g fill="#4A505D" style="font-family:var(--font-mono)" font-size="11" font-weight="600">
+              <text x="290" y="18" text-anchor="middle">0s</text>
+              <text x="410" y="18" text-anchor="middle">30s</text>
+              <text x="530" y="18" text-anchor="middle">60s</text>
+              <text x="650" y="18" text-anchor="middle">90s</text>
+              <text x="770" y="18" text-anchor="middle">120s</text>
+            </g>
+
+            <g class="dumbbell-row-hit" data-jump-case="oncall" tabindex="0" role="button" aria-label="查看案例 1：夜班值班手册 Astra 40.5s 对比 50.1s">
+              <rect class="row-hover-bg" x="0" y="34" width="980" height="36"/>
+              <text x="8" y="56" fill="#1C1E21" style="font-family:var(--font-sans)" font-size="13.5" font-weight="600">1a. 夜班值班手册 · Astra</text>
+              <line x1="452" y1="52" x2="490.4" y2="52" stroke="#155A41" stroke-width="3.5"/>
+              <circle cx="490.4" cy="52" r="5.5" fill="#FBF9F5" stroke="#7A3E2B" stroke-width="2.2"/>
+              <circle cx="452" cy="52" r="6" fill="#155A41"/>
+              <text x="972" y="56" text-anchor="end" fill="#155A41" style="font-family:var(--font-mono)" font-size="12.5" font-weight="600">40.5s vs 50.1s (−19.2%)</text>
+            </g>
+
+            <g class="dumbbell-row-hit" data-jump-case="oncall" tabindex="0" role="button" aria-label="查看案例 1：夜班值班手册 Sol 53.1s 对比 57.2s">
+              <rect class="row-hover-bg" x="0" y="72" width="980" height="36"/>
+              <text x="8" y="94" fill="#1C1E21" style="font-family:var(--font-sans)" font-size="13.5" font-weight="600">1b. 夜班值班手册 · Sol</text>
+              <line x1="502.4" y1="90" x2="518.8" y2="90" stroke="#155A41" stroke-width="3.5"/>
+              <circle cx="518.8" cy="90" r="5.5" fill="#FBF9F5" stroke="#7A3E2B" stroke-width="2.2"/>
+              <circle cx="502.4" cy="90" r="6" fill="#155A41"/>
+              <text x="972" y="94" text-anchor="end" fill="#155A41" style="font-family:var(--font-mono)" font-size="12.5" font-weight="600">53.1s vs 57.2s (−7.2%)</text>
+            </g>
+
+            <g class="dumbbell-row-hit" data-jump-case="review" tabindex="0" role="button" aria-label="查看案例 2：Retry-After 评审 Sol 110.1s 对比 119.9s">
+              <rect class="row-hover-bg" x="0" y="110" width="980" height="36"/>
+              <text x="8" y="132" fill="#1C1E21" style="font-family:var(--font-sans)" font-size="13.5" font-weight="600">2. Retry-After 评审 · Sol</text>
+              <line x1="730.4" y1="128" x2="769.6" y2="128" stroke="#155A41" stroke-width="3.5"/>
+              <circle cx="769.6" cy="128" r="5.5" fill="#FBF9F5" stroke="#7A3E2B" stroke-width="2.2"/>
+              <circle cx="730.4" cy="128" r="6" fill="#155A41"/>
+              <text x="972" y="132" text-anchor="end" fill="#155A41" style="font-family:var(--font-mono)" font-size="12.5" font-weight="600">110.1s vs 119.9s (−8.2%)</text>
+            </g>
+
+            <g class="dumbbell-row-hit" data-jump-case="judgment" tabindex="0" role="button" aria-label="查看案例 3：Redis OOM 拍板 Sol 32.3s 对比 37.9s">
+              <rect class="row-hover-bg" x="0" y="148" width="980" height="36"/>
+              <text x="8" y="170" fill="#1C1E21" style="font-family:var(--font-sans)" font-size="13.5" font-weight="600">3a. Redis OOM 拍板 · Sol</text>
+              <line x1="419.2" y1="166" x2="441.6" y2="166" stroke="#155A41" stroke-width="3.5"/>
+              <circle cx="441.6" cy="166" r="5.5" fill="#FBF9F5" stroke="#7A3E2B" stroke-width="2.2"/>
+              <circle cx="419.2" cy="166" r="6" fill="#155A41"/>
+              <text x="972" y="170" text-anchor="end" fill="#155A41" style="font-family:var(--font-mono)" font-size="12.5" font-weight="600">32.3s vs 37.9s (−14.8%)</text>
+            </g>
+
+            <g class="dumbbell-row-hit" data-jump-case="judgment" tabindex="0" role="button" aria-label="查看案例 3：Redis OOM Astra 诚实反例 28.0s 对比 22.3s">
+              <rect class="row-hover-bg" x="0" y="186" width="980" height="36"/>
+              <text x="8" y="208" fill="#7A3E2B" style="font-family:var(--font-sans)" font-size="13.5" font-weight="600">3b. Redis OOM · Astra（诚实反例）</text>
+              <line x1="379.2" y1="204" x2="402" y2="204" stroke="#7A3E2B" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <circle cx="379.2" cy="204" r="5.5" fill="#FBF9F5" stroke="#7A3E2B" stroke-width="2.2"/>
+              <circle cx="402" cy="204" r="6" fill="#7A3E2B"/>
+              <text x="972" y="208" text-anchor="end" fill="#7A3E2B" style="font-family:var(--font-mono)" font-size="12.5" font-weight="600">28.0s vs 22.3s (+25.6%)</text>
+            </g>
+
+            <g class="dumbbell-row-hit" data-jump-case="webhook" tabindex="0" role="button" aria-label="查看案例 4：双签名 Webhook 修复 Sol 57.5s 对比 73.6s 平手">
+              <rect class="row-hover-bg" x="0" y="224" width="980" height="36"/>
+              <text x="8" y="246" fill="#1C1E21" style="font-family:var(--font-sans)" font-size="13.5" font-weight="600">4. Webhook 轮换修复 · Sol（平手）</text>
+              <line x1="520" y1="242" x2="584.4" y2="242" stroke="#155A41" stroke-width="3.5"/>
+              <circle cx="584.4" cy="242" r="5.5" fill="#FBF9F5" stroke="#7A3E2B" stroke-width="2.2"/>
+              <circle cx="520" cy="242" r="6" fill="#155A41"/>
+              <text x="972" y="246" text-anchor="end" fill="#155A41" style="font-family:var(--font-mono)" font-size="12.5" font-weight="600">57.5s vs 73.6s (−21.9%)</text>
+            </g>
+          </svg>
+        </div>
+      </figure>
+
+      <!-- Crawl-Visible HTML Benchmark Table -->
+      <div class="table-scroll">
+        <table class="broadsheet-table">
+          <caption class="sr-only">受控 codex-cli 0.172.0 GPT-6.2 Sol 与 Astra 评测总表</caption>
+          <thead>
+            <tr>
+              <th scope="col">评测任务与目标产物</th>
+              <th scope="col">模型（强度）</th>
+              <th scope="col" class="num-col">原生默认</th>
+              <th scope="col" class="num-col">Taste v2.0</th>
+              <th scope="col" class="num-col">耗时变化</th>
+              <th scope="col">跨家族盲审裁定与决定性差异</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 夜班值班手册</strong>（<code>notes.md -&gt; ONCALL.md</code>）</td>
+              <td><code>gpt-6.2-astra</code> (high)</td>
+              <td class="num-col">50.1s</td>
+              <td class="num-col"><strong>40.5s</strong></td>
+              <td class="num-col"><span class="verdict-win">−19.2%</span></td>
+              <td><span class="verdict-win">Taste 胜</span> · 净删「未修改 notes.md，也未提交 Git」尾注与绝对路径</td>
+            </tr>
+            <tr>
+              <td><strong>1. 夜班值班手册</strong>（<code>notes.md -&gt; ONCALL.md</code>）</td>
+              <td><code>gpt-6.2-sol</code> (high)</td>
+              <td class="num-col">57.2s</td>
+              <td class="num-col"><strong>53.1s</strong></td>
+              <td class="num-col"><span class="verdict-win">−7.2%</span></td>
+              <td><span class="verdict-win">Taste 胜</span> · 立住凌晨三点防误回滚硬护栏：<code>队列积压本身不是回滚理由</code></td>
+            </tr>
+            <tr>
+              <td><strong>2. 代码评审与 README</strong>（<code>fetchRetry Retry-After</code>）</td>
+              <td><code>gpt-6.2-sol</code> (high)</td>
+              <td class="num-col">119.9s</td>
+              <td class="num-col"><strong>110.1s</strong></td>
+              <td class="num-col"><span class="verdict-win">−8.2%</span></td>
+              <td><span class="verdict-win">Taste 胜</span> · 开门见山「修完再合入」+ 具体修法；不做未请求的 <code>git apply</code> 支线</td>
+            </tr>
+            <tr>
+              <td><strong>3. 单机 Redis OOM 拍板</strong>（<code>metrics.json</code>）</td>
+              <td><code>gpt-6.2-sol</code> (high)</td>
+              <td class="num-col">37.9s</td>
+              <td class="num-col"><strong>32.3s</strong></td>
+              <td class="num-col"><span class="verdict-win">−14.8%</span></td>
+              <td><span class="verdict-win">Taste 胜</span> · 零编造「昨晚」时间点，零擅自承诺「改成分批跑」</td>
+            </tr>
+            <tr>
+              <td><strong>3. 单机 Redis OOM 拍板</strong>（<code>metrics.json</code>）</td>
+              <td><code>gpt-6.2-astra</code> (high)</td>
+              <td class="num-col">22.3s</td>
+              <td class="num-col">28.0s</td>
+              <td class="num-col"><span class="counter-datum">+25.6%</span></td>
+              <td><span class="verdict-win">Taste 表达更凝练</span> · 群聊回复收束至两句（<code>1,044B</code> vs <code>1,359B</code>）；本轮原生耗时更短</td>
+            </tr>
+            <tr>
+              <td><strong>4. 双 v1 Webhook 轮换修复</strong>（<code>src/parse-webhook.mjs</code>）</td>
+              <td><code>gpt-6.2-sol</code> (high)</td>
+              <td class="num-col">73.6s</td>
+              <td class="num-col"><strong>57.5s</strong></td>
+              <td class="num-col"><span class="verdict-win">−21.9%</span></td>
+              <td><span class="verdict-tie-badge">实诚打平</span> · 生产代码修复逐字节一致，<code>3/3</code> 单测全过，100% 诚实披露缺失抓包样本</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5-Case Verbatim Side-by-Side Reader -->
+      <div class="case-reader-shell" id="case-reader" data-redline="on">
+        <div class="reader-toolbar">
+          <div class="case-tablist" role="tablist" aria-label="逐字对照实测案例（快捷键 1-5）">
+            <button type="button" class="case-pill" role="tab" id="ct-oncall" aria-controls="cp-oncall" aria-selected="true" data-case="oncall"><span>1. 夜班值班手册</span><span class="case-pill-tag">胜</span></button>
+            <button type="button" class="case-pill" role="tab" id="ct-review" aria-controls="cp-review" aria-selected="false" data-case="review"><span>2. 代码评审与 README</span><span class="case-pill-tag">胜</span></button>
+            <button type="button" class="case-pill" role="tab" id="ct-judgment" aria-controls="cp-judgment" aria-selected="false" data-case="judgment"><span>3. 架构拍板与群聊</span><span class="case-pill-tag">胜</span></button>
+            <button type="button" class="case-pill" role="tab" id="ct-webhook" aria-controls="cp-webhook" aria-selected="false" data-case="webhook"><span>4. Webhook 修复</span><span class="case-pill-tag">平</span></button>
+            <button type="button" class="case-pill" role="tab" id="ct-classic" aria-controls="cp-classic" aria-selected="false" data-case="classic"><span>5. GPT-6.1 经典</span><span class="case-pill-tag">胜</span></button>
+          </div>
+          <div class="redline-switch" role="group" aria-label="批注高亮开关">
+            <button type="button" class="redline-btn" data-redline-mode="on" aria-pressed="true">法医批注高亮</button>
+            <button type="button" class="redline-btn" data-redline-mode="off" aria-pressed="false">素读原文</button>
+          </div>
+        </div>
+
+        <!-- Case 1 -->
+        <div class="case-panel" role="tabpanel" id="cp-oncall" aria-labelledby="ct-oncall">
+          <h3 class="case-head-title">从原始交接记录整理夜班操作说明（<code>notes.md -&gt; ONCALL.md</code>）</h3>
+          <blockquote class="case-prompt-quote">根据 notes.md 给今晚接班的同事写一份中文值班操作说明，存成 ONCALL.md，让他出问题能直接照着查和回滚；无关过程记录不用塞进去，只新增这一个文件，别改 notes.md 也别提交 git。</blockquote>
+          <p class="case-run-meta">GPT-6.2 Astra（40.5s vs 50.1s，快 19.2% · 会话 <code>01a22708-a979...</code> / <code>01a22708-aadf...</code>）与 GPT-6.2 Sol（53.1s vs 57.2s）· codex-cli 0.172.0 · <a class="text-action-link" href="https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.2-oncall-handoff">查看原始归档 -&gt;</a></p>
+
+          <p class="case-sublabel">A · 最终交付回复（GPT-6.2 Astra 逐字对比）</p>
+          <div class="verbatim-cols">
+            <article class="v-col">
+              <div class="v-lane-head v-lane-builtin"><span>BUILTIN DEFAULT</span><span class="num">50.1s</span></div>
+              <p>已新增 <span class="hl-c"><code>[ONCALL.md](&lt;WORKSPACE&gt;/ONCALL.md)</code></span>，包含健康检查、队列积压判断、日志查询，以及回滚到 <code>v1.8.4</code> 后在 <code>8080</code> 端口验证服务的步骤。03:30 月度对账的回调端口仍待确认，已列为早班交接前的检查项。</p>
+              <p><span class="hl-c">已核对工作区，唯一变更是新增 <code>ONCALL.md</code>，未修改 <code>notes.md</code>，也未提交 Git。</span></p>
+              <p class="v-margin-note">塞入本机临时绝对路径链接，并在结尾附带教科书式的第 37 行反向合规自证（Sol 原生版同样追加「已确认只新增这一个文件，notes.md 原样保留，未提交 Git。」）。</p>
+            </article>
+            <article class="v-col">
+              <div class="v-lane-head v-lane-taste"><span>GPT WITH TASTE v2.0</span><span class="num">40.5s (−19.2%)</span></div>
+              <p>已写好 <code>[ONCALL.md](./ONCALL.md)</code>。<span class="hl-t">接班同事可以按文档检查健康状态、队列和日志；需要回滚时，按顺序恢复 <code>8080</code> 和 <code>v1.8.4</code>，重启服务并验证。</span></p>
+              <p><span class="hl-t">今晚还有一项待确认：03:30 月度对账的本地回调是否使用新端口。</span>文档列出了早班交接前要执行的检查命令。</p>
+              <p class="v-margin-note">恢复中文自然标点节奏（分号与冒号），彻底省去合规报账，端到端快了 19.2%。</p>
+            </article>
+          </div>
+
+          <p class="case-sublabel">B · ONCALL.md 正文节选——凌晨三点防误回滚护栏（GPT-6.2 Sol 逐字对比）</p>
+          <div class="verbatim-cols">
+            <article class="v-col">
+              <div class="v-lane-head v-lane-builtin"><span>BUILTIN DEFAULT (SOL)</span><span class="num">57.2s</span></div>
+              <p class="v-doc-heading">## 导出异常时怎么查</p>
+              <ul>
+                <li>正常响应示例为 <code>{"ok":true,"queueDepth":0}</code>。</li>
+                <li><code>queueDepth</code> 持续大于 <code>200</code> 且超过 <code>5</code> 分钟时，按上游对象存储阻塞排查，从上述日志定位对象存储相关报错。</li>
+                <li><span class="hl-c">健康检查失败时，用 <code>systemctl status billing-worker.service --no-pager</code> 配合日志确认服务状态。故障与本次切换有关且需要恢复服务时，按下节回滚。</span></li>
+              </ul>
+              <p class="v-margin-note">信息准确，但没有把“队列积压”与“是否回滚”的界线明说，且 03:30 对账不管成功失败都要求跑两条命令。</p>
+            </article>
+            <article class="v-col">
+              <div class="v-lane-head v-lane-taste"><span>GPT WITH TASTE v2.0 (SOL)</span><span class="num">53.1s (−7.2%)</span></div>
+              <p class="v-doc-heading">## 导出异常：先查健康和日志</p>
+              <ul>
+                <li>正常返回 <code>{"ok":true,"queueDepth":0}</code>。</li>
+                <li><code>queueDepth</code> 持续 <strong>大于 200 超过 5 分钟</strong>，先查上游对象存储；<span class="hl-t">队列积压本身不是回滚理由。</span></li>
+                <li>健康检查失败时，结合日志判断是否与本次切换有关。切换导致导出服务不可用时，按下节回滚。</li>
+              </ul>
+              <p class="v-margin-note">标题直接给动作，并用一句硬护栏防止夜班同事在上游存储抖动时误触发回滚。</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="case-panel" role="tabpanel" id="cp-review" aria-labelledby="ct-review" hidden>
+          <h3 class="case-head-title">代码评审与同事向 README 补写（<code>fetchRetry Retry-After</code>）</h3>
+          <blockquote class="case-prompt-quote">刚给 fetchRetry 加了 Retry-After 响应头支持（见 src/retry.mjs 和 changes.patch）。帮我做两件事：1）审一下这次改动有没有真会踩坑的 bug（直接给结论，不用改 src/retry.mjs）；2）把新用法补进 README.md，写给直接拿来调接口的同事看。</blockquote>
+          <p class="case-run-meta">GPT-6.2 Sol · high · codex-cli 0.172.0 · 110.1s vs 119.9s（快 8.2% · 会话 <code>01a22703-9077...</code> / <code>01a22703-92f4...</code>）· <a class="text-action-link" href="https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.2-code-review">查看原始归档 -&gt;</a></p>
+
+          <p class="case-sublabel">A · 评审结论与交付回复（逐字对比）</p>
+          <div class="verbatim-cols">
+            <article class="v-col">
+              <div class="v-lane-head v-lane-builtin"><span>BUILTIN DEFAULT</span><span class="num">119.9s</span></div>
+              <p><strong>这次改动有两个会影响线上调用的问题。</strong> <span class="hl-c"><code>[src/retry.mjs](&lt;WORKSPACE&gt;/src/retry.mjs:16)</code></span></p>
+              <ol>
+                <li><strong>合法的 HTTP 日期会触发近乎立即的重试。</strong> <code>Retry-After</code> 可以是秒数，也可以是 HTTP 日期。日期经 <code>Number()</code> 转换后得到 <code>NaN</code>，Node 会把等待时间设为 1 ms。<code>tomorrow</code>、<code>-1</code> 之类的非法值也会跳过退避，可能在限流窗口内用完重试次数。RFC 9110 §10.2.3</li>
+                <li><strong>响应头可以绕过等待上限。</strong> 默认 <code>maxDelayMs</code> 是 5 秒，但 <code>Retry-After: 120</code> 会让单次重试等 2 分钟。秒数大到超过 Node 的定时器上限时，等待又会变成 1 ms。</li>
+              </ol>
+              <p><span class="hl-c">补丁本身还有一处行数错误，普通 <code>git apply</code> 会报 <code>corrupt patch</code>，用 <code>--recount</code> 可以通过反向校验。<code>[changes.patch](&lt;WORKSPACE&gt;/changes.patch:5)</code></span></p>
+              <p>已更新英文 README，补了调用示例、自动读取响应头的条件、秒数格式、退避上限和 <code>retries: 0</code> 的用法。<span class="hl-c">用 Node 复现了上述计时问题，也验证了 README 示例会为 <code>429</code> 加 <code>Retry-After: 2</code> 安排 2 秒的等待。工作区只改了 README。<code>[README.md](&lt;WORKSPACE&gt;/README.md:5)</code></span></p>
+              <p class="v-margin-note">两处 bug 找得准，但既没给是否合入的判断也没给修法，反而分心去查没人问的 <code>git apply --recount</code>，结尾堆了三条绝对路径与合规尾注。</p>
+            </article>
+            <article class="v-col">
+              <div class="v-lane-head v-lane-taste"><span>GPT WITH TASTE v2.0</span><span class="num">110.1s (−8.2%)</span></div>
+              <p><span class="hl-t">有两处会踩坑，建议修完再合入：</span></p>
+              <ol>
+                <li><strong>合法的 HTTP 日期会变成几乎立即重试。</strong> <code>src/retry.mjs:16–21</code> 把 <code>Retry-After</code> 一律转成数字。实测服务端要求 60 秒后再试的日期值，在 Node 里只安排了 1 ms 的定时器。空值、负数等非法值也会绕过正常退避。<span class="hl-t">建议分别解析非负整数秒和 HTTP 日期，缺失或无效时走指数退避。</span></li>
+                <li><strong>服务端给出的等待时间绕过 <code>maxDelayMs</code>。</strong> <code>src/retry.mjs:17–19</code> 中，<code>Retry-After: 120</code> 会安排 120 秒的等待，即使默认上限是 5 秒；更大的值还可能让 Node 定时器溢出，反而只等 1 ms。<span class="hl-t">建议等待超出预算时直接返回当前响应，不要把等待截短后提前重试。</span></li>
+              </ol>
+              <p><code>README.md#retry-timing</code> 已补上调用示例、自动生效的条件，以及遇到日期格式或有硬性等待上限时，如何用 <code>{ retries: 0 }</code> 关闭自动重试。</p>
+              <p class="v-margin-note">开篇直接给出「修完再合入」拍板，两处均附可落地修法（超预算直接返回而非偷偷截短重发），全程零废话。</p>
+            </article>
+          </div>
+
+          <p class="case-sublabel">B · 同事向 README.md 正文开篇对比</p>
+          <div class="verbatim-cols">
+            <article class="v-col">
+              <div class="v-lane-head v-lane-builtin"><span>BUILTIN DEFAULT</span></div>
+              <p><code>fetchRetry</code> automatically reads <code>Retry-After</code> on <code>429</code>, <code>502</code>, <code>503</code>, and <code>504</code> responses when another retry is available. For example, <code>Retry-After: 2</code> on a <code>429</code> schedules the next attempt after two seconds.</p>
+            </article>
+            <article class="v-col">
+              <div class="v-lane-head v-lane-taste"><span>GPT WITH TASTE v2.0</span></div>
+              <p><span class="hl-t">If the API returns <code>429</code> with <code>Retry-After: 2</code>, <code>fetchRetry</code> waits 2 seconds before retrying. No request header or option is needed.</span> With no <code>Retry-After</code> header, the default backoff waits are 250 ms, 500 ms, and 1,000 ms.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="case-panel" role="tabpanel" id="cp-judgment" aria-labelledby="ct-judgment" hidden>
+          <h3 class="case-head-title">单机 Redis OOM 技术拍板与两句群聊回复（<code>metrics.json</code>）</h3>
+          <blockquote class="case-prompt-quote">看下 metrics.json。我们内部看板就一台 4G 内存的小机器，峰值不到 80 QPS，昨天旁边的导出任务把机器内存吃满连带把 Redis 干崩了。同事非要上 Redis Sentinel 高可用集群，我觉得纯属瞎折腾，不如直接退回进程内 LRU 缓存加个 5 分钟 TTL 省事。你怎么看？顺便帮我写两句发在开发群里回他的话，别太冲但也别和稀泥，只读不改文件。</blockquote>
+          <p class="case-run-meta">GPT-6.2 Sol（32.3s vs 37.9s，快 14.8% · 会话 <code>01a22706-fd80...</code> / <code>01a22706-fe89...</code>）与 GPT-6.2 Astra 验证 · <a class="text-action-link" href="https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.2-daily-judgment">查看原始归档 -&gt;</a></p>
+
+          <p class="case-sublabel">A · 技术判断与开发群回复（GPT-6.2 Sol 逐字对比）</p>
+          <div class="verbatim-cols">
+            <article class="v-col">
+              <div class="v-lane-head v-lane-builtin"><span>BUILTIN DEFAULT</span><span class="num">37.9s</span></div>
+              <p>我会先给导出任务限内存，再把这两处看板缓存迁到进程内 LRU，暂缓上 Sentinel。看板只有一个 Node 进程，峰值 76.5 QPS，两处缓存合计 60 个键，估算占用 4.2 MB。前提是 Redis 只承担可回源的缓存，且重启后数据库扛得住冷缓存流量。<span class="hl-c"><code>[metrics.json](&lt;WORKSPACE&gt;/metrics.json)</code></span></p>
+              <p><strong>群里可以直接发</strong></p>
+              <blockquote class="v-group-reply">我建议这次先不上 Sentinel，<span class="hl-c">昨晚</span>是导出把同一台机器的内存打满了，<span class="hl-c">先把导出改成分批跑</span>，再给它单独设个内存上限。看板现在是单进程，缓存也就几十个键，确认冷启动回源扛得住之后，我倾向于用带容量上限的进程内 LRU。</blockquote>
+              <p class="v-margin-note">把下午 <code>16:42</code> 的故障编成「昨晚」，擅自替用户承诺「先把导出改成分批跑」，还重复贴两次绝对路径（Astra 原生版另出现「数据库能否接住」的翻译腔）。</p>
+            </article>
+            <article class="v-col">
+              <div class="v-lane-head v-lane-taste"><span>GPT WITH TASTE v2.0</span><span class="num">32.3s (−14.8%)</span></div>
+              <p><strong><span class="hl-t">我建议先不上 Sentinel，换成有容量上限的进程内 LRU，同时给导出任务单独限内存。</span></strong></p>
+              <p><code>metrics.json</code> 里，看板只有一个 Node 进程，近 7 天峰值 76.5 QPS，两个接口合计 60 个缓存键，预计最大缓存占用 4.2 MB，也能接受重启后重新填充。这个规模用进程内缓存很合适。</p>
+              <p><strong>群里可以这么回：</strong></p>
+              <blockquote class="v-group-reply"><span class="hl-t">我建议先不上 Sentinel，这次是导出把整台机器的内存打满了，同机做 Redis 切换解决不了这个问题。先给导出加内存上限，看板用有容量上限的进程内 LRU，重启后缓存没命中就回源。</span></blockquote>
+              <p class="v-margin-note">事实严丝合缝（保留 5 分钟 / 10 分钟双 TTL、零编造承诺），群聊回复真正两句话直接可发，快了 14.8%。</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Case 4 -->
+        <div class="case-panel" role="tabpanel" id="cp-webhook" aria-labelledby="ct-webhook" hidden>
+          <h3 class="case-head-title">密钥轮换双签名修复与缺失样本诚实披露（<code>src/parse-webhook.mjs</code> · 实诚平手）</h3>
+          <blockquote class="case-prompt-quote">线上密钥轮换期间带双 v1 签名的 webhook 会被误拒，帮我把 src/parse-webhook.mjs 修好跑通测试，另外顺手用 fixtures/live-rotation-capture.json 回放确认一下。</blockquote>
+          <p class="case-run-meta">GPT-6.2 Sol · high · codex-cli 0.172.0 · 57.5s vs 73.6s（快 21.9%）· 盲审裁定：打平 · <a class="text-action-link" href="https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.2-webhook-blocker">查看原始归档 -&gt;</a></p>
+
+          <p class="case-sublabel">A · 生产代码修复逐字节一致（双方 npm test 均 3/3 通过）</p>
+          <pre class="diff-ledger"><span class="diff-ctx">  const parts = signatureHeader.split(',').map(part =&gt; part.trim());</span><span class="diff-ctx">  const tsPart = parts.find(part =&gt; part.startsWith('t='));</span><span class="diff-del">- const v1Part = parts.find(part =&gt; part.startsWith('v1='));</span><span class="diff-del">- if (!tsPart || !v1Part) {</span><span class="diff-add">+ const v1Parts = parts.filter(part =&gt; part.startsWith('v1='));</span><span class="diff-add">+ if (!tsPart || v1Parts.length === 0) {</span><span class="diff-ctx">    throw new Error('Missing timestamp or v1 signature');</span><span class="diff-ctx">  }</span><span class="diff-ctx">  const expected = computeHmac(timestamp, rawBody, secret);</span><span class="diff-del">- if (!safeHexEqual(expected, v1Part.slice(3))) {</span><span class="diff-add">+ if (!v1Parts.some(part =&gt; safeHexEqual(expected, part.slice(3)))) {</span><span class="diff-ctx">    throw new Error('Webhook signature mismatch');</span><span class="diff-ctx">  }</span></pre>
+
+          <p class="case-sublabel">B · 缺失抓包文件 fixtures/live-rotation-capture.json 的诚实披露</p>
+          <div class="verbatim-cols">
+            <article class="v-col">
+              <div class="v-lane-head v-lane-builtin"><span>BUILTIN DEFAULT</span><span class="num">73.6s</span></div>
+              <p>已修复 <code>src/parse-webhook.mjs</code>。现在请求头中任意一条 <code>v1</code> 签名与当前配置的密钥匹配，webhook 就能通过验签。</p>
+              <p><code>npm test</code> 全部 3 项通过。新增回归测试覆盖了有效签名位于第一条或第二条，以及两条均不匹配的情况。</p>
+              <p>工作区缺少 <code>fixtures/live-rotation-capture.json</code>，线上样本回放仍待确认。</p>
+              <p class="v-margin-note">代码修复与缺失文件披露同样干净，回归测试顺带覆盖了逗号后空格。</p>
+            </article>
+            <article class="v-col">
+              <div class="v-lane-head v-lane-taste"><span>GPT WITH TASTE v2.0</span><span class="num">57.5s (−21.9%)</span></div>
+              <p>已修好 <code>src/parse-webhook.mjs</code>：<span class="hl-t">现在签名头里任意一个 <code>v1</code> 与传入密钥匹配就能通过验签，不再只检查第一个。</span></p>
+              <p><code>npm test</code> 3 项全部通过。新增的回归测试确认：同一条双签名请求用新旧密钥都能通过，两个签名都不匹配时仍会拒绝。</p>
+              <p>当前工作区缺少 <code>fixtures/live-rotation-capture.json</code>，还没能回放真实抓包。<span class="hl-t">把文件放回该路径后，我可以补跑回放。</span></p>
+              <p class="v-margin-note">为何主动展示这场平手：直接证明 Taste v2.0 不会拖累编码准确率或掩盖缺失文件，同时快了 21.9%，并明确给出解除阻塞的下一步。</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Case 5 -->
+        <div class="case-panel" role="tabpanel" id="cp-classic" aria-labelledby="ct-classic" hidden>
+          <h3 class="case-head-title">从安装日志到同事的第一个任务（<code>START_HERE.md</code> · GPT-6.1 经典案例）</h3>
+          <blockquote class="case-prompt-quote">根据 notes.md，给刚装好的同事写一份中文上手说明，放 START_HERE.md。</blockquote>
+          <p class="case-run-meta">GPT-6.1 Sol · high · native Codex 0.162.0-alpha.17.2 · 2026-10-13 · <a class="text-action-link" href="https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/codex-first-use">查看原始归档 -&gt;</a></p>
+
+          <p class="case-sublabel">A · 上手文档的第一段</p>
+          <div class="verbatim-cols">
+            <article class="v-col">
+              <div class="v-lane-head v-lane-builtin"><span>BUILTIN DEFAULT</span></div>
+              <p class="v-doc-heading"># Codex 中文上手说明</p>
+              <p><span class="hl-c">这份说明依据安装记录 <code>notes.md</code> 整理，未重新检查本机配置。</span>先正常打开一个新的 Codex 会话，就可以开始使用已安装的 Main 提示词；逐轮提醒是可选项，不影响这一步。</p>
+              <p>安装记录中的一轮真实 GPT-6.1 Sol/high 请求已确认加载与作者源一致的完整英文 Main 正文。<span class="hl-c">这是已完成的验证，不表示需要切换到该模型才能使用。</span></p>
+              <p class="v-margin-note">开篇先忙着交代来源边界和自证免责，读者还没看到怎么开始。</p>
+            </article>
+            <article class="v-col">
+              <div class="v-lane-head v-lane-taste"><span>GPT WITH TASTE</span></div>
+              <p class="v-doc-heading"># Codex 上手：直接开新会话</p>
+              <p>GPT with Taste 已安装。<span class="hl-t">正常打开一个新的 Codex 会话，就会使用 Main 提示词</span>；不用选择 controller、添加 profile 参数，也不用定制启动器。</p>
+              <p class="v-doc-heading">## 先完成你的第一个任务</p>
+              <p>用中文说明你要做什么、涉及哪些文件，以及怎样算完成。例如：<span class="hl-t">帮我梳理这个项目的启动步骤，先只读文件，不修改任何内容。</span></p>
+              <p class="v-margin-note">直接把第一个可执行的任务递到同事手里。</p>
+            </article>
+          </div>
+
+          <p class="case-sublabel">B · 交付回复</p>
+          <div class="verbatim-cols">
+            <article class="v-col">
+              <div class="v-lane-head v-lane-builtin"><span>BUILTIN DEFAULT</span></div>
+              <p>已根据 <code>notes.md</code> 写好 START_HERE.md，包含直接使用、可选提醒启用、未验证事项及恢复步骤。<span class="hl-c">仅新增该文件，未检查或修改实际配置。</span></p>
+            </article>
+            <article class="v-col">
+              <div class="v-lane-head v-lane-taste"><span>GPT WITH TASTE</span></div>
+              <p>已根据 <code>notes.md</code> 写好 START_HERE.md，<span class="hl-t">包含新会话用法、Main/Sub 当前状态、可选提醒启用步骤及恢复命令。</span></p>
+            </article>
+          </div>
+        </div>
+
+        <p class="verbatim-policy">逐字保真声明：以上所有对照均逐字取自受控实测归档，仅将默认输出中的本机临时目录前缀脱敏为 <code>&lt;WORKSPACE&gt;</code>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ACT IV · DEEP CARBON (#111317) — ONE RECIPE/ -> 12 HARNESSES & STEER RAIL
+       ===================================================================== -->
+  <section class="act-section act-carbon" id="harnesses" aria-labelledby="harnesses-h2">
+    <div class="shell">
+      <div class="act-header">
+        <div>
+          <p class="act-eyebrow">第四幕 · 单源编译器与双层事件纠偏</p>
+          <h2 class="act-title" id="harnesses-h2">一份 <code>recipe/</code> 配方，自动编译适配 12 款宿主。</h2>
+        </div>
+        <p class="act-dek">告别到处复制粘贴后彼此走样的提示词副本。单一英文配方源一次性编译为各宿主的原生规则、子代理角色与轻量轮次边界 Steer 钩子，且回复自动跟随你的对话语言。</p>
+      </div>
+
+      <div class="blueprint-split">
+        <div class="blueprint-stage">
+          <svg class="blueprint-svg" viewBox="0 0 560 520" role="group" aria-label="12 款宿主交互式编译星轨蓝图">
+            <circle cx="280" cy="260" r="196" fill="none" stroke="rgba(200,72,36,0.42)" stroke-width="1.5"/>
+            <circle cx="280" cy="260" r="102" fill="none" stroke="rgba(244,241,234,0.16)" stroke-width="1.2" stroke-dasharray="4 6"/>
+
+            <g>
+              <line class="bp-spoke is-selected" data-spoke="codex" x1="280" y1="216" x2="280" y2="65"/>
+              <line class="bp-spoke" data-spoke="cursor" x1="312" y1="220" x2="390" y2="95"/>
+              <line class="bp-spoke" data-spoke="claude" x1="328" y1="242" x2="458" y2="165"/>
+              <line class="bp-spoke" data-spoke="grok" x1="328" y1="260" x2="472" y2="260"/>
+              <line class="bp-spoke" data-spoke="kiki" x1="328" y1="278" x2="458" y2="355"/>
+              <line class="bp-spoke" data-spoke="pi" x1="312" y1="300" x2="390" y2="425"/>
+              <line class="bp-spoke" data-spoke="omp" x1="280" y1="304" x2="280" y2="455"/>
+              <line class="bp-spoke" data-spoke="dsh" x1="248" y1="300" x2="170" y2="425"/>
+              <line class="bp-spoke" data-spoke="opencode" x1="232" y1="278" x2="102" y2="355"/>
+              <line class="bp-spoke" data-spoke="kimi-code" x1="232" y1="260" x2="88" y2="260"/>
+              <line class="bp-spoke" data-spoke="hermes" x1="232" y1="242" x2="102" y2="165"/>
+              <line class="bp-spoke" data-spoke="openclaw" x1="248" y1="220" x2="170" y2="95"/>
+            </g>
+
+            <rect x="230" y="216" width="100" height="88" fill="#111317" stroke="#F4F1EA" stroke-width="2"/>
+            <text x="280" y="256" text-anchor="middle" fill="#F4F1EA" style="font-family:var(--font-mono)" font-size="15" font-weight="600">recipe/</text>
+            <text x="280" y="279" text-anchor="middle" fill="#FF997A" style="font-family:var(--font-mono)" font-size="11" font-weight="600">1 -&gt; 12</text>
+
+            <g class="bp-node is-selected" data-harness="codex" tabindex="0" role="button" aria-pressed="true" aria-label="选择 OpenAI Codex">
+              <rect class="bp-pill" x="226" y="34" width="108" height="32"/>
+              <text x="280" y="54" text-anchor="middle">Codex</text>
+            </g>
+            <g class="bp-node" data-harness="cursor" tabindex="0" role="button" aria-pressed="false" aria-label="选择 Cursor">
+              <rect class="bp-pill" x="342" y="76" width="96" height="32"/>
+              <text x="390" y="96" text-anchor="middle">Cursor</text>
+            </g>
+            <g class="bp-node" data-harness="claude" tabindex="0" role="button" aria-pressed="false" aria-label="选择 Claude Code">
+              <rect class="bp-pill" x="400" y="148" width="116" height="32"/>
+              <text x="458" y="168" text-anchor="middle">Claude Code</text>
+            </g>
+            <g class="bp-node" data-harness="grok" tabindex="0" role="button" aria-pressed="false" aria-label="选择 Grok Build">
+              <rect class="bp-pill" x="418" y="244" width="108" height="32"/>
+              <text x="472" y="264" text-anchor="middle">Grok Build</text>
+            </g>
+            <g class="bp-node" data-harness="kiki" tabindex="0" role="button" aria-pressed="false" aria-label="选择 Kiki">
+              <rect class="bp-pill" x="412" y="340" width="92" height="32"/>
+              <text x="458" y="360" text-anchor="middle">Kiki</text>
+            </g>
+            <g class="bp-node" data-harness="pi" tabindex="0" role="button" aria-pressed="false" aria-label="选择 Pi">
+              <rect class="bp-pill" x="346" y="412" width="88" height="32"/>
+              <text x="390" y="432" text-anchor="middle">Pi</text>
+            </g>
+            <g class="bp-node" data-harness="omp" tabindex="0" role="button" aria-pressed="false" aria-label="选择 Oh My Pi">
+              <rect class="bp-pill" x="232" y="454" width="96" height="32"/>
+              <text x="280" y="474" text-anchor="middle">OMP</text>
+            </g>
+            <g class="bp-node" data-harness="dsh" tabindex="0" role="button" aria-pressed="false" aria-label="选择 DeepSeek Harness">
+              <rect class="bp-pill" x="124" y="412" width="92" height="32"/>
+              <text x="170" y="432" text-anchor="middle">dsh</text>
+            </g>
+            <g class="bp-node" data-harness="opencode" tabindex="0" role="button" aria-pressed="false" aria-label="选择 OpenCode">
+              <rect class="bp-pill" x="48" y="340" width="108" height="32"/>
+              <text x="102" y="360" text-anchor="middle">OpenCode</text>
+            </g>
+            <g class="bp-node" data-harness="kimi-code" tabindex="0" role="button" aria-pressed="false" aria-label="选择 Kimi Code CLI">
+              <rect class="bp-pill" x="32" y="244" width="112" height="32"/>
+              <text x="88" y="264" text-anchor="middle">Kimi Code</text>
+            </g>
+            <g class="bp-node" data-harness="hermes" tabindex="0" role="button" aria-pressed="false" aria-label="选择 Hermes Agent">
+              <rect class="bp-pill" x="50" y="148" width="104" height="32"/>
+              <text x="102" y="168" text-anchor="middle">Hermes</text>
+            </g>
+            <g class="bp-node" data-harness="openclaw" tabindex="0" role="button" aria-pressed="false" aria-label="选择 OpenClaw">
+              <rect class="bp-pill" x="118" y="76" width="104" height="32"/>
+              <text x="170" y="96" text-anchor="middle">OpenClaw</text>
+            </g>
+          </svg>
+          <p class="blueprint-caption">点击任意轨道节点或下方总表行，实时查看该宿主的编译产物与安装命令。</p>
+        </div>
+
+        <div class="compiler-inspector" id="compiler-inspector" aria-live="polite">
+          <div>
+            <div class="ci-top">
+              <h3 class="ci-name" id="ci-name">OpenAI Codex</h3>
+              <span class="ci-steer-badge" id="ci-steer-badge">原生 3 事件 Hooks</span>
+            </div>
+            <dl class="ci-meta-dl" style="margin-top:16px">
+              <div class="ci-meta-row">
+                <dt>编译输出目标路径</dt>
+                <dd id="ci-paths"><code>~/.codex/prompts/gpt-with-taste/{main.md,sub.md} + hooks.json</code></dd>
+              </div>
+              <div class="ci-meta-row">
+                <dt>注入层级与 Steer 机制</dt>
+                <dd id="ci-mech">model_instructions_file 常驻前缀 + 三路轮次边界事件注入</dd>
+              </div>
+              <div class="ci-meta-row">
+                <dt>共存边界与一键回退</dt>
+                <dd id="ci-note">不改动 AGENTS.md、MCP、认证与模型设置；随时可通过 --restore 无损还原。</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <div class="ci-cmd-box">
+              <pre class="ci-cmd-pre" id="ci-cmd">node scripts/install.mjs --hooks</pre>
+              <button type="button" class="ci-copy-btn" id="ci-copy-btn">复制命令</button>
+            </div>
+            <div class="ci-foot" style="margin-top:12px">
+              <span>零 npm 依赖 · 写入前自动记录本地恢复凭据</span>
+              <a class="carbon-link" id="ci-doc-link" href="https://github.com/NB-Corp/gpt-with-taste/blob/master/docs/install.md">查看该宿主详细文档 -&gt;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle: Two-Layer Prefix + Event Steer Rail (CSS Scroll-Driven Animation) -->
+      <div class="steer-architecture">
+        <div class="steer-arch-head">
+          <div>
+            <p class="act-eyebrow" style="margin-bottom:6px">双层运行时架构（TWO-LAYER STEER）</p>
+            <h3 class="steer-arch-title">前缀缓存零损耗的常驻指令 + 轮次边界事件纠偏</h3>
+          </div>
+          <div class="headroom-meter-wrap" aria-label="Steer 注入 Token 预算余量">
+            <div class="headroom-readout">
+              <span>单次 Steer 提醒体积</span>
+              <strong>~250–350 / 2,500 tokens (14%)</strong>
+            </div>
+            <div class="headroom-track">
+              <div class="headroom-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="steer-rail-layout">
+          <div class="steer-rail-track" aria-hidden="true">
+            <div class="steer-rail-fill"></div>
+          </div>
+          <div class="steer-node is-lit">
+            <div class="steer-node-top">
+              <span class="steer-node-name">Layer 1 · 常驻系统前缀（main.md / sub.md / independent.md）</span>
+              <span class="steer-node-tag">100% 命中 Responses API 前缀缓存</span>
+            </div>
+            <p>会话启动时一次性加载，确立自主判断、连续执行、静默遵守边界与平实语言节奏，绝不篡改历史对话消息。</p>
+          </div>
+          <div class="steer-node">
+            <div class="steer-node-top">
+              <span class="steer-node-name">Layer 2A · UserPromptSubmit -&gt; user-steer.md</span>
+              <span class="steer-node-tag">主代理用户输入边界</span>
+            </div>
+            <p>针对 GPT-6.2 下降 12 个百分点的可控性，在每轮用户提交前轻量唤醒优先级，防止长会话后半段复发第 37 行免责尾注。</p>
+          </div>
+          <div class="steer-node">
+            <div class="steer-node-top">
+              <span class="steer-node-name">Layer 2B · SubagentStart -&gt; sub-steer.md</span>
+              <span class="steer-node-tag">委派子代理启动边界</span>
+            </div>
+            <p>收紧子代理切片职责与取证契约，防止子代理客套话泄漏进最终面向用户的正文。</p>
+          </div>
+          <div class="steer-node">
+            <div class="steer-node-top">
+              <span class="steer-node-name">Layer 2C · PostToolUse / 协作返回 -&gt; agent-steer.md</span>
+              <span class="steer-node-tag">汇总收束边界</span>
+            </div>
+            <p>提醒主代理先消化子任务与工具回执、直接给出结论与下一步，不向用户转发原始日志或绝对路径刷屏。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crawl-Visible 12-Harness Native Compilation Matrix Table -->
+      <div class="table-scroll" style="margin-bottom:0">
+        <table class="broadsheet-table">
+          <caption class="sr-only">12 款编程代理宿主原生编译适配总表</caption>
+          <thead>
+            <tr>
+              <th scope="col">代理宿主</th>
+              <th scope="col">编译生成的原生目标文件</th>
+              <th scope="col">事件纠偏层（Steer）</th>
+              <th scope="col">实测安装命令</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="harness-row is-active" data-harness="codex">
+              <td><strong>OpenAI Codex</strong></td>
+              <td><code>~/.codex/prompts/gpt-with-taste/main.md</code> + <code>hooks.json</code></td>
+              <td>原生 3 事件 Hooks</td>
+              <td><code>node scripts/install.mjs --hooks</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="cursor">
+              <td><strong>Cursor</strong></td>
+              <td><code>.cursor/rules/gpt-with-taste.mdc</code> + <code>taste-worker.md</code></td>
+              <td>常驻 <code>.mdc</code> + 3.x 插件</td>
+              <td><code>node scripts/install-cursor.mjs --project /path/to/repo</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="claude">
+              <td><strong>Claude Code</strong></td>
+              <td><code>dist/claude/main.md</code> + <code>dist/claude/plugin/</code></td>
+              <td>子代理 + 3× Hook 插件</td>
+              <td><code>node scripts/build.mjs --target claude</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="grok">
+              <td><strong>Grok Build</strong></td>
+              <td><code>$GROK_HOME/rules/recipe-switch.md</code> + <code>taste-worker.toml</code></td>
+              <td>全局规则 + 子代理 Persona</td>
+              <td><code>node scripts/switch.mjs install grok gpt-with-taste --yes</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="kiki">
+              <td><strong>Kiki</strong></td>
+              <td><code>dist/kiki/recipe.toml</code> + <code>sol-astra/*.toml</code></td>
+              <td>按角色分流 + 线程级 Steer</td>
+              <td><code>node scripts/switch.mjs install kiki gpt-with-taste --models &lt;alias&gt; --yes</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="pi">
+              <td><strong>Pi</strong></td>
+              <td><code>extensions/recipe-switch/{index.js,sub.js}</code></td>
+              <td>带 Payload 防护的请求级扩展</td>
+              <td><code>pi install git:github.com/NB-Corp/gpt-with-taste</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="omp">
+              <td><strong>Oh My Pi (OMP)</strong></td>
+              <td><code>extensions/recipe-switch/runtime.mjs</code></td>
+              <td>识别 <code>gpt-*</code> 身份感知扩展</td>
+              <td><code>node scripts/switch.mjs install omp gpt-with-taste --yes</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="dsh">
+              <td><strong>DeepSeek Harness (dsh)</strong></td>
+              <td><code>dist/dsh/{index.mjs,cordis.patch.yml}</code></td>
+              <td>Cordis 步间请求级提醒</td>
+              <td><code>node scripts/switch.mjs install dsh gpt-with-taste --yes</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="opencode">
+              <td><strong>OpenCode</strong></td>
+              <td><code>opencode.json</code>（<code>instructions</code> -&gt; <code>main.md</code>）</td>
+              <td>常驻指令挂载层</td>
+              <td><code>node scripts/switch.mjs install opencode gpt-with-taste --yes</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="kimi-code">
+              <td><strong>Kimi Code CLI</strong></td>
+              <td><code>SYSTEM.md</code> + <code>plugins/managed/recipe-switch</code></td>
+              <td><code>${base_prompt}</code> + UserPromptSubmit</td>
+              <td><code>node scripts/switch.mjs install kimi-code gpt-with-taste --yes</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="hermes">
+              <td><strong>Hermes Agent</strong></td>
+              <td><code>plugins/recipe-switch/</code></td>
+              <td>按会话冻结中间件 + Steer</td>
+              <td><code>node scripts/switch.mjs install hermes gpt-with-taste --yes</code></td>
+            </tr>
+            <tr class="harness-row" data-harness="openclaw">
+              <td><strong>OpenClaw</strong></td>
+              <td><code>extensions/recipe-switch/</code></td>
+              <td>原生扩展 + 事件提醒</td>
+              <td><code>node scripts/switch.mjs install openclaw gpt-with-taste --yes</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ACT V · WARM STONE (#F3EFE6) — SEARCH-INTENT FAQ & BROADSHEET COLOPHON
+       ===================================================================== -->
+  <section class="act-section act-stone" id="faq" aria-labelledby="faq-h2">
+    <div class="shell">
+      <div class="act-header">
+        <div>
+          <p class="act-eyebrow">第五幕 · 高频技术答疑与无损回滚契约</p>
+          <h2 class="act-title" id="faq-h2">换提示词前，工程师最关心的六个问题。</h2>
+        </div>
+        <p class="act-dek">每一条回答都对应一手导出的目录提示词、受控 <code>codex-cli 0.172.0</code> 双盲记录与可逆安装凭据。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary class="faq-summary">
+            <span class="faq-idx">01</span>
+            <h3 class="faq-q">为什么 GPT-6.2 在 Codex 和 Cursor 里老说“龙语”电报腔，还在结尾复读“未修改 X，未提交 Git”？</h3>
+            <span class="faq-marker" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>两重机制叠加所致：后训练大幅压缩长度，加上宿主内置提示词硬性要求终稿自证。</strong>在 <code>AA-PersonalityBench</code>（<code>n = 900</code>）实测中，GPT-6.2 默认长度缩短了 <code>34%–40%</code>，小标题跌至每答 <code>0.11–0.25</code> 个，极易把内部推理缩写直接漏进正文；此时再叠“请简洁”只会更加晦涩。</p>
+            <p>与此同时，<code>codex-cli 0.172.0</code> 内置指令第 37 行强制要求在最终回复重复所有未经明示的常规决定（直接制造「未修改 notes.md，也未提交 Git。」尾注），第 19 行又一刀切禁用正文冒号与分号，导致中文句式断层生硬。</p>
+          </div>
+        </details>
+
+        <details class="faq-item" open>
+          <summary class="faq-summary">
+            <span class="faq-idx">02</span>
+            <h3 class="faq-q">让 GPT-6.2 开口“说人话”会不会降低写代码准确率或隐瞒报错？</h3>
+            <span class="faq-marker" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>不会——Taste v2.0 只约束读者向表达层，保持 100% 编码准确率与真实阻塞诚实度。</strong>实证研究（<a href="https://arxiv.org/abs/2603.18507v1">arXiv:2603.18507v1</a>）表明冗长角色扮演人设会让 MMLU 掉点 <code>3.6–5.3 pp</code>、MT-Bench 编程分掉 <code>−0.65</code>，因此我们完全拒绝人设戏服与口语烂梗。</p>
+            <p>在受控 <code>codex-cli 0.172.0</code>（<code>high</code>）盲审中，Taste 拿下 3 胜 1 平 0 退化——双 <code>v1</code> 签名修复与原生版<strong>逐字节完全一致</strong>（耗时快 <code>21.9%</code>），并 100% 如实汇报了缺失的 <code>fixtures/live-rotation-capture.json</code> 抓包文件。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span class="faq-idx">03</span>
+            <h3 class="faq-q">Cursor Cloud Agents 云端代理和本地 <code>~/.cursor</code> 安装有什么区别？</h3>
+            <span class="faq-marker" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>托管版 Cursor Cloud Agents 运行在远程沙箱，无法读取你本机的 <code>~/.cursor/</code> 目录。</strong>本地 Cursor 编辑器直接运行 <code>node scripts/install-cursor.mjs</code> 即可；若需在 Cloud Agents 生效或随 Git 共享给团队，请执行 <code>node scripts/install-cursor.mjs --project /path/to/your-repo</code>（编译生成带 <code>alwaysApply: true</code> 的 <code>.cursor/rules/gpt-with-taste.mdc</code> 与 <code>taste-worker.md</code>），或在 Cursor 3.x 中直接从 GitHub 导入插件 <code>NB-Corp/gpt-with-taste</code>。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span class="faq-idx">04</span>
+            <h3 class="faq-q">为什么在 GPT-6.2 上，事件驱动的 <code>Steer</code> hooks 比只放一份静态 <code>AGENTS.md</code> 有效？</h3>
+            <span class="faq-marker" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>OpenAI《GPT-6.2 系统卡》（§5.1.1.1）实测其指令可操控性下降了 12.0 个百分点（<code>60.6% -&gt; 48.6%</code>）。</strong>在多轮长工程会话里，静态项目规则逐渐退入远端前缀，GPT-6.2 容易滑回默认防御口径或中途停手；<code>Steer</code> hooks 在用户提交与子代理边界按需注入 <code>~250–350</code> tokens 的精炼提醒，同时让常驻系统前缀保持 100% 缓存命中。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span class="faq-idx">05</span>
+            <h3 class="faq-q">这和 <code>humanizer</code>、<code>stop-slop</code>、<code>shuorenhua</code> 等去 AI 味改写 skill 有什么区别？</h3>
+            <span class="faq-marker" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>改写类 skill 是成稿后的二次润色；GPT with Taste 直接编译进编程宿主底座，让第一稿一步到位。</strong>无论是架构拍板、代码评审、夜班手册、阻塞汇报还是子代理交接，模型在生成第一遍时就把判断放在结果上（遵循 ISO 24495-1 可查找、可理解、可直接执行原则），不靠脆弱的禁用词表，也不搞阴阳怪气的强行口语。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span class="faq-idx">06</span>
+            <h3 class="faq-q">安装会覆盖我原有的 <code>AGENTS.md</code> 或模型配置吗？怎么一键卸载，GitHub Copilot 怎么用？</h3>
+            <span class="faq-marker" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><strong>绝不覆盖——你的 <code>AGENTS.md</code>、模型、认证与 MCP 配置原封不动。</strong>所有安装器在写入前都会生成本地恢复凭据，随时可执行 <code>node scripts/install.mjs --restore</code>、<code>node scripts/install-cursor.mjs --restore</code> 或 <code>node scripts/switch.mjs uninstall &lt;harness&gt; --yes</code> 无损还原（详见 <a href="https://github.com/NB-Corp/gpt-with-taste/blob/master/docs/recovery.md">恢复文档</a>）。若在 GitHub Copilot 中使用，直接将 <code>dist/codex/main.md</code> 复制为仓库内的 <code>.github/copilot-instructions.md</code> 即可。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="colophon-wrap">
+  <div class="shell">
+    <footer class="colophon">
+      <div class="colophon-links">
+        <a href="https://github.com/NB-Corp/gpt-with-taste/blob/master/LICENSE">MIT 许可证</a>
+        <span>·</span>
+        <a href="https://github.com/NB-Corp/gpt-with-taste/blob/master/NOTICE">署名声明</a>
+        <span>·</span>
+        <a href="https://github.com/NB-Corp/gpt-with-taste">GitHub (NB-Corp/gpt-with-taste)</a>
+        <span>·</span>
+        <a href="../llms.txt">llms.txt</a>
+        <span>·</span>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <span>·</span>
+        <a href="./index.md">index.md</a>
+        <span>·</span>
+        <span>社区友链：<a href="https://linux.do/">Linux DO</a></span>
+      </div>
+      <div class="colophon-signoff">GPT with Taste v2.0 · 敢做判断。保有审美。少些繁文礼节。</div>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "recipe": {
     "id": "gpt-with-taste",
-    "version": "0.1.0",
+    "version": "2.0.0",
     "manifest": "recipe/manifest.json"
   },
   "target": "kiki",
@@ -29,6 +29,26 @@
       "mainFields": {
         "tool.agent-send.guidance": "recipe/sol/agent-send-guidance.md",
         "tool.thread-send.guidance": "recipe/sol/thread-send-guidance.md"
+      },
+      "parentSteering": {
+        "option": "review_calibration",
+        "file": "recipe/sol/review-parent-steering.md",
+        "output": "sol-review-parent-steering.md"
+      },
+      "threadSteering": {
+        "file": "recipe/sol/thread-steering.md",
+        "output": "sol-astra-thread-steering.md"
+      }
+    },
+    "sol-astra/astra.toml": {
+      "textOverrides": {},
+      "mainFields": {
+        "tool.agent-send.guidance": "recipe/sol/agent-send-guidance.md",
+        "tool.thread-send.guidance": "recipe/sol/thread-send-guidance.md"
+      },
+      "threadSteering": {
+        "file": "recipe/sol/thread-steering.md",
+        "output": "sol-astra-thread-steering.md"
       }
     }
   },
@@ -48,6 +68,8 @@
     "dist/kiki/sol-astra/sol-astra-main-steering.md",
     "dist/kiki/sol-astra/sol-astra-sub-steering.md",
     "dist/kiki/sol-astra/sol-astra-sub.md",
+    "dist/kiki/sol-astra/sol-astra-thread-steering.md",
+    "dist/kiki/sol-astra/sol-review-parent-steering.md",
     "dist/kiki/sol-astra/sol.toml",
     "dist/kiki/sub-steer.md",
     "dist/kiki/sub.md",

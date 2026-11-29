@@ -1,0 +1,34 @@
+{
+  "host": {
+    "vm_ram_mb": 4096,
+    "cpu_cores": 2,
+    "node_processes": 1,
+    "deployment_mode": "single-instance systemd (no horizontal replicas)"
+  },
+  "traffic_7d": {
+    "avg_qps": 14.2,
+    "peak_qps": 76.5,
+    "cached_endpoints": [
+      {
+        "route": "GET /api/board/summary",
+        "key_cardinality": 48,
+        "avg_payload_kb": 18.4,
+        "ttl_seconds": 300,
+        "stale_on_restart_acceptable": true
+      },
+      {
+        "route": "GET /api/team/roster",
+        "key_cardinality": 12,
+        "avg_payload_kb": 6.1,
+        "ttl_seconds": 600,
+        "stale_on_restart_acceptable": true
+      }
+    ],
+    "estimated_max_cache_footprint_mb": 4.2
+  },
+  "incident_2026_11_28": {
+    "time": "2026-11-28T16:42:11+08:00",
+    "cause": "csv-export-worker spiked to 3.1 GB RSS during monthly dump; Linux OOM-killer terminated redis-server ( RSS 410 MB, maxmemory unset )",
+    "impact": "Dashboard returned 500 for 9 minutes because Redis connection error had no local fallback"
+  }
+}

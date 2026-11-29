@@ -1,7 +1,80 @@
 import fs from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {ROUTES, hookGroup} from './hooks-overlay.mjs';
+
+const WIN32_CODEX_TARGETS = {
+  x64: {pkg: '@openai/codex-win32-x64', triple: 'x86_64-pc-windows-msvc'},
+  arm64: {pkg: '@openai/codex-win32-arm64', triple: 'aarch64-pc-windows-msvc'},
+};
+
+function resolveNpmCodexFromDir(dir, {execPath, arch}) {
+  const pkgRoot = path.join(dir, 'node_modules', '@openai', 'codex');
+  const pkgJson = path.join(pkgRoot, 'package.json');
+  const target = WIN32_CODEX_TARGETS[arch];
+  if (target && existsSync(pkgJson)) {
+    let vendorRoot = path.join(pkgRoot, 'vendor');
+    try {
+      const req = createRequire(pkgJson);
+      vendorRoot = path.join(path.dirname(req.resolve(`${target.pkg}/package.json`)), 'vendor');
+    } catch {
+      // Fall back to vendored binary under @openai/codex/vendor if present.
+    }
+    const nativeExe = path.join(vendorRoot, target.triple, 'bin', 'codex.exe');
+    if (existsSync(nativeExe)) return {command: nativeExe, prefixArgs: []};
+  }
+  const codexJs = path.join(pkgRoot, 'bin', 'codex.js');
+  if (existsSync(codexJs)) return {command: execPath, prefixArgs: [codexJs]};
+  return null;
+}
+
+export function resolveCodexCommand(
+  executable = 'codex',
+  {platform = process.platform, env = process.env, execPath = process.execPath, arch = process.arch} = {},
+) {
+  if (platform !== 'win32') return {command: executable, prefixArgs: []};
+  const lower = executable.toLowerCase();
+  if (lower.endsWith('.js') || lower.endsWith('.mjs') || lower.endsWith('.cjs')) {
+    return {command: execPath, prefixArgs: [executable]};
+  }
+  const hasDirSep = executable.includes('/') || executable.includes('\\');
+  const pathDirs = (env.PATH ?? env.Path ?? '')
+    .split(';')
+    .map(entry => entry.trim().replace(/^"+|"+$/g, ''))
+    .filter(Boolean);
+
+  if (lower.endsWith('.cmd') || lower.endsWith('.bat')) {
+    if (hasDirSep) {
+      return resolveNpmCodexFromDir(path.dirname(executable), {execPath, arch}) ?? {command: executable, prefixArgs: []};
+    }
+    for (const dir of pathDirs) {
+      if (existsSync(path.join(dir, executable))) {
+        const resolved = resolveNpmCodexFromDir(dir, {execPath, arch});
+        if (resolved) return resolved;
+      }
+    }
+    return {command: executable, prefixArgs: []};
+  }
+
+  if (!hasDirSep) {
+    const exeName = lower.endsWith('.exe') ? executable : `${executable}.exe`;
+    for (const dir of pathDirs) {
+      const candidate = path.join(dir, exeName);
+      if (existsSync(candidate)) return {command: candidate, prefixArgs: []};
+    }
+    if (!lower.endsWith('.exe')) {
+      for (const dir of pathDirs) {
+        if (existsSync(path.join(dir, `${executable}.cmd`)) || existsSync(path.join(dir, `${executable}.bat`))) {
+          const resolved = resolveNpmCodexFromDir(dir, {execPath, arch});
+          if (resolved) return resolved;
+        }
+      }
+    }
+  }
+  return {command: executable, prefixArgs: []};
+}
 
 export const MARKET = 'gpt-with-taste-local';
 export const PLUGIN = 'gpt-with-taste';
@@ -42,11 +115,13 @@ export async function pluginBundle(root) {
 
 export function codexPlugin(home, executable = 'codex') {
   async function cli(args) {
+    const {command, prefixArgs} = resolveCodexCommand(executable);
     return new Promise((resolve, reject) => {
-      const child = spawn(executable, ['--no-daemon', 'plugin', ...args, '--json'], {
+      const child = spawn(command, [...prefixArgs, '--no-daemon', 'plugin', ...args, '--json'], {
         cwd: process.cwd(),
         env: {...process.env, CODEX_HOME: home},
         stdio: ['ignore', 'pipe', 'pipe'],
+        shell: false,
       });
       let out = '', err = '';
       child.stdout.on('data', value => out += value);
