@@ -4,16 +4,18 @@ Use GPT with Taste as a native [DeepSeek Harness](https://github.com/deepseek-ai
 
 ## Install and enable
 
-Use DSH **0.1.0-rc.6** or later with its normal profile plugin support. The runtime has been verified against rc.6; rerun the consumer fixture below when adopting another prerelease. Keep your existing profile, provider, model, permission settings and agent presets.
+Use DSH **0.1.0-rc.6** through **0.2.x**, with its normal profile plugin support. The runtime is verified against `0.1.0-rc.6` and `0.2.2-rc.1`; rerun the consumer fixture below when adopting another prerelease. The generated package declares `@deepseek-ai/dsh-llm >=0.1.0-rc.6 <0.3.0`; DSH evaluates that range with prereleases included. Keep your existing profile, provider, model, permission settings and agent presets.
 
 From this repository's root, build the generated package and add it to the profile you use. This example uses `web`:
 
 ```sh
 node scripts/build.mjs --target dsh
-dsh plugin --profile web add ./dist/dsh
+dsh plugin --profile web add "file:<absolute path to this checkout>/dist/dsh"
 ```
 
 `dsh plugin` uses pnpm to install the local package into that profile. Its native bundle discovery adds `dsh-gpt-with-taste` to `dsh.profile.bundles`. The bundle's `cordis.patch.yml` inserts one plugin row, `gpt-with-taste`; the next process launched with that profile loads it. Repeat the add command for another profile only if you want the guidance there too. A running process keeps its current plugin generation.
+
+Naming the package with `file:` keeps a copy inside the profile. A bare path becomes a `link:`, which leaves the host SDK a level above the bundle and depends on the launcher's resolver. Quit the desktop app before managing its `desktop` profile: the app holds that profile's package lock while it runs.
 
 The generated package imports the host's `@deepseek-ai/dsh-llm` peer for `createUserMessage`; use the DSH profile installer so it shares the host SDK. Do not install a separate Cordis runtime into the bundle.
 
@@ -42,12 +44,12 @@ At `agent/pre-step`, the plugin delegates with `next()` and augments only an acc
 | Native message source | Guidance before that message |
 | --- | --- |
 | `user` to a Main root | User Steer |
-| `user` or `coordinator` to a native subagent | Sub Steer |
-| `subagent-report` or `subagent-settled` to a Main root | Agent Steer |
+| `user`, `coordinator` or `agent-message` to a native subagent | Sub Steer |
+| `subagent-report`, `subagent-settled` or `agent-message` to a Main root | Agent Steer |
 | `subagent-report` or `subagent-settled` to a native subagent | Sub Steer |
 | Tool results, plugin context, unknown source kinds | None |
 
-Each recognized message gets one preceding plugin-owned instruction message. The original message keeps its identity, content and source. DSH logs both through its normal `user/message` path before a request. A rejected step stays rejected. An ordinary tool continuation with no new recognized input gets no new steering.
+Each recognized message gets one preceding plugin-owned instruction message. That message carries the producer-owned source `{kind: 'plugin:gpt-with-taste', form: 'instructions'}`. DSH 0.2's native V4 admission requires a producer-owned kind and refuses the retired `plugin` wrapper; its V3→V4 migration rewrites third-party plugin sources to the same `plugin:<name>` form. The original message keeps its identity, content and source. DSH logs both through its normal `user/message` path before a request. A rejected step stays rejected. An ordinary tool continuation with no new recognized input gets no new steering.
 
 The plugin neither sends nor injects inbox items, so it cannot wake an idle agent or start an extra turn. Quiet reports remain quiet until the host claims them; running-agent delivery retains the host's next-step/next-turn behavior. It does not infer completion from a report's prose or attribute an unknown/plugin source to an agent. Synchronous subagent results delivered as ordinary tool results remain tool results.
 
@@ -94,8 +96,10 @@ Or in a POSIX shell:
 DSH_PACKAGE_ROOT="$(npm root -g)/@deepseek-ai/dsh" node --test adapters/dsh/dsh.test.mjs
 ```
 
-For another installation layout, set `DSH_PACKAGE_ROOT` to the directory containing that installation's `@deepseek-ai/dsh/package.json`. The fixture creates a temporary profile under this repository's `.tmp/`, discovers the bundle with DSH's `loadProfile`, and applies it through the real Cordis Loader. It exercises prompt assembly, scoped installation, source routing, disposal and the real inbox/claim/pre-step/session-log path. It stops the loop at `agent/request` before provider resolution, with no model call or live-home access. It uses DSH's own profile module-link setup to resolve the peer from the selected installation.
+To verify the pinned 0.2 target instead, install `adapters/dsh/consumer-0.2/package{,-lock}.json` into `.tmp/dsh-sdk-0-2` with the same `npm ci` command and point `DSH_PACKAGE_ROOT` there. The fixture selects the available services, prompt persona keys and request-stop path from the installed SDK, so one test file covers both targets.
 
-The target APIs are the rc.6 `AssembleContext.agent`, `Session.header.origin`, `agent/pre-step` decision and identified `UserMessage` types. Source inspection through `dsh-v0.1.1-rc.2` found the same seams; that later loop changes interrupted-stream handling, which this adapter does not intercept. Runtime verification for another prerelease is the same fixture pointed at that installation, not an assumption based on the source checkout.
+For another installation layout, set `DSH_PACKAGE_ROOT` to the directory containing that installation's `@deepseek-ai/dsh/package.json`. The fixture creates a temporary profile under this repository's `.tmp/`, discovers the bundle with DSH's `loadProfile`, and applies it through the real Cordis Loader. It exercises prompt assembly, scoped installation, source routing, disposal, inbox/claim/pre-step/session-log behavior, and a complete request through a deterministic in-process `LlmAdapter` with no network call or live-home access.
+
+The target APIs are `AssembleContext.agent`, `Session.header.origin`, the `agent/pre-step` decision and identified `UserMessage` types across `0.1.0-rc.6` and `0.2.2-rc.1`. DSH 0.2 renames the system-prompt `persona` key to `personaPrefix`, adds `agent-message` relays, requires a tool executor, exposes the session log as `session.log`, commits pre-step messages after request preparation, and calls `assertV4RowAdmission` to enforce producer-owned message sources. Runtime verification for another prerelease is the same fixture pointed at that installation, not an assumption based on the source checkout.
 
 Native references: [bundle discovery and profile layers](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.1.1-rc.2/packages/boot/app-boot/src/profile.ts), [system-prompt sections and assembly](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.1.1-rc.2/packages/core/system-prompt/src/index.ts), [agent events and input types](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.1.1-rc.2/packages/core/agent/src/runtime-types.ts), [native subagent message sources](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.1.1-rc.2/packages/subagent/subagent/src/continuation.ts). DeepSeek Harness is MIT-licensed.
