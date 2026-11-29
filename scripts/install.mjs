@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -135,7 +136,9 @@ export async function run(args=process.argv.slice(2),root=ROOT,services={}){
   const useSavedHome=options.mode==='check-updates'&&!args.includes('--home')&&!process.env.CODEX_HOME;
   const receiptPath=path.join(root,RECEIPT),saved=await loadReceipt(receiptPath,options.home,useSavedHome),active=saved.receipt&&saved.receipt.status!=='restored'?saved.receipt:null;
   if(useSavedHome&&saved.receipt)options.home=saved.receipt.home;
-  const api=services.plugin??codexPlugin(options.home,options.codex??active?.plugin?.executable??'codex');
+  const savedExec=active?.plugin?.executable;
+  const chosenExec=options.codex??(savedExec&&(!(savedExec.includes('/')||savedExec.includes('\\'))||existsSync(savedExec))?savedExec:'codex');
+  const api=services.plugin??codexPlugin(options.home,chosenExec);
   if(options.mode==='check'){
     if(!active)fail('No active installation receipt in this clone');if(active.status!=='applied')fail('Installation was interrupted; run --restore');
     await inspect(options.home,active);if(active.plugin)await inspectPlugin(api,active.plugin,options.home);
@@ -172,7 +175,7 @@ export async function run(args=process.argv.slice(2),root=ROOT,services={}){
     if(plugin)await inspectPlugin(api,plugin,options.home);
     else {const state=await api.inventory();if(state.market||state.plugin)fail(`Existing ${ID} marketplace/plugin is not owned by this receipt; no changes made. Use its original installer or remove it explicitly first.`);}
     for(const [target,bytes]of await pluginBundle(root))targets.set(target,bytes);
-    plugin={...plugin,id:ID,root:path.join(options.home,MARKET_ROOT),executable:options.codex??plugin?.executable??'codex'};
+    plugin={...plugin,id:ID,root:path.join(options.home,MARKET_ROOT),executable:chosenExec};
     const original=receiptHooks(active);
     if(original.length){
       const file=path.join(options.home,'hooks.json'),before=await read(file),value=parseHooks(before===null?null:decode(before));
