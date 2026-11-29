@@ -1,7 +1,7 @@
 schema_version = 1
 id = "gpt-6-astra-behavior"
 name = "GPT-6.2 Astra — 工作方式"
-version = "2.0.0"
+version = "2.1.0"
 description = "Better judgment. Better taste. Less ceremony."
 
 [prompts]

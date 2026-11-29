@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "GPT with Taste — behavioral recipe for Cursor Agent sessions.",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "gpt-with-taste",
       "source": "./dist/cursor",
       "description": "Better judgment. Better taste. Less ceremony.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "developer-tools",
       "tags": [
         "gpt-6-2",

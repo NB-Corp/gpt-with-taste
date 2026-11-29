@@ -1,6 +1,6 @@
 {
   "name": "gpt-with-taste",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Make GPT-6.2 & coding agents speak plain human language with real judgment and zero defensive ceremony — one behavioral recipe across Codex, Cursor, Claude Code, Kiki, Grok Build, and 7 more harnesses.",
   "repository": { "type": "git", "url": "https://github.com/NB-Corp/gpt-with-taste.git" },

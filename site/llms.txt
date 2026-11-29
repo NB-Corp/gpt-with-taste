@@ -4,7 +4,7 @@
 
 Base URL: https://nb-corp.github.io/gpt-with-taste/
 
-GPT with Taste v2.0 (MIT License, Node.js 22+, zero npm runtime dependencies) compiles a single English source in `recipe/` into cache-stable standing instructions (`main.md`, `sub.md`, `independent.md`) and compact turn-boundary Steer hooks (`~250-350` tokens). In controlled `codex-cli 0.172.0` (`high` effort, isolated `CODEX_HOME`, `agentsMdInjected: false`) blind pairwise evaluations on GPT-6.2 Sol and Astra, it achieved 3 Taste wins, 1 byte-for-byte identical code-fix tie (`-21.9%` wall time, 100% missing-fixture honesty), and 0 regressions.
+GPT with Taste v2.1 (MIT License, Node.js 22+, zero npm runtime dependencies) compiles a single English source in `recipe/` into cache-stable standing instructions (`main.md`, `sub.md`, `independent.md`) and compact turn-boundary Steer hooks (`~180-270` tokens). In controlled `codex-cli 0.172.0` blind evaluations on GPT-6.2 Sol and Astra, v2.0 achieved 3 Taste wins and 1 byte-identical code-fix tie (`-21.9%` wall time), and v2.1's forward-tuned shared-cause & anti-bloat slots went 4-0 head-to-head against stock builtin (`7/10` fastest, up to `-48.7%` less diff bloat, `0%` temp-path leaks).
 
 ## Pages & Full Context
 

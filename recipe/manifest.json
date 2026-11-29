@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "gpt-with-taste",
   "name": "GPT with Taste",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Better judgment. Better taste. Less ceremony.",
   "texts": {
     "main": "main.md",
@@ -14,7 +14,7 @@
   },
   "compatibility": {
     "kiki": {
-      "version": "2.0.0",
+      "version": "2.1.0",
       "packages": [
         {
           "file": "sol.toml",

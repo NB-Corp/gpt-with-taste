@@ -26,8 +26,8 @@ const content = (map, file) => map.get(file).toString();
 
 test('author package is complete, host-neutral and position-specific', async () => {
   const {meta, texts} = await loadRecipe(repo);
-  assert.equal(meta.version, '2.0.0');
-  assert.equal(meta.compatibility.kiki.version, '2.0.0');
+  assert.equal(meta.version, '2.1.0');
+  assert.equal(meta.compatibility.kiki.version, '2.1.0');
   assert.deepEqual(Object.keys(texts), TEXT_KEYS);
   for (const text of Object.values(texts)) {
     assert.doesNotMatch(text, /current Codex|@variant/);
@@ -140,7 +140,7 @@ test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legac
   for (const file of packages) {
     const text = content(files, file), base = path.posix.dirname(file);
     assert.match(text, /schema_version = 1\n/);
-    assert.ok(text.includes(`version = "2.0.0"`));
+    assert.ok(text.includes(`version = "2.1.0"`));
     const common = section(text, 'prompts'), main = section(text, 'prompts.main');
     const independent = section(text, 'prompts.independent');
     const readSlot = (body, key) => {

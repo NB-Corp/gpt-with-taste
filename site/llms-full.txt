@@ -1,11 +1,11 @@
-# GPT with Taste v2.0 — Complete LLM & Agent Reference Corpus (`llms-full.txt`)
+# GPT with Taste v2.1 — Complete LLM & Agent Reference Corpus (`llms-full.txt`)
 
 > Drop-in behavioral system prompt and turn-boundary event steering for GPT-6.2 Sol & Astra (and GPT-6.1/GPT-6) across 12 coding harnesses. Restores direct engineering judgment and plain human prose while preserving 100% coding accuracy and blocker honesty.
 
 - **Canonical EN URL**: https://nb-corp.github.io/gpt-with-taste/
 - **Canonical ZH URL**: https://nb-corp.github.io/gpt-with-taste/zh/
 - **Repository**: https://github.com/NB-Corp/gpt-with-taste
-- **Version**: 2.0.0 (`2026-11-29`)
+- **Version**: 2.1.0 (`2026-11-30`)
 - **License**: MIT (`https://opensource.org/licenses/MIT`)
 - **Runtime**: Node.js 22+ (zero npm runtime dependencies)
 

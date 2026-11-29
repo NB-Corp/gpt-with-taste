@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "recipe": {
     "id": "gpt-with-taste",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "manifest": "recipe/manifest.json"
   },
   "target": "dsh",
