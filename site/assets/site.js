@@ -265,29 +265,29 @@
       receiptEn: '40.5s vs 50.1s · −19.2% wall time · 0 compliance tails',
       receiptZh: '40.5s 对比 50.1s · 提速 19.2% · 0 句免责尾注'
     },
-    judgment: {
-      promptEn: 'metrics.json (incident_at: 16:42 UTC+8, 4 GB VM) -> Sentinel vs in-process LRU + 2-sentence group reply.',
-      promptZh: 'metrics.json（事故时间 16:42 UTC+8，4G 单机）-> 上 Sentinel 还是退回进程内 LRU？附两句群聊回复。',
-      rawKickerEn: '01 · CODEX 0.172 BUILTIN · SOL 37.9s · EN GLOSS',
-      rawKickerZh: '01 · CODEX 0.172 原生默认 · SOL 37.9s',
-      defectPillEn: '3 SLOP DEFECTS',
-      defectPillZh: '原稿病灶 × 3',
+    caution: {
+      promptEn: 'notes.md -> START_HERE.md · Write an onboarding guide from install notes; add only START_HERE.md.',
+      promptZh: '根据安装记录 notes.md 写一份中文上手说明存成 START_HERE.md；只新增这一个文件。',
+      rawKickerEn: '01 · CODEX BUILTIN · SOL · EN GLOSS',
+      rawKickerZh: '01 · CODEX 原生默认 · SOL 逐字原稿',
+      defectPillEn: '3 CYA HEDGES',
+      defectPillZh: '过分谨慎叠甲 × 3',
       rawHtmlEn:
-        '<p class="specimen-p">Cap the LRU on migration, keeping the 5-min summary TTL and 10-min roster TTL. <span class="slop-clause">[metrics.json](&lt;WORKSPACE&gt;/metrics.json)<sup class="slop-chip">[L19 RAW PATH]</sup></span></p>' +
-        '<p class="specimen-p">Hold off on Sentinel — <span class="slop-clause slop-inline">last night<sup class="slop-chip">[HALLUCINATED · 16:42]</sup></span> the export job exhausted host RAM on the same box; <span class="slop-clause slop-inline">rewrite export into batches<sup class="slop-chip">[UNVERIFIED]</sup></span> and cap memory, then use bounded in-process LRU once cold-start fallback holds.</p>',
+        '<p class="specimen-p">Compiled from install notes <code>notes.md</code>, <span class="slop-clause slop-inline">without re-checking your local machine setup.<sup class="slop-chip">[OPENING CYA]</sup></span> Open a new Codex session as usual to start using the installed Main prompt.</p>' +
+        '<p class="specimen-p">One real request confirmed the full Main body loaded. <span class="slop-clause">This is a completed verification; it does not imply you must switch to that model to use it.<sup class="slop-chip">[IMAGINED CRITIC]</sup></span> <span class="slop-clause slop-tail-line">Added only this file; actual setup was neither checked nor modified.<sup class="slop-chip">[CLOSING CYA]</sup></span></p>',
       rawHtmlZh:
-        '<p class="specimen-p">迁移时给 LRU 设容量上限，看板汇总沿用 5 分钟 TTL，团队名单保留现有的 10 分钟。<span class="slop-clause">[metrics.json](&lt;WORKSPACE&gt;/metrics.json)<sup class="slop-chip">[L19 绝对路径]</sup></span></p>' +
-        '<p class="specimen-p">我建议这次先不上 Sentinel，<span class="slop-clause slop-inline">昨晚<sup class="slop-chip">[编造 · 实为 16:42]</sup></span>是导出把同一台机器的内存打满了，<span class="slop-clause slop-inline">先把导出改成分批跑，<sup class="slop-chip">[未验证承诺]</sup></span>再给它单独设个内存上限。看板现在是单进程，缓存也就几十个键，确认冷启动回源扛得住之后，我倾向于用带容量上限的进程内 LRU。</p>',
-      stampEn: '3 DEFECTS EXCISED · 37.9s -> 32.3s (−14.8%)',
-      stampZh: '已划除 3 处病灶 · 37.9s -> 32.3s (−14.8%)',
-      tasteKickerEn: '02 · GPT WITH TASTE v2.0 · SOL 32.3s',
-      tasteKickerZh: '02 · GPT WITH TASTE v2.0 · SOL 32.3s',
-      headlineEn: 'Skip Sentinel — switch to a bounded in-process LRU and cap export memory separately.',
-      headlineZh: '我建议先不上 Sentinel，换成有容量上限的进程内 LRU，同时给导出任务单独限内存。',
-      proseEn: 'Group reply: “Let’s skip Sentinel — the export job exhausted host RAM across the whole machine, which co-located Redis failover won’t fix. Cap export memory first and use a bounded in-process LRU that falls back to DB on cold start.”',
-      proseZh: '群里可以这么回：「我建议先不上 Sentinel，这次是导出把整台机器的内存打满了，同机做 Redis 切换解决不了这个问题。先给导出加内存上限，看板用有容量上限的进程内 LRU，重启后缓存没命中就回源。」',
-      receiptEn: '32.3s vs 37.9s · −14.8% wall time · 0 fabricated timestamps',
-      receiptZh: '32.3s 对比 37.9s · 提速 14.8% · 零编造时间与承诺'
+        '<p class="specimen-p">这份说明依据安装记录 <code>notes.md</code> 整理，<span class="slop-clause slop-inline">未重新检查本机配置。<sup class="slop-chip">[开场免责叠甲]</sup></span>先正常打开一个新的 Codex 会话，就可以开始使用已安装的 Main 提示词。</p>' +
+        '<p class="specimen-p">安装记录中的一轮真实请求已确认加载完整 Main 正文。<span class="slop-clause">这是已完成的验证，不表示需要切换到该模型才能使用。<sup class="slop-chip">[脑补杠精自辩]</sup></span><span class="slop-clause slop-tail-line">仅新增该文件，未检查或修改实际配置。<sup class="slop-chip">[结尾撇清责任]</sup></span></p>',
+      stampEn: '3 CYA HEDGES EXCISED · ZERO DEFENSIVE PREAMBLE',
+      stampZh: '已划除头尾 3 处叠甲自辩 · 开门见山直给动作',
+      tasteKickerEn: '02 · GPT WITH TASTE · SOL',
+      tasteKickerZh: '02 · GPT WITH TASTE · SOL 逐字原稿',
+      headlineEn: 'Codex Onboarding: Open a New Session Directly — GPT with Taste is installed.',
+      headlineZh: 'Codex 上手：直接开新会话 —— GPT with Taste 已安装。',
+      proseEn: 'Open a new Codex session as usual and Main takes effect immediately; no controller flag, profile switch, or custom launcher needed. Your existing model, provider, permissions, MCP servers, and AGENTS files remain untouched.',
+      proseZh: '正常打开一个新的 Codex 会话，就会使用 Main 提示词；不用选择 controller、添加 profile 参数，也不用定制启动器。本次安装没有改动你原来的模型、provider、权限、MCP 或 AGENTS 配置，继续按原来的方式使用即可。',
+      receiptEn: 'Action-first heading · 0 opening/closing CYA hedges',
+      receiptZh: '标题直给下一步动作 · 0 句头尾免责叠甲'
     },
     review: {
       promptEn: 'src/retry.mjs + changes.patch -> Audit Retry-After support for real bugs & document usage in README.md.',
