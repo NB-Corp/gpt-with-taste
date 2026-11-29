@@ -60,7 +60,7 @@ Ordinary tools, spawn acknowledgments, running handles, errors, timeouts and can
 
 `before_agent_start` appends one separate role block to the existing system-block array, preserving built-in instructions and every footer/assignment block. `context` inserts request-local hidden reminders after unanswered inputs and completed async Task deliveries newer than the last assistant response. Reprojection replaces this adapter's own additions rather than accumulating them; ordinary tool continuations do not repeat User Steer.
 
-The final-payload guard restores a missing full role block for OpenAI Responses/Codex Responses or Chat Completions with an existing system/developer message. It preserves host instructions, tools and metadata. For another wire format, system-block augmentation still applies, but recovering from a later forced-prompt replacement requires a provider-specific guard. Later payload-rewriting extensions can override delivery.
+The final-payload guard restores a missing full role block for OpenAI Responses/Codex Responses or Chat Completions with an existing system/developer message. Incremental `previous_response_id` / tool-output continuations keep top-level `instructions` untouched when the chain already delivered the role block in `input`, while fresh or reset requests missing the block still recover it. It preserves host instructions, tools and metadata. For another wire format, system-block augmentation still applies, but recovering from a later forced-prompt replacement requires a provider-specific guard. Later payload-rewriting extensions can override delivery.
 
 Run the model-free consumer fixture:
 

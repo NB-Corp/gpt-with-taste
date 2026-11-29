@@ -34,10 +34,15 @@ export function createTasteExtension({role = 'main', providers = ['openai', 'ope
       return {role, active, steering: state.steering !== false, completedResultTypes: completed};
     };
     let warned = false;
+    let instructionsFallbackActive = false;
     pi.on('context_with_system', (event, ctx) => ({messages: projectMessages(event.messages, texts, decision(ctx))}));
     pi.on('before_provider_request', (event, ctx) => {
-      if (!decision(ctx).active) return;
-      const result = ensurePayloadInstructions(event.payload, block(texts, role));
+      if (!decision(ctx).active) {
+        instructionsFallbackActive = false;
+        return;
+      }
+      const result = ensurePayloadInstructions(event.payload, block(texts, role), {instructionsFallbackActive});
+      if (result.supported) instructionsFallbackActive = Boolean(result.fallbackActive);
       if (!result.supported && !warned) report(ctx,
         'Final-request guard cannot inspect this payload format. Pi system-section injection remains active; forced prompt replacement needs a provider-specific guard.', 'warning');
       warned = !result.supported;

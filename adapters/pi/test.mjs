@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {consumer, emit, user, assistant, tool, countSteers} from './fixture.mjs';
 
 const fixture = await consumer('pi');
-const {module, sources, files, recipe, api, ctx, root} = fixture;
+const {module, sources, files, recipe, api, ctx, root, output} = fixture;
 const manifest = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'));
 assert.deepEqual(manifest.pi.extensions, ['./dist/pi/index.js']);
 const installed = await import(pathToFileURL(path.resolve(root, manifest.pi.extensions[0])));
@@ -79,6 +79,23 @@ for (const payload of [
   assert.equal(await emit(pi, 'before_provider_request', {payload: guarded}, ctx), undefined);
 }
 assert.equal(await emit(pi, 'before_provider_request', {payload: {model: 'gpt-fixture', unknown: []}}, ctx), undefined);
+const {ensurePayloadInstructions} = await import(pathToFileURL(path.join(output, 'payload.mjs')));
+const sampleBlock = `<gpt-with-taste>\n${sources.main}\n</gpt-with-taste>`;
+const fullWithDev = {model: 'gpt-fixture', instructions: 'HOST PERMISSIONS', input: [{role: 'developer', content: sampleBlock}]};
+const deltaToolOutput = {model: 'gpt-fixture', instructions: 'HOST PERMISSIONS', previous_response_id: 'resp-1', input: [
+  {type: 'function_call_output', call_id: 'call-1', output: 'ok'},
+]};
+assert.equal(ensurePayloadInstructions(fullWithDev, sampleBlock).payload, undefined);
+assert.equal(ensurePayloadInstructions(deltaToolOutput, sampleBlock).payload, undefined);
+assert.equal(await emit(pi, 'before_provider_request', {payload: fullWithDev}, ctx), undefined);
+assert.equal(await emit(pi, 'before_provider_request', {payload: deltaToolOutput}, ctx), undefined);
+const freshMissing = {model: 'gpt-fixture', instructions: 'HOST PERMISSIONS', input: [{role: 'user', content: 'reset session'}]};
+const repairedFresh = await emit(pi, 'before_provider_request', {payload: freshMissing}, ctx);
+assert.equal(repairedFresh.instructions, `HOST PERMISSIONS\n\n${sampleBlock}`);
+const deltaAfterFallback = await emit(pi, 'before_provider_request', {payload: deltaToolOutput}, ctx);
+assert.equal(deltaAfterFallback.instructions, `HOST PERMISSIONS\n\n${sampleBlock}`);
+assert.equal(await emit(pi, 'before_provider_request', {payload: fullWithDev}, ctx), undefined);
+assert.equal(await emit(pi, 'before_provider_request', {payload: deltaToolOutput}, ctx), undefined);
 await pi.commands.get('taste').handler('off', ctx);
 const off = await project(projected);
 assert.equal(off[0].sections.gpt_with_taste, undefined);

@@ -47,6 +47,7 @@ export function createTasteExtension({role = 'auto', providers = ['openai', 'ope
       return {role: selectedRole, active, steering: state.steering !== false && selectedRole !== 'independent'};
     };
     let warned = false;
+    const fallbackByAgent = new Map();
     pi.on('before_agent_start', (event, ctx) => {
       const current = decision(ctx);
       // Only replace our own separate block; preserve every host block, including
@@ -80,8 +81,14 @@ export function createTasteExtension({role = 'auto', providers = ['openai', 'ope
     });
     pi.on('before_provider_request', (event, ctx) => {
       const current = decision(ctx);
-      if (!current.active) return;
-      const result = ensurePayloadInstructions(event.payload, block(texts, current.role));
+      const agentKey = ctx.agent?.id ?? current.role;
+      if (!current.active) {
+        fallbackByAgent.delete(agentKey);
+        return;
+      }
+      const instructionsFallbackActive = fallbackByAgent.get(agentKey) === true;
+      const result = ensurePayloadInstructions(event.payload, block(texts, current.role), {instructionsFallbackActive});
+      if (result.supported) fallbackByAgent.set(agentKey, Boolean(result.fallbackActive));
       if (!result.supported && !warned) report(ctx,
         'Final-request guard cannot inspect this payload format. OMP system-block augmentation remains active; forced prompt replacement needs a provider-specific guard.', 'warning');
       warned = !result.supported;

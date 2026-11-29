@@ -114,6 +114,31 @@ assert.ok(guarded.instructions.includes(sources.sub));
 assert.deepEqual(guarded.tools, payload.tools);
 assert.equal(payload.instructions, 'HOST SYSTEM');
 assert.equal(await emit(child, 'before_provider_request', {payload: guarded}, childCtx), undefined);
+// Issue #13: Codex/OpenAI Responses incremental tool-result continuations must keep top-level
+// instructions unchanged when the chain already carried the developer block on the initial turn,
+// while still repairing fresh/reset full requests that genuinely lack the block.
+const {ensurePayloadInstructions} = await import(pathToFileURL(path.join(output, 'payload.mjs')));
+const subBlock = `<gpt-with-taste>\n${sources.sub}\n</gpt-with-taste>`;
+const fullPayload = {model: 'gpt-fixture', instructions: 'HOST SYSTEM', input: [{role: 'developer', content: subBlock}]};
+const deltaCustomTool = {model: 'gpt-fixture', instructions: 'HOST SYSTEM', previous_response_id: 'resp-1', input: [
+  {type: 'custom_tool_call_output', call_id: 'call-1', output: 'ok'},
+]};
+const deltaFnTool = {model: 'gpt-fixture', instructions: 'HOST SYSTEM', previous_response_id: 'resp-2', input: [
+  {type: 'function_call_output', call_id: 'call-2', output: 'done'},
+]};
+assert.equal(ensurePayloadInstructions(fullPayload, subBlock).payload, undefined);
+assert.equal(ensurePayloadInstructions(deltaCustomTool, subBlock).payload, undefined);
+assert.equal(ensurePayloadInstructions(deltaFnTool, subBlock).payload, undefined);
+assert.equal(await emit(child, 'before_provider_request', {payload: fullPayload}, childCtx), undefined);
+assert.equal(await emit(child, 'before_provider_request', {payload: deltaCustomTool}, childCtx), undefined);
+assert.equal(await emit(child, 'before_provider_request', {payload: deltaFnTool}, childCtx), undefined);
+const resetMissing = {model: 'gpt-fixture', instructions: 'HOST SYSTEM', input: [{role: 'user', content: 'new chain'}]};
+const repairedReset = await emit(child, 'before_provider_request', {payload: resetMissing}, childCtx);
+assert.equal(repairedReset.instructions, `HOST SYSTEM\n\n${subBlock}`);
+const deltaAfterResetFallback = await emit(child, 'before_provider_request', {payload: deltaFnTool}, childCtx);
+assert.equal(deltaAfterResetFallback.instructions, `HOST SYSTEM\n\n${subBlock}`);
+assert.equal(await emit(child, 'before_provider_request', {payload: fullPayload}, childCtx), undefined);
+assert.equal(await emit(child, 'before_provider_request', {payload: deltaFnTool}, childCtx), undefined);
 await omp.commands.get('taste').handler('off', ctx);
 assert.deepEqual((await prepare(prepared.systemPrompt)).systemPrompt, host);
 assert.equal(countSteers(await project(projected)), 0);
