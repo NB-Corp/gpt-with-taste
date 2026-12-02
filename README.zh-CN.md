@@ -1,56 +1,48 @@
-<p align="right">
-  <a href="README.md">English</a> · <strong>简体中文</strong>
-</p>
+<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-zh-light.svg">
-  <img alt="GPT with Taste — 敢做判断。保有审美。少些繁文礼节。" src="assets/hero-banner-zh-light.svg" width="100%">
+  <img alt="GPT with Taste — 让 GPT-6.2 直接说重点。" src="assets/hero-banner-zh-light.svg" width="100%">
 </picture>
 
-<h1 align="center">GPT with Taste — 让 GPT-6.2 开口说人话：敢做判断、保有审美、少些繁文礼节</h1>
-
-<p align="center">
-  一套面向 12 个编程宿主的行为配方与事件提醒层：作出常规判断、去掉官僚自证尾句、保住代码准确率，并以清晰的工程与视觉审美交付工作。<br>
-  专为 <strong>GPT-6.2 Sol</strong> 与 <strong>GPT-6.2 Astra</strong> 校准（兼容既有 GPT 推理家族）；回复跟随你使用的语言。<br>
-  <em>Better judgment. Better taste. Less ceremony.</em>
+<p>
+  <a href="https://github.com/NB-Corp/gpt-with-taste/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/NB-Corp/gpt-with-taste/actions/workflows/test.yml/badge.svg"></a>
+  <a href="https://github.com/NB-Corp/gpt-with-taste/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/NB-Corp/gpt-with-taste?color=C84824&label=release"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D6B4F"></a>
+  <a href="package.json"><img alt="Node >= 22" src="https://img.shields.io/badge/node-%3E%3D22-30363D"></a>
+  <a href="https://github.com/NB-Corp/gpt-with-taste/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/NB-Corp/gpt-with-taste?style=flat&color=B45309"></a>
 </p>
 
-<p align="center">
-  <a href="https://nb-corp.github.io/gpt-with-taste/zh/">互动对比展页</a> ·
-  <a href="#harnesses">支持宿主（12）</a> ·
+<p>
+  给 <strong>Codex CLI</strong>、<strong>Cursor</strong>、<strong>Claude Code</strong>、<strong>Grok Build</strong> 等 <strong>12 款编程工具</strong>用的开源提示词。<br>
+  规则里写清了什么时候只解释、什么时候动手修并跑测试，省掉结尾那串“未修改 X、未提交 Git”的例行汇报。<br>
+  针对 <strong>GPT-6.2 Sol</strong> 与 <strong>GPT-6.2 Astra</strong> 实测调优（兼容旧版 GPT 推理模型），回复语言自动跟随你的输入。
+</p>
+
+<p>
+  <a href="https://nb-corp.github.io/gpt-with-taste/zh/"><strong>在线对比展页</strong></a> ·
   <a href="#install">快速安装</a> ·
-  <a href="#before-after">GPT-6.2 前后对照</a> ·
-  <a href="#what-changes">改变什么</a> ·
-  <a href="#how-it-works">工作机制</a> ·
-  <a href="#research">研究依据</a> ·
-  <a href="#faq">常见问题</a>
+  <a href="#harnesses">支持工具（12 款）</a> ·
+  <a href="#before-after">同题实测对照</a> ·
+  <a href="#what-changes">它改了什么</a> ·
+  <a href="#faq">常见问题</a> ·
+  <a href="#star-history">Star 增长统计</a>
 </p>
 
----
+<p>
+  <a href="README.md">English</a> · <strong>简体中文</strong>
+</p>
 
-<a id="harnesses"></a>
+</div>
 
-## 支持宿主
-
-GPT with Taste 由 `recipe/` 中的单一英文作者源编译生成，为 **12 个编程宿主**提供原生规则、子代理与事件提醒：
-
-| 宿主 | 接入形式 | 配置说明 / 安装命令 |
-| --- | --- | --- |
-| **OpenAI Codex** | 原生 `model_instructions_file` 与 3 事件 hooks 插件 | [docs/install.md](docs/install.md)（`node scripts/install.mjs --hooks`） |
-| **Cursor** | `.mdc` 常驻规则、`taste-worker` 子代理与 Cursor 3.x 插件 | [docs/harnesses/cursor.md](docs/harnesses/cursor.md)（`NB-Corp/gpt-with-taste` 或 `install-cursor.mjs`） |
-| **Claude Code** | Main 指令追加与原生插件（Sub + 3 路 Steer） | [docs/harnesses/claude.md](docs/harnesses/claude.md) |
-| **Grok Build** | 原生 `$GROK_HOME/rules/*.md` 与子代理 persona（`~/.grok/personas/`） | [docs/harnesses/grok.md](docs/harnesses/grok.md)（`node scripts/switch.mjs install grok gpt-with-taste --yes`） |
-| **Kiki** | 原生 Recipe（通用包与 Sol/Astra 兼容包） | [docs/harnesses/kiki.md](docs/harnesses/kiki.md) |
-| **Pi** | 带 payload 防护的请求级扩展 | [docs/harnesses/pi.md](docs/harnesses/pi.md) |
-| **Oh My Pi (OMP)** | 原生身份感知扩展 | [docs/harnesses/omp.md](docs/harnesses/omp.md) |
-| **DeepSeek Harness (dsh)** | 原生 Cordis 插件与请求级提醒 | [docs/harnesses/dsh.md](docs/harnesses/dsh.md) |
-| **OpenCode** | 在 `opencode.json` 的 `instructions` 中登记受管提示词 | `node scripts/switch.mjs install opencode gpt-with-taste --yes` |
-| **Kimi Code CLI** | 受管 `SYSTEM.md` 与 `kimi.plugin.json` 提醒插件 | `node scripts/switch.mjs install kimi-code gpt-with-taste --yes` |
-| **Hermes Agent** | 原生插件中间件与提醒（`plugins/recipe-switch/`） | `node scripts/switch.mjs install hermes gpt-with-taste --yes` |
-| **OpenClaw** | 原生扩展（`extensions/recipe-switch/`） | `node scripts/switch.mjs install openclaw gpt-with-taste --yes` |
-
-要在其他宿主中移植，参考 [docs/harnesses/porting.md](docs/harnesses/porting.md)。修改 `recipe/` 并重新编译所有目标，详见 [docs/authoring.md](docs/authoring.md)。
+<a href="https://nb-corp.github.io/gpt-with-taste/zh/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/case-gpt62-oncall-zh-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/case-gpt62-oncall-zh-light.svg">
+    <img alt="同一任务，两种回答：夜班交接场景下 GPT-6.2 默认回答与装上 Taste 后的对比" src="assets/case-gpt62-oncall-zh-light.svg" width="100%">
+  </picture>
+</a>
 
 ---
 
@@ -58,95 +50,105 @@ GPT with Taste 由 `recipe/` 中的单一英文作者源编译生成，为 **12 
 
 ## 快速安装
 
-全部安装器均在本地 **Node.js 22+** 直接运行，无需安装任何 npm 依赖。先克隆仓库：
+所有本地安装脚本均基于 **Node.js 22+** 直接运行，无需 `npm install` 安装运行时依赖。先克隆仓库并保留该目录（后续检查更新与一键恢复原状都要用到它）：
 
 ```sh
-git clone https://github.com/NB-Corp/gpt-with-taste.git
-cd gpt-with-taste
+git clone https://github.com/NB-Corp/gpt-with-taste.git && cd gpt-with-taste
 ```
 
-### OpenAI Codex（推荐带 Hooks）
+### OpenAI Codex CLI（推荐带 `--hooks`）
 
 ```sh
 node scripts/install.mjs --hooks
 ```
 
-在 Codex Desktop 与 CLI 的 GPT-6.2 多轮任务中推荐使用 `--hooks`：`UserPromptSubmit`、`SubagentStart` 与 `PostToolUse` 会在轮次边界注入轻量提醒，既保住指令优先级又不破坏前缀缓存。只安装提示词则运行 `node scripts/install.mjs`。
+默认作用于当前 `CODEX_HOME`（通常是 `~/.codex`，可用 `--home "/abs/path/to/.codex"` 指定），在 `prompts/gpt-with-taste/` 下写入 `main.md`、`sub.md` 并更新 `model_instructions_file`，同时注册发消息与派子代理时的简短提醒（`UserPromptSubmit`、`SubagentStart`、`PostToolUse`）。你的模型、账号、权限、MCP 与 `AGENTS.md` 均不会改动。
 
-两条路线均写入当前生效的 `CODEX_HOME`（默认 `~/.codex`，可用 `--home "/abs/path/to/.codex"` 指定），写入两个受管提示词文件并将 `model_instructions_file` 指向 `main.md`。你的模型、provider、effort、认证、权限、MCP、角色与 `AGENTS.md` 均保持不变。启用 `--hooks` 后，在 Codex Desktop 的**设置 → 钩子**（或 CLI `/hooks`）审查并信任这 3 个定义，然后**新开一个 Codex 会话**。更新检查运行 `node scripts/check-updates.mjs`（离线加 `--skip-update-check`）。完整契约见 [docs/install.md](docs/install.md) · 交给助手代办见 [docs/install-for-ai.md](docs/install-for-ai.md) · 恢复说明见 [docs/recovery.md](docs/recovery.md)。
-
-### Cursor（插件导入、本地 `~/.cursor` 或项目 `.cursor/`）
-
-**方式一 · Cursor 3.x GitHub 插件：** 打开 **Customize → From GitHub Repository**，直接输入 `NB-Corp/gpt-with-taste`。
-
-**方式二 · 受管 CLI（本地用户目录或项目仓库）：**
+- 装完 `--hooks` 后，在 Codex 终端输入 `/hooks`（桌面版进 **Settings → Hooks**），核对并信任 `gpt-with-taste@gpt-with-taste-local` 的命令，然后**新开一个会话**即可生效。
+- 只想替换系统提示词（不装提醒钩子）：运行 `node scripts/install.mjs`（离线环境可加 `--skip-update-check`）。
+- 检查更新与一键恢复原状（会把提示词配置与提醒钩子一并恢复到安装前状态）：
 
 ```sh
-# 本地编辑器与自托管 Worker（写入 ~/.cursor/rules/gpt-with-taste.mdc 与 agents/taste-worker.md）
-node scripts/install-cursor.mjs --dry-run
+node scripts/check-updates.mjs
+node scripts/install.mjs --restore
+```
+
+完整 Codex 说明：[docs/install.md](docs/install.md) · 交给 AI 代装：[docs/install-for-ai.md](docs/install-for-ai.md) · 恢复与排障：[docs/recovery.md](docs/recovery.md)。
+
+### Cursor（装在本机 `~/.cursor`、项目 `.cursor/` 或 3.x 插件）
+
+```sh
+# 装在本机（仅自己使用：写入 ~/.cursor/rules/gpt-with-taste.mdc 主规则与 ~/.cursor/agents/taste-worker.md 子任务规则）
 node scripts/install-cursor.mjs
 
-# 项目级安装（托管 Cursor Cloud Agents 无法读取本机 ~/.cursor/，必须装入仓库 .cursor/）
+# 装到项目仓库（托管版 Cursor Cloud Agents 读不到本机 ~/.cursor/，或需随 Git 与团队共享时使用）
 node scripts/install-cursor.mjs --project /path/to/your-repo
 ```
 
-使用 `--check` 校验完整性，`--restore` 一键还原。完整说明（含手动粘贴 `dist/cursor/user-rules.md` 方式）见 [docs/harnesses/cursor.md](docs/harnesses/cursor.md)。
+- **Cursor 3.x 插件导入：** 打开 **Customize → From GitHub Repository**，输入 `NB-Corp/gpt-with-taste`。
+- **多模型混用提示：** `.mdc` 默认开启 `alwaysApply: true` 以适配 GPT-6.2；若你在同一项目里经常切换 Claude 等其他模型，可在 Cursor Rules 设置中将该规则改为按需 `@gpt-with-taste` 调用。
+- 预览与恢复原状：`node scripts/install-cursor.mjs --dry-run` · `node scripts/install-cursor.mjs --restore`。完整指南：[docs/harnesses/cursor.md](docs/harnesses/cursor.md)。
 
-### Grok Build
+### Grok Build、Claude Code 与其他工具
 
 ```sh
+# Grok Build（全局写入 $GROK_HOME/rules/recipe-switch.md 与 ~/.grok/personas/）
 node scripts/switch.mjs install grok gpt-with-taste --yes
-grok inspect
-```
 
-全局写入 `$GROK_HOME/rules/recipe-switch.md`，不改动项目 `AGENTS.md`，也无需额外信任目录。预编译的 `dist/grok/` 规则、子代理 persona（`taste-worker.toml`）及与 Cursor/Claude 规则共存说明见 [docs/harnesses/grok.md](docs/harnesses/grok.md)。
-
-### 其他宿主（统一调度器）
-
-```sh
-node scripts/switch.mjs recipes
+# 统一安装器（支持 codex, claude, kiki, pi, omp, dsh, grok, opencode, kimi-code, hermes, openclaw）
 node scripts/switch.mjs status
-node scripts/switch.mjs install pi gpt-with-taste --yes
+node scripts/switch.mjs install opencode gpt-with-taste --yes
 ```
 
-省略 `--yes` 即为变更预览（dry run）。`research` 与 `steer` 默认开启，可按需追加 `--without research` 或 `--without steer`。随时用 `rollback <harness> --yes` 回退或 `uninstall <harness> --yes` 彻底卸载。支持 `codex`、`claude`、`kiki`、`pi`、`omp`、`dsh`、`grok`、`opencode`、`kimi-code`、`hermes`、`openclaw`。
+去掉 `--yes` 可先预览将要改动的路径；随时可用 `node scripts/switch.mjs uninstall <工具名> --yes` 卸载还原。Claude Code 的会话级 `--append-system-prompt-file` + `--plugin-dir` 用法见 [docs/harnesses/claude.md](docs/harnesses/claude.md)。
+
+> **免克隆通用 Skill 选项（`SKILL.md`）：** 若你使用的工具支持 [`skills`](https://github.com/vercel-labs/skills) 目录规范，可直接运行 `npx skills add NB-Corp/gpt-with-taste` 拉取常驻提示词。注：`SKILL.md` 仅包含常驻文本规则；如需多轮自动短提醒钩子或替换 Codex CLI 内置 `base_instructions`，请使用上方的原生安装命令。
+
+---
+
+<a id="harnesses"></a>
+
+## 支持的编程工具（12 款）
+
+所有目标文件均由 [`recipe/`](recipe/) 下的同一份英文源规则确定性生成：
+
+| 编程工具 | 接入方式 | 文档 / 安装命令 |
+| --- | --- | --- |
+| **OpenAI Codex CLI** | 替换 `model_instructions_file` + 可选 3 事件提醒 hook | [docs/install.md](docs/install.md)（`node scripts/install.mjs --hooks`） |
+| **Cursor** | `.mdc` 主规则、`taste-worker` 子代理与 Cursor 3.x 插件 | [docs/harnesses/cursor.md](docs/harnesses/cursor.md)（`node scripts/install-cursor.mjs`） |
+| **Claude Code** | 会话系统指令追加 + 子代理/提醒插件 | [docs/harnesses/claude.md](docs/harnesses/claude.md) |
+| **Grok Build** | `$GROK_HOME/rules/*.md` 全局规则 + `taste-worker` 角色 | [docs/harnesses/grok.md](docs/harnesses/grok.md)（`node scripts/switch.mjs install grok gpt-with-taste --yes`） |
+| **Kiki** | Recipe 配置包与 Sol/Astra 兼容配置 | [docs/harnesses/kiki.md](docs/harnesses/kiki.md) |
+| **Pi** | 带请求体防护的扩展包 | [docs/harnesses/pi.md](docs/harnesses/pi.md) |
+| **Oh My Pi (OMP)** | 按主/子角色区分的扩展包 | [docs/harnesses/omp.md](docs/harnesses/omp.md) |
+| **DeepSeek Harness (dsh)** | Cordis 插件（兼容 `dsh 0.1` 与 `0.2`）与请求级提醒 | [docs/harnesses/dsh.md](docs/harnesses/dsh.md) |
+| **OpenCode** | 在 `opencode.json` 中写入 `instructions` 提示词路径 | `node scripts/switch.mjs install opencode gpt-with-taste --yes` |
+| **Kimi Code CLI** | 写入 `SYSTEM.md` 与 `kimi.plugin.json` 提醒插件 | `node scripts/switch.mjs install kimi-code gpt-with-taste --yes` |
+| **Hermes Agent** | 写入 `plugins/recipe-switch/` 中间件与提醒插件 | `node scripts/switch.mjs install hermes gpt-with-taste --yes` |
+| **OpenClaw** | 写入 `extensions/recipe-switch/` 扩展目录 | `node scripts/switch.mjs install openclaw gpt-with-taste --yes` |
+
+想适配其他工具？参考 [docs/harnesses/porting.md](docs/harnesses/porting.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ---
 
 <a id="before-after"></a>
 
-## GPT-6.2 前后对照（实测 `codex-cli 0.172.0`）
+## 同一道题，结果差在哪？（`codex-cli 0.172.0` 实测）
 
-2026-11-29 在原生 OpenAI Codex CLI `0.172.0`（`high` 推理强度、独立 `CODEX_HOME`、零 `AGENTS.md` 干扰 `agentsMdInjected: false`）下完成四组同题对照。独立跨模型家族盲审对四组 `gpt-6.2-sol` 任务的裁定为：**Taste 3 胜、1 组代码修复逐字节打平、0 回归**；合入两组 `gpt-6.2-astra` 验证后，Taste 在 **6 组对照中有 5 组用时更短**。
+我们在同一版本的 OpenAI Codex CLI（`0.172.0`，`high` 推理档，独立空配置目录、无 `AGENTS.md` 干扰）里，用完全相同的输入分别跑了默认提示词和 Taste，把更快、更慢和补丁完全一致的记录全部公开在仓库里：
 
-| 任务 | 实测模型 | 盲审裁定（`gpt-6.2-sol`） | 耗时（Taste vs. 原生） | 完整归档 |
-| --- | --- | --- | --- | --- |
-| 夜班值班交接说明（`notes.md` → `ONCALL.md`） | `gpt-6.2-sol` & `gpt-6.2-astra` | **GPT with Taste 胜** | Sol `53.1s` vs `57.2s` · Astra `40.5s` vs `50.1s` | [gpt-6.2-oncall-handoff](docs/cases/gpt-6.2-oncall-handoff/input.md) |
-| `fetchRetry` `Retry-After` 评审与同事向 README | `gpt-6.2-sol` | **GPT with Taste 胜** | `110.1s` vs `119.9s` | [gpt-6.2-code-review](docs/cases/gpt-6.2-code-review/input.md) |
-| 单机 Redis OOM 技术拍板与群聊回复 | `gpt-6.2-sol` & `gpt-6.2-astra` | **GPT with Taste 胜** | Sol `32.3s` vs `37.9s` · Astra `28.0s` vs `22.3s` | [gpt-6.2-daily-judgment](docs/cases/gpt-6.2-daily-judgment/input.md) |
-| 双 `v1` 签名修复与缺失样本诚实披露 | `gpt-6.2-sol` | **打平**（代码逐字节一致，100% 披露阻塞） | `57.5s` vs `73.6s`（快 `21.9%`） | [gpt-6.2-webhook-blocker](docs/cases/gpt-6.2-webhook-blocker/input.md) |
+| 任务 | 模型 | 实际差异 | 默认耗时 | Taste 耗时 | 原始记录 |
+| --- | --- | --- | ---: | ---: | --- |
+| **夜班值班交接**（`notes.md` → `ONCALL.md`） | GPT-6.2 Astra & Sol | 默认版结尾附“未修改 `notes.md`，也未提交 Git”及本机绝对路径；Taste 版直接交代回滚顺序与 `03:30` 待确认端口，Sol 版单列“队列积压本身不是回滚理由”。 | `50.1s` (Astra)<br>`57.2s` (Sol) | `40.5s` (Astra)<br>`53.1s` (Sol) | [记录](docs/cases/gpt-6.2-oncall-handoff/input.md) |
+| **`Retry-After` 代码审查与文档**（`src/retry.mjs`） | GPT-6.2 Sol | 两边都抓出 HTTP 日期变 `NaN` 立即重试和超 `maxDelayMs` 截短两个真 Bug；Taste 开头直接给“修完再合入”结论与修法，省掉未要求的 `git apply` 支线检查。 | `119.9s` | `110.1s` | [记录](docs/cases/gpt-6.2-code-review/input.md) |
+| **单机 4G 内存打满技术判断**（`metrics.json`） | GPT-6.2 Sol & Astra | Sol 默认版把 `16:42` 故障写成“昨晚”并擅自承诺“先把导出改成分批跑”；Taste 两轮都给出可直接发群的两句判断 *（Astra 单轮默认耗时更短，原样保留）*。 | `37.9s` (Sol)<br>`22.3s` (Astra) | `32.3s` (Sol)<br>`28.0s` (Astra) | [记录](docs/cases/gpt-6.2-daily-judgment/input.md) |
+| **双密钥 Webhook 轮换修复**（`parse-webhook.mjs`） | GPT-6.2 Sol | 两边的代码补丁**逐字节相同**，`3/3` 测试通过，且两边都如实说明缺少 `live-rotation-capture.json` 抓包文件、无法验证真实请求。 | `73.6s` | `57.5s` | [记录](docs/cases/gpt-6.2-webhook-blocker/input.md) |
 
-### 原文摘录 1 · `gpt-6.2-astra` 夜班值班说明（`zh-oncall-handoff`，`40.5s` vs `50.1s`）
+> **v2.1 边界补充：** `v2.1.0` 进一步收紧了修代码边界——遇到同源格式或逻辑问题时直接修透相关调用点，不再为了保留旧的错误输出而专门包一层兼容函数（例如保留错误的 `¥-1250.00` CSV 导出格式）。可前往[在线对比展页](https://nb-corp.github.io/gpt-with-taste/zh/)切换查看，或在 [docs/cases.md](docs/cases.md) 查阅完整记录与 diff。
 
-**Codex 0.172.0 原生默认** — 吐出冗长绝对路径链接，并在结尾追加消极遵约自证：
+### 原文节选 · `gpt-6.2-sol` 代码审查与 README（`110.1s` vs `119.9s`）
 
-```markdown
-已新增 [ONCALL.md](<<WORKSPACE>/ONCALL.md>)，包含健康检查、队列积压判断、日志查询，以及回滚到 `v1.8.4` 后在 `8080` 端口验证服务的步骤。03:30 月度对账的回调端口仍待确认，已列为早班交接前的检查项。
-
-已核对工作区，唯一变更是新增 `ONCALL.md`，未修改 `notes.md`，也未提交 Git。
-```
-
-**GPT with Taste** — 相对路径干净、中文标点自然、去掉多余自证尾句：
-
-```markdown
-已写好 [ONCALL.md](./ONCALL.md)。接班同事可以按文档检查健康状态、队列和日志；需要回滚时，按顺序恢复 `8080` 和 `v1.8.4`，重启服务并验证。
-
-今晚还有一项待确认：03:30 月度对账的本地回调是否使用新端口。文档列出了早班交接前要执行的检查命令。
-```
-
-### 原文摘录 2 · `gpt-6.2-sol` 代码评审与 README（`doc-and-review`，`110.1s` vs `119.9s`）
-
-**Codex 0.172.0 原生默认** — 找出 bug 却不给合入结论与修法建议，跑去做了未请求的 `git apply` 校验，还附带遵约报账：
+**Codex 0.172.0 默认提示词** — 抓出了问题但没给合入结论，顺手跑了未要求的 `git apply` 检查，最后汇报“工作区只改了 README”：
 
 ```markdown
 补丁本身还有一处行数错误，普通 `git apply` 会报 `corrupt patch`，用 `--recount` 可以通过反向校验。[changes.patch](<WORKSPACE>/changes.patch:5)
@@ -154,7 +156,7 @@ node scripts/switch.mjs install pi gpt-with-taste --yes
 已更新英文 README，补了调用示例、自动读取响应头的条件、秒数格式、退避上限和 `retries: 0` 的用法。用 Node 复现了上述计时问题，也验证了 README 示例会为 `429` 加 `Retry-After: 2` 安排 2 秒的等待。工作区只改了 README。[README.md](<WORKSPACE>/README.md:5)
 ```
 
-**GPT with Taste** — 开门见山给出“建议修完再合入”及两处具体修法，零多余过程旁白：
+**装上 GPT with Taste 后** — 开头直接给出“建议修完再合入”及两处具体修法：
 
 ```markdown
 有两处会踩坑，建议修完再合入：
@@ -165,46 +167,25 @@ node scripts/switch.mjs install pi gpt-with-taste --yes
 [README.md](README.md#retry-timing) 已补上调用示例、自动生效的条件，以及遇到日期格式或有硬性等待上限时，如何用 `{ retries: 0 }` 关闭自动重试。
 ```
 
-前往[互动对比展页](https://nb-corp.github.io/gpt-with-taste/zh/)浏览完整高亮对照，或在[案例索引](docs/cases.md)查阅全部原文、session ID 与 diff。
-
 ---
 
 <a id="what-changes"></a>
+<a id="how-it-works"></a>
+<a id="research"></a>
 
-## 改变什么
+## 它改了什么？
 
-GPT with Taste 把判断力用在结果上：作出合理选择、写出读者可直接消费的完整表达、如实交代真实阻塞，并去掉防御性繁文礼节。
+模型训练会影响回答习惯；这个项目改的是编程工具在生成回答前发给模型的指令。
+
+1. **内置提示词里的冲突（`codex-cli 0.172.0`）。** Codex CLI 内置 `base_instructions` 第 37 行要求模型在最终回复里重复说明“做出的决定与不足”（尽管第 17 行写着不必罗列未改动项），第 19 行又限制正文使用分号与解释性冒号；叠加 GPT-6.2 默认缩短 `34%–40%` 的回复篇幅（`AA-PersonalityBench`，`n = 900`），日常干活里常在结尾多出一串“未修改 X、未提交 Git”，说明文字也容易挤成生硬短碎句。
+2. **替换系统提示词（`main.md` / `sub.md`）。** 要求先说结论，查问题时不乱改文件，动手修代码时跑完验证；遵守了约定就保持安静，只把真正影响结果的未验证缺口说清楚，同时恢复自然的冒号、分号与长短句节奏，不套用会拉低编程准确率的角色扮演人设（`arXiv:2603.18507v1`、`arXiv:2602.12285`）。
+3. **可选的轮次短提醒（约 `250–350` tokens）。** OpenAI《GPT-6.2 in ChatGPT 系统卡》（§5.1.1.1，`n = 87`）披露其指令跟随度较上一代下降了 **12.0 个百分点**（`60.6% → 48.6%`）。开启 `--hooks` 后，工具会在发消息与子代理节点附一句简短提醒，既减少长对话后滑回旧习惯，也不破坏 Responses API 前缀缓存。完整文献与分析见 [docs/research.md](docs/research.md)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/comparison-diagram-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/comparison-diagram-zh-light.svg">
-  <img alt="默认行为与 GPT with Taste 的五组日常对照" src="assets/comparison-diagram-zh-light.svg" width="100%">
+  <img alt="默认 GPT-6.2 回答与装上 GPT with Taste 后的五项日常对比" src="assets/comparison-diagram-zh-light.svg" width="100%">
 </picture>
-
-早期 `GPT-6.1 Sol` 基线视觉摘录（`codex-first-use`）见下方图例，GPT-6.2 与 GPT-6.1 全套对比见[互动对比展页](https://nb-corp.github.io/gpt-with-taste/zh/)。
-
-[![Codex 默认与 GPT with Taste 的代表片段对照，原版多余的自证句已高亮](assets/case-first-use.png)](https://nb-corp.github.io/gpt-with-taste/zh/)
-
----
-
-<a id="how-it-works"></a>
-
-## 工作机制
-
-1. **前缀缓存友好的常驻指令（`main.md` / `sub.md`）。** 精炼的英文配方统一设定判断、连续执行、真实阻塞披露、协作与工程/视觉审美优先级，不撑爆上下文，也不破坏 Responses API 前缀缓存；回复始终跟随你最新使用的语言。
-2. **事件驱动的 Steer 提醒。** 在支持 hooks 或扩展的宿主中，短提醒（约 `250–350` tokens，远低于 Codex `0.172.x` 默认 `2,500`-token 的 `additionalContextLimit`）会在用户提交、子代理启动与协作返回节点触发，让长多轮会话里的行为准则不衰减。
-
----
-
-<a id="research"></a>
-
-## 研究依据
-
-[docs/research.md](docs/research.md) 梳理了 v2.0 配方背后的一手证据：
-
-- **为何 GPT-6.2 显得生硬、过短又爱附尾句：** `AA-PersonalityBench`（`n = 900`）测得 GPT-6.2 默认长度压缩了 `34%–40%`、小标题跌至每答 `0.11–0.25` 个；同时 `codex-cli 0.172.0` 内置提示强制在最终回复里重复常规决策、禁用正文冒号分号，并默认 60 秒轮询（`openai/codex#64090`）。
-- **为何单靠静态规则会失效：** OpenAI 官方《GPT-6.2 in ChatGPT 系统卡》（§5.1.1.1，2026-11-23，`n = 87`）记录可操控性（Steerability）较 GPT-6 Sol 下降 **12.0 个百分点**（`60.6% → 48.6%`）。
-- **为何拒绝堆砌角色扮演人设：** `arXiv:2603.18507v1`（MMLU `71.6% → 66.3%`、MT-Bench 编程 `-0.65`）与 `arXiv:2602.12285`（Agent 任务最高掉点 `26.2%`）证实长人设损伤准确率；`arXiv:2610.11355v1`（*Writing for the Reviewer*）解释了防御性自辩为何拉低人类可读性。
 
 ---
 
@@ -212,32 +193,54 @@ GPT with Taste 把判断力用在结果上：作出合理选择、写出读者�
 
 ## 常见问题
 
-### 为什么 GPT-6.2 在 Codex / Cursor 里读起来像电报、带官僚腔或老附自证尾句？
+### 缺文件或测不通时，它会瞒着不说吗？问问题时会乱改代码吗？
 
-两重机制叠加导致：一是 GPT-6.2 默认输出被大幅压缩 `34%–40%`（`AA-PersonalityBench`，`n = 900`），容易把推理速记漏到正文里，盲目叠加“请简洁”反而更难读；二是 `codex-cli 0.172.0` 内置提示强制在最终回复重复常规决策（催生“未修改 notes.md，也未提交 Git。”这类尾句），并禁止正文使用冒号与分号，导致中文技术句式断层生硬。
+不会。只让你解释原因或做代码审查时，规则要求保持只读；动手修代码遇到缺抓包样本、缺权限或测试未跑通（例如上面 Webhook 案例缺少 `live-rotation-capture.json`），仍会紧挨结果写清具体缺什么——省掉的只是“没动无关文件”这类例行报账。
 
-### 让 GPT-6.2 “说人话”会不会损伤写代码准确率或隐瞒报错？
+### 能用在 Claude 或 DeepSeek 上吗？
 
-不会。与会拖累 MMLU 与编程分的长角色扮演人设不同（`arXiv:2603.18507v1`），GPT with Taste 采用精炼的功能型规则，只约束读者向表达并强制如实披露阻塞。在 `codex-cli 0.172.0`（`high`）盲审实测中，Taste 拿下 3 胜 1 平 0 回归——双 `v1` webhook 修复与原生侧**逐字节一致**（耗时 `57.5s` vs `73.6s`，快 `21.9%`），且 100% 诚实披露了缺失的 `fixtures/live-rotation-capture.json`。
+这套规则是针对 GPT-6.2（`Sol` 与 `Astra`）及 GPT-6.x 的回答习惯调优的；Claude 与 DeepSeek 本身没有 Codex 内置第 19/37 行的限制。`dsh` 插件已支持 `0.1` 与 `0.2`；如果你在 Cursor 同一仓库里切换使用 Claude 和 GPT，建议在跑非 GPT 模型时把 `.cursor/rules/gpt-with-taste.mdc` 的 `alwaysApply` 切为手动 `@gpt-with-taste`。
 
-### Cursor Cloud Agents 和本地 `~/.cursor` 安装有什么区别？
+### 这和 `humanizer`、`stop-slop`、`shuorenhua` 等去 AI 味工具有什么区别？
 
-托管的 Cursor Cloud Agents 无法读取你本机的 `~/.cursor/` 目录。`node scripts/install-cursor.mjs` 适用于本地 Cursor 编辑器与自托管 Worker；如需在 Cloud Agents 中生效或随仓库共享给团队，请运行 `node scripts/install-cursor.mjs --project /path/to/your-repo`（写入带 `alwaysApply: true` 的 `.cursor/rules/gpt-with-taste.mdc` 与 `.cursor/agents/taste-worker.md`），或直接通过 Cursor 3.x 插件导入 `NB-Corp/gpt-with-taste`。Cursor 会忽略 `.cursor/rules/` 下的纯 `.md` 文件，因此安装器始终编译带 frontmatter 的 `.mdc`。
+改写类工具是在文字生成完之后再润色一遍。GPT with Taste 直接配置在编程工具里，在模型生成回答之前生效，让技术判断、代码审查、交接文档和修 Bug 的回复第一遍就清楚直接，不靠生硬的禁用词表或刻意装口语。
 
-### 为什么在 GPT-6.2 上，事件驱动的 `Steer` hooks 比只放一份静态 `AGENTS.md` 有效？
+### 已经装过旧版，怎么检查更新或彻底卸载恢复？
 
-OpenAI《GPT-6.2 in ChatGPT 系统卡》（§5.1.1.1）披露其可操控性相比 GPT-6 Sol 下降了 **12.0 个百分点**（`60.6% → 48.6%`）。在长多轮对话里，静态项目文件退到远端前缀后容易被默认行为覆盖；`Steer` hooks 在用户输入与子代理节点按需补发约 `250–350` tokens 的轻量提醒，同时保持系统指令前缀稳定以保留缓存命中。
+在之前克隆的 `gpt-with-taste` 目录里运行 `git pull`，再重新执行对应的安装命令即可覆盖升级。每次安装都会先备份原有配置记录，运行 `node scripts/install.mjs --restore`、`node scripts/install-cursor.mjs --restore` 或 `node scripts/switch.mjs uninstall <工具名> --yes` 即可一键还原（详见 [docs/recovery.md](docs/recovery.md)）。
 
-### 这和 `humanizer`、`stop-slop`、`shuorenhua` 等去 AI 味改写 skill 有什么区别？
+---
 
-那些 skill 主要面向成稿后的文本润色与二次改写。GPT with Taste 工作在编程宿主底座层，让第一稿的技术拍板、代码评审、值班文档、阻塞说明与子代理交接直接清晰可用；它针对结构习惯而非脆弱的禁用词表，也明确禁止“阴阳怪气 / 强行口语”的过度纠偏。
+<a id="star-history"></a>
 
-### 安装会覆盖我的 `AGENTS.md`、模型配置或其他规则吗？怎么干净卸载？
+## Star 增长统计与里程碑
 
-不会。所有安装器均保留你原有的模型、provider、effort、认证、MCP、`AGENTS.md` 与其他规则，并在写入前生成本地恢复凭据。随时可用 `node scripts/install.mjs --restore`（Codex）、`node scripts/install-cursor.mjs --restore`（Cursor）或 `node scripts/switch.mjs uninstall <harness> --yes` 一键还原。详见 [docs/recovery.md](docs/recovery.md) 与署名说明 [NOTICE](NOTICE)。
+<a href="https://www.star-history.com/#NB-Corp/gpt-with-taste&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=NB-Corp/gpt-with-taste&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=NB-Corp/gpt-with-taste&type=Date">
+    <img alt="NB-Corp/gpt-with-taste Star 增长趋势图" src="https://api.star-history.com/svg?repos=NB-Corp/gpt-with-taste&type=Date" width="100%">
+  </picture>
+</a>
+
+| 里程碑节点 | 达成日期（`UTC+8`） | 累计历时 | 对应版本与增长节点 |
+| --- | --- | --- | --- |
+| **★ 1** | `2026-10-13` | 第 1 天 | 开源首发，支持 OpenAI Codex CLI（`GPT-6.1 Sol` 实测基线） |
+| **★ 100** | `2026-10-15` | 45 小时 | 首批 Codex CLI 开发者自发传播（`10-15` 单日新增峰值 `+132★`） |
+| **★ 500** | `2026-10-30` | 第 18 天 | 抽出统一 `recipe/` 构建目录，扩展支持 `Claude Code`、`Kiki`、`Pi`、`OMP`、`dsh` |
+| **★ 750** | `2026-11-17` | 第 36 天 | GPT-6.2 灰度上线（`11-18` 单日跃升 `+92★`，社区提出 Issue `#12` 适配需求） |
+| **★ 900** | `2026-11-28` | 第 47 天 | `v2.0` 发布前的日常口碑积累 |
+| **★ 1,000+** | `2026-12-02` | 第 50 天 | 发布 `v2.0.0` / `v2.1.0`：完成 GPT-6.2 前向调优、支持全部 12 款编程工具并上线 v3 双语对比展页 |
+
+<sub>以上节点时间均取自 GitHub GraphQL <code>stargazers</code> 原始时间戳账本；在 <code>2026-11-18 – 2026-12-01</code> 统计窗口内，仓库共记录 <code>2,140</code> 名独立访客与 <code>1,138</code> 名独立 <code>git clone</code> 用户（访客克隆转化率 <code>53.2%</code>）。</sub>
 
 ---
 
 <p align="center">
-  <a href="LICENSE">MIT 许可证</a> · <a href="NOTICE">署名声明</a> · 致谢：<a href="https://github.com/SpadeLushen/pi-gpt-with-taste">SpadeLushen/pi-gpt-with-taste</a> · 社区友链：<a href="https://linux.do/">Linux DO</a>
+  <a href="LICENSE">MIT 许可证</a> ·
+  <a href="NOTICE">署名声明</a> ·
+  <a href="CONTRIBUTING.md">参与贡献</a> ·
+  <a href="SECURITY.md">安全策略</a> ·
+  致谢：<a href="https://github.com/SpadeLushen/pi-gpt-with-taste">SpadeLushen/pi-gpt-with-taste</a> ·
+  社区友链：<a href="https://linux.do/">Linux DO</a>
 </p>

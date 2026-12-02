@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "GPT with Taste: Plain-Language Prompts and Turn-Boundary Reminders for GPT-6.2 Coding Tools"
+message: "If you reference GPT with Taste or its controlled Codex CLI 0.172.0 evaluations, please cite this repository."
+type: software
+authors:
+  - name: "NB Corp"
+repository-code: "https://github.com/NB-Corp/gpt-with-taste"
+url: "https://nb-corp.github.io/gpt-with-taste/"
+license: MIT
+version: "2.1.0"
+date-released: "2026-12-02"
+keywords:
+  - gpt-6.2
+  - codex-cli
+  - cursor
+  - claude-code
+  - coding-agents
+  - system-prompt
+  - prompt-engineering

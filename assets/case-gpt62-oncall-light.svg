@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" width="960" height="326">
+  <defs>
+    <style>
+      .eyebrow { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.8px; }
+      .prompt { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #3E434C; }
+      .code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 13px; }
+      .body-dark { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 15.5px; font-weight: 400; fill: #E6EAF0; }
+      .body-light { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 15.5px; font-weight: 500; fill: #1C1E21; }
+      .foot { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 12px; fill: #68707C; }
+    </style>
+  </defs>
+
+  <rect width="960" height="326" rx="14" fill="#FBF9F5"/>
+  <rect x="0.75" y="0.75" width="958.5" height="324.5" rx="13" fill="none" stroke="#E2DDD1" stroke-width="1.5"/>
+
+  <!-- Task prompt bar -->
+  <text x="40" y="42" class="eyebrow" fill="#68707C">TASK</text>
+  <text x="92" y="42" class="prompt">Write a night-shift handoff from the notes. Add only <tspan class="code" fill="#1C1E21">ONCALL.md</tspan>.</text>
+  <rect x="40" y="58" width="880" height="1" fill="#E6E2D8"/>
+
+  <!-- Default reply block -->
+  <rect x="40" y="74" width="880" height="96" rx="10" fill="#18191B"/>
+  <text x="64" y="102" class="eyebrow" fill="#B8BEC7">DEFAULT REPLY (CLOSING EXCERPT · 50.1S)</text>
+  <text x="64" y="136" class="body-dark">I checked the working tree. The only change is the new <tspan class="code" fill="#FFFFFF">ONCALL.md</tspan>; <tspan fill="#FF9578" text-decoration="line-through">I didn’t change notes.md or commit to Git</tspan>.</text>
+
+  <!-- With Taste reply block -->
+  <rect x="40" y="184" width="880" height="96" rx="10" fill="#F4F0E6" stroke="#E2DDD1" stroke-width="1"/>
+  <rect x="40" y="184" width="4" height="96" rx="2" fill="#C84824"/>
+  <text x="64" y="212" class="eyebrow" fill="#C84824">WITH GPT WITH TASTE (CLOSING EXCERPT · 40.5S)</text>
+  <text x="64" y="246" class="body-light">One thing still needs checking tonight: <tspan font-weight="600" fill="#1D6B4F">does the 03:30 monthly reconciliation callback use the new port?</tspan></text>
+
+  <!-- Method footnote -->
+  <text x="40" y="305" class="foot">GPT-6.2 Astra · OpenAI Codex CLI 0.172.0 (high effort, isolated CODEX_HOME, translated from Chinese archive in docs/cases/gpt-6.2-oncall-handoff)</text>
+</svg>

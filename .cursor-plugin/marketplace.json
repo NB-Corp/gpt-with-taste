@@ -4,14 +4,14 @@
     "name": "NB Corp"
   },
   "metadata": {
-    "description": "GPT with Taste — behavioral recipe for Cursor Agent sessions.",
+    "description": "GPT with Taste — plain-language rules and taste-worker subagent for Cursor.",
     "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "gpt-with-taste",
       "source": "./dist/cursor",
-      "description": "Better judgment. Better taste. Less ceremony.",
+      "description": "Get a straight answer from GPT-6.2 in Cursor.",
       "version": "2.1.0",
       "category": "developer-tools",
       "tags": [

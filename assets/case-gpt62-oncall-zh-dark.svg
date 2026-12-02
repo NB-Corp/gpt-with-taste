@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" width="960" height="326">
+  <defs>
+    <style>
+      .eyebrow { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; }
+      .prompt { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14.5px; font-weight: 500; fill: #C9D1D9; }
+      .code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 13.5px; }
+      .body-dark { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 16px; font-weight: 400; fill: #C9D1D9; }
+      .body-light { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 16px; font-weight: 500; fill: #F0F6FC; }
+      .foot { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; fill: #8B949E; }
+    </style>
+  </defs>
+
+  <rect width="960" height="326" rx="14" fill="#0D1117"/>
+  <rect x="0.75" y="0.75" width="958.5" height="324.5" rx="13" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <!-- Task prompt bar -->
+  <text x="40" y="42" class="eyebrow" fill="#8B949E">同一任务</text>
+  <text x="112" y="42" class="prompt">把值班笔记整理成夜班交接说明，只新增 <tspan class="code" fill="#F0F6FC">ONCALL.md</tspan>。</text>
+  <rect x="40" y="58" width="880" height="1" fill="#21262D"/>
+
+  <!-- Default reply block -->
+  <rect x="40" y="74" width="880" height="96" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="64" y="102" class="eyebrow" fill="#8B949E">默认回答（结尾节选 · 50.1s）</text>
+  <text x="64" y="138" class="body-dark">已核对工作区，唯一变更是新增 <tspan class="code" fill="#F0F6FC">ONCALL.md</tspan>，<tspan fill="#F0886C" text-decoration="line-through">未修改 notes.md，也未提交 Git</tspan>。</text>
+
+  <!-- With Taste reply block -->
+  <rect x="40" y="184" width="880" height="96" rx="10" fill="#131D1A" stroke="#26463B" stroke-width="1"/>
+  <rect x="40" y="184" width="4" height="96" rx="2" fill="#FF7B54"/>
+  <text x="64" y="212" class="eyebrow" fill="#FF7B54">装上 GPT WITH TASTE 后（结尾节选 · 40.5s）</text>
+  <text x="64" y="248" class="body-light">今晚还有一项待确认：<tspan font-weight="600" fill="#56D39D">03:30 月度对账的本地回调是否使用新端口。</tspan></text>
+
+  <!-- Method footnote -->
+  <text x="40" y="305" class="foot">GPT-6.2 Astra · OpenAI Codex CLI 0.172.0（high 推理档，独立空配置目录，完整原件见 docs/cases/gpt-6.2-oncall-handoff）</text>
+</svg>

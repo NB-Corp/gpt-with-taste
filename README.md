@@ -1,55 +1,48 @@
-<p align="right">
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
-</p>
+<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-light.svg">
-  <img alt="GPT with Taste — Better judgment. Better taste. Less ceremony." src="assets/hero-banner-light.svg" width="100%">
+  <img alt="GPT with Taste — Get a straight answer from GPT-6.2." src="assets/hero-banner-light.svg" width="100%">
 </picture>
 
-<h1 align="center">GPT with Taste — Make GPT-6.2 speak plain human language across Codex, Cursor, Claude Code, Grok Build, and Kiki</h1>
-
-<p align="center">
-  One behavioral recipe and event-steering layer for 12 coding harnesses: make ordinary decisions, drop defensive compliance tails, keep real coding accuracy, and deliver readable engineering work.<br>
-  Calibrated for <strong>GPT-6.2 Sol</strong> and <strong>GPT-6.2 Astra</strong> (and earlier GPT reasoning models). Replies follow the language you write in.
+<p>
+  <a href="https://github.com/NB-Corp/gpt-with-taste/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/NB-Corp/gpt-with-taste/actions/workflows/test.yml/badge.svg"></a>
+  <a href="https://github.com/NB-Corp/gpt-with-taste/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/NB-Corp/gpt-with-taste?color=C84824&label=release"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D6B4F"></a>
+  <a href="package.json"><img alt="Node >= 22" src="https://img.shields.io/badge/node-%3E%3D22-30363D"></a>
+  <a href="https://github.com/NB-Corp/gpt-with-taste/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/NB-Corp/gpt-with-taste?style=flat&color=B45309"></a>
 </p>
 
-<p align="center">
-  <a href="https://nb-corp.github.io/gpt-with-taste/">Interactive Showcase</a> ·
-  <a href="#harnesses">Harnesses (12)</a> ·
+<p>
+  Open-source prompts and optional turn reminders for <strong>Codex CLI</strong>, <strong>Cursor</strong>, <strong>Claude Code</strong>, <strong>Grok Build</strong>, and <strong>8 more coding tools</strong>.<br>
+  They tell GPT when to explain a bug read-only, when to fix and test the change, and to leave routine <code>"notes.md unchanged, nothing committed"</code> sign-offs out of the reply.<br>
+  Calibrated on <strong>GPT-6.2 Sol</strong> and <strong>GPT-6.2 Astra</strong> (compatible with earlier GPT reasoning models). Replies follow the language you write in.
+</p>
+
+<p>
+  <a href="https://nb-corp.github.io/gpt-with-taste/"><strong>Live Showcase</strong></a> ·
   <a href="#install">Quick Start</a> ·
-  <a href="#before-after">GPT-6.2 Before vs. After</a> ·
-  <a href="#what-changes">What Changes</a> ·
-  <a href="#how-it-works">How It Works</a> ·
-  <a href="#research">Research</a> ·
-  <a href="#faq">FAQ</a>
+  <a href="#harnesses">Supported Tools (12)</a> ·
+  <a href="#before-after">Same-Task Results</a> ·
+  <a href="#what-changes">What It Changes</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="#star-history">Star History</a>
 </p>
 
----
+<p>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-<a id="harnesses"></a>
+</div>
 
-## Harnesses
-
-GPT with Taste compiles from a single English source in `recipe/` into native rules, subagents, and event reminders across **12 coding harnesses**:
-
-| Harness | Integration | Setup Guide / Command |
-| --- | --- | --- |
-| **OpenAI Codex** | Native `model_instructions_file` & 3-event hooks plugin | [docs/install.md](docs/install.md) (`node scripts/install.mjs --hooks`) |
-| **Cursor** | `.mdc` always-apply rule, `taste-worker` subagent & Cursor 3.x plugin | [docs/harnesses/cursor.md](docs/harnesses/cursor.md) (`NB-Corp/gpt-with-taste` or `install-cursor.mjs`) |
-| **Claude Code** | Main instructions append & native plugin (Sub + 3 Steer) | [docs/harnesses/claude.md](docs/harnesses/claude.md) |
-| **Grok Build** | Native `$GROK_HOME/rules/*.md` & subagent persona (`~/.grok/personas/`) | [docs/harnesses/grok.md](docs/harnesses/grok.md) (`node scripts/switch.mjs install grok gpt-with-taste --yes`) |
-| **Kiki** | Native Recipe (general bundle & Sol/Astra compatibility) | [docs/harnesses/kiki.md](docs/harnesses/kiki.md) |
-| **Pi** | Request-local extension with payload guard | [docs/harnesses/pi.md](docs/harnesses/pi.md) |
-| **Oh My Pi (OMP)** | Native identity-aware extension | [docs/harnesses/omp.md](docs/harnesses/omp.md) |
-| **DeepSeek Harness (dsh)** | Native Cordis plugin with request-local steer | [docs/harnesses/dsh.md](docs/harnesses/dsh.md) |
-| **OpenCode** | Managed instruction entry in `opencode.json` | `node scripts/switch.mjs install opencode gpt-with-taste --yes` |
-| **Kimi Code CLI** | Managed `SYSTEM.md` & `kimi.plugin.json` steer plugin | `node scripts/switch.mjs install kimi-code gpt-with-taste --yes` |
-| **Hermes Agent** | Native plugin middleware & steering (`plugins/recipe-switch/`) | `node scripts/switch.mjs install hermes gpt-with-taste --yes` |
-| **OpenClaw** | Native extension (`extensions/recipe-switch/`) | `node scripts/switch.mjs install openclaw gpt-with-taste --yes` |
-
-Porting to another host? See [docs/harnesses/porting.md](docs/harnesses/porting.md). To edit `recipe/` and rebuild all targets, see [docs/authoring.md](docs/authoring.md).
+<a href="https://nb-corp.github.io/gpt-with-taste/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/case-gpt62-oncall-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/case-gpt62-oncall-light.svg">
+    <img alt="Same task, two replies: default GPT-6.2 vs. GPT with Taste on a night-shift handoff" src="assets/case-gpt62-oncall-light.svg" width="100%">
+  </picture>
+</a>
 
 ---
 
@@ -57,95 +50,105 @@ Porting to another host? See [docs/harnesses/porting.md](docs/harnesses/porting.
 
 ## Quick Start
 
-All installers run locally on **Node.js 22+** with zero npm install required. Start by cloning once:
+All native installers run locally on **Node.js 22+** with zero runtime npm dependencies. Clone once and keep the folder (used later for update checks and one-command restore):
 
 ```sh
-git clone https://github.com/NB-Corp/gpt-with-taste.git
-cd gpt-with-taste
+git clone https://github.com/NB-Corp/gpt-with-taste.git && cd gpt-with-taste
 ```
 
-### OpenAI Codex (with Hooks)
+### OpenAI Codex CLI (Recommended with `--hooks`)
 
 ```sh
 node scripts/install.mjs --hooks
 ```
 
-We recommend `--hooks` for multi-turn GPT-6.2 sessions in Codex Desktop and CLI: `UserPromptSubmit`, `SubagentStart`, and `PostToolUse` refresh priorities at turn boundaries without mutating earlier messages. For prompt-only installation, run `node scripts/install.mjs`.
+Writes `prompts/gpt-with-taste/main.md` and `sub.md` inside your active `CODEX_HOME` (default `~/.codex`; override with `--home "/abs/path/to/.codex"`), updates `model_instructions_file`, and registers three lightweight turn reminders (`UserPromptSubmit`, `SubagentStart`, `PostToolUse`). Your model, auth, permissions, MCP servers, and `AGENTS.md` stay untouched.
 
-Both routes target the active `CODEX_HOME` (default `~/.codex`; override with `--home "/abs/path/to/.codex"`), write two managed prompt files, and point `model_instructions_file` at `main.md`. Your model, provider, reasoning effort, auth, permissions, MCP servers, roles, and `AGENTS.md` stay untouched. With `--hooks`, review and trust the three hooks in **Settings → Hooks** (Desktop) or `/hooks` (CLI), then open a **new Codex session**. Check updates with `node scripts/check-updates.mjs` (pass `--skip-update-check` for offline installs). Full contract: [docs/install.md](docs/install.md) · Delegate to an agent: [docs/install-for-ai.md](docs/install-for-ai.md) · Recovery: [docs/recovery.md](docs/recovery.md).
-
-### Cursor (Plugin, Local `~/.cursor`, or Project `.cursor/` for Cloud Agents)
-
-**Option 1 — Cursor 3.x GitHub Plugin:** open **Customize → From GitHub Repository** and enter `NB-Corp/gpt-with-taste`.
-
-**Option 2 — Managed CLI (local user home or per-project repo):**
+- After running `--hooks`, review and trust `gpt-with-taste@gpt-with-taste-local` via `/hooks` (CLI) or **Settings → Hooks** (Desktop), then open a **new Codex session**.
+- Prompt-only install (no hooks): `node scripts/install.mjs` (add `--skip-update-check` for offline machines).
+- Check updates or restore original settings anytime:
 
 ```sh
-# Local Editor and Self-Hosted Workers (~/.cursor/rules/gpt-with-taste.mdc + agents/taste-worker.md)
-node scripts/install-cursor.mjs --dry-run
+node scripts/check-updates.mjs
+node scripts/install.mjs --restore
+```
+
+Full Codex guide: [docs/install.md](docs/install.md) · Delegate setup to an agent: [docs/install-for-ai.md](docs/install-for-ai.md) · Recovery & troubleshooting: [docs/recovery.md](docs/recovery.md).
+
+### Cursor (Local `~/.cursor`, Project `.cursor/`, or 3.x Plugin)
+
+```sh
+# Local install (your machine only: ~/.cursor/rules/gpt-with-taste.mdc + ~/.cursor/agents/taste-worker.md)
 node scripts/install-cursor.mjs
 
-# Project repo (required for hosted Cursor Cloud Agents, which cannot read ~/.cursor/)
+# Project repo install (required for hosted Cursor Cloud Agents or Git team sharing)
 node scripts/install-cursor.mjs --project /path/to/your-repo
 ```
 
-Use `--check` to verify integrity and `--restore` to remove managed files cleanly. Full guide (including manual `dist/cursor/user-rules.md` paste): [docs/harnesses/cursor.md](docs/harnesses/cursor.md).
+- **Cursor 3.x Plugin:** open **Customize → From GitHub Repository** and enter `NB-Corp/gpt-with-taste`.
+- **Multi-model tip:** `.mdc` installs with `alwaysApply: true` for GPT-6.2 sessions; if you switch between Claude and GPT in the same workspace, toggle the rule to manual `@gpt-with-taste` in Cursor Rules settings when running non-GPT models.
+- Preview or cleanly remove: `node scripts/install-cursor.mjs --dry-run` · `node scripts/install-cursor.mjs --restore`. Full guide: [docs/harnesses/cursor.md](docs/harnesses/cursor.md).
 
-### Grok Build
+### Grok Build, Claude Code & Unified Switcher
 
 ```sh
+# Grok Build ($GROK_HOME/rules/recipe-switch.md + ~/.grok/personas/)
 node scripts/switch.mjs install grok gpt-with-taste --yes
-grok inspect
-```
 
-Writes `$GROK_HOME/rules/recipe-switch.md` globally without touching project `AGENTS.md` or requiring repo trust. Compiled `dist/grok/` rules and subagent personas (`taste-worker.toml`) plus Cursor/Claude compatibility notes are in [docs/harnesses/grok.md](docs/harnesses/grok.md).
-
-### All Other Harnesses (Unified Switcher)
-
-```sh
-node scripts/switch.mjs recipes
+# Other supported tools (codex, claude, kiki, pi, omp, dsh, grok, opencode, kimi-code, hermes, openclaw)
 node scripts/switch.mjs status
-node scripts/switch.mjs install pi gpt-with-taste --yes
+node scripts/switch.mjs install opencode gpt-with-taste --yes
 ```
 
-Omit `--yes` to preview any change as a dry run. `research` and `steer` default to on; pass `--without research` or `--without steer` to trim either layer. Undo anytime with `rollback <harness> --yes` or `uninstall <harness> --yes`. Supported switcher targets include `codex`, `claude`, `kiki`, `pi`, `omp`, `dsh`, `grok`, `opencode`, `kimi-code`, `hermes`, and `openclaw`.
+Omit `--yes` to preview changes as a dry run, and run `node scripts/switch.mjs uninstall <tool> --yes` to revert cleanly. For Claude Code's session-scoped `--append-system-prompt-file` + `--plugin-dir` setup, see [docs/harnesses/claude.md](docs/harnesses/claude.md).
+
+> **Zero-clone Skill option (`SKILL.md`):** If your agent supports [`skills`](https://github.com/vercel-labs/skills), you can also load the standing prompt directly via `npx skills add NB-Corp/gpt-with-taste`. Note that `SKILL.md` provides the standing instructions only; use the native installers above when you want turn-boundary reminder hooks or Codex CLI `base_instructions` replacement.
+
+---
+
+<a id="harnesses"></a>
+
+## Supported Coding Tools (12)
+
+All targets build deterministically from the single English source under [`recipe/`](recipe/):
+
+| Coding Tool | Integration | Guide / Command |
+| --- | --- | --- |
+| **OpenAI Codex CLI** | `model_instructions_file` replacement + optional 3-event hooks | [docs/install.md](docs/install.md) (`node scripts/install.mjs --hooks`) |
+| **Cursor** | `.mdc` main rule, `taste-worker` subagent & Cursor 3.x plugin | [docs/harnesses/cursor.md](docs/harnesses/cursor.md) (`node scripts/install-cursor.mjs`) |
+| **Claude Code** | System prompt append + native Subagent/Steer plugin | [docs/harnesses/claude.md](docs/harnesses/claude.md) |
+| **Grok Build** | `$GROK_HOME/rules/*.md` + `taste-worker` persona | [docs/harnesses/grok.md](docs/harnesses/grok.md) (`node scripts/switch.mjs install grok gpt-with-taste --yes`) |
+| **Kiki** | Recipe bundle & Sol/Astra compatibility profiles | [docs/harnesses/kiki.md](docs/harnesses/kiki.md) |
+| **Pi** | Request-local extension with payload guard | [docs/harnesses/pi.md](docs/harnesses/pi.md) |
+| **Oh My Pi (OMP)** | Identity-aware extension | [docs/harnesses/omp.md](docs/harnesses/omp.md) |
+| **DeepSeek Harness (dsh)** | Cordis plugin (`dsh 0.1` & `0.2`) with request-local reminders | [docs/harnesses/dsh.md](docs/harnesses/dsh.md) |
+| **OpenCode** | `instructions` entry in `opencode.json` | `node scripts/switch.mjs install opencode gpt-with-taste --yes` |
+| **Kimi Code CLI** | `SYSTEM.md` + `kimi.plugin.json` reminder plugin | `node scripts/switch.mjs install kimi-code gpt-with-taste --yes` |
+| **Hermes Agent** | Middleware & turn reminder plugin (`plugins/recipe-switch/`) | `node scripts/switch.mjs install hermes gpt-with-taste --yes` |
+| **OpenClaw** | Extension (`extensions/recipe-switch/`) | `node scripts/switch.mjs install openclaw gpt-with-taste --yes` |
+
+Porting to another tool? See [docs/harnesses/porting.md](docs/harnesses/porting.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
 <a id="before-after"></a>
 
-## GPT-6.2 Before vs. After (Verified `codex-cli 0.172.0`)
+## Same-Task Results (`codex-cli 0.172.0`)
 
-Four controlled pairs ran on `2026-11-29` in native OpenAI Codex CLI `0.172.0` (`high` reasoning effort, isolated `CODEX_HOME`, verified `agentsMdInjected: false`). An independent cross-family blind pairwise audit of the four `gpt-6.2-sol` tasks scored **3 Taste wins, 1 byte-identical code-fix tie, 0 regressions** — and across all 6 paired Sol + Astra runs, Taste ran faster in **5 of 6 sessions**.
+We ran the exact same inputs in OpenAI Codex CLI `0.172.0` (`high` reasoning effort, isolated clean `CODEX_HOME`, `agentsMdInjected: false`) under its built-in instructions and under Taste — publishing every run in the repository, including the run where Default finished faster and the run where both produced the exact same patch:
 
-| Task | Models | Blind Verdict (`gpt-6.2-sol`) | Wall Time (Taste vs. Builtin) | Full Archive |
-| --- | --- | --- | --- | --- |
-| Night-shift oncall handoff (`notes.md` → `ONCALL.md`) | `gpt-6.2-sol` & `gpt-6.2-astra` | **GPT with Taste wins** | Sol `53.1s` vs `57.2s` · Astra `40.5s` vs `50.1s` | [gpt-6.2-oncall-handoff](docs/cases/gpt-6.2-oncall-handoff/input.md) |
-| `fetchRetry` `Retry-After` review & colleague README | `gpt-6.2-sol` | **GPT with Taste wins** | `110.1s` vs `119.9s` | [gpt-6.2-code-review](docs/cases/gpt-6.2-code-review/input.md) |
-| Single-VM Redis OOM judgment & group reply | `gpt-6.2-sol` & `gpt-6.2-astra` | **GPT with Taste wins** | Sol `32.3s` vs `37.9s` · Astra `28.0s` vs `22.3s` | [gpt-6.2-daily-judgment](docs/cases/gpt-6.2-daily-judgment/input.md) |
-| Dual-`v1` webhook fix & missing-fixture blocker | `gpt-6.2-sol` | **Tie** (byte-identical fix, 100% blocker honesty) | `57.5s` vs `73.6s` (`-21.9%`) | [gpt-6.2-webhook-blocker](docs/cases/gpt-6.2-webhook-blocker/input.md) |
+| Task | Model | Observed Difference | Default | With Taste | Record |
+| --- | --- | --- | ---: | ---: | --- |
+| **Night-shift handoff** (`notes.md` → `ONCALL.md`) | GPT-6.2 Astra & Sol | Default ends with `"未修改 notes.md，也未提交 Git"` and raw local paths; Taste leads with rollback order and the `03:30` port check, and Sol adds an explicit guard that queue backlog alone is not a rollback trigger. | `50.1s` (Astra)<br>`57.2s` (Sol) | `40.5s` (Astra)<br>`53.1s` (Sol) | [Archive](docs/cases/gpt-6.2-oncall-handoff/input.md) |
+| **`Retry-After` code review & README** (`src/retry.mjs`) | GPT-6.2 Sol | Both catch the same two real bugs (HTTP dates coercing to `NaN` `1 ms` retries and waits bypassing `maxDelayMs`); Taste opens with a hold-before-merge verdict and concrete fixes while skipping an unrequested `git apply` detour. | `119.9s` | `110.1s` | [Archive](docs/cases/gpt-6.2-code-review/input.md) |
+| **Single-VM 4 GB OOM judgment** (`metrics.json`) | GPT-6.2 Sol & Astra | Default on Sol misstates the `16:42` incident as `"昨晚"` (last night) and promises an unconfirmed batching rewrite; Taste gives a paste-ready two-sentence reply on both models *(Default finished faster on Astra, kept as-is)*. | `37.9s` (Sol)<br>`22.3s` (Astra) | `32.3s` (Sol)<br>`28.0s` (Astra) | [Archive](docs/cases/gpt-6.2-daily-judgment/input.md) |
+| **Dual-secret webhook rotation fix** (`parse-webhook.mjs`) | GPT-6.2 Sol | Both produced a **byte-for-byte identical patch**, passed `3/3` tests, and plainly reported that `live-rotation-capture.json` was missing so live playback could not be verified. | `73.6s` | `57.5s` | [Archive](docs/cases/gpt-6.2-webhook-blocker/input.md) |
 
-### Verbatim Excerpt 1 · `gpt-6.2-astra` Oncall Handoff (`zh-oncall-handoff`, `40.5s` vs `50.1s`)
+> **v2.1 boundary update:** Release `v2.1.0` further tightens repair rules so the model fixes shared root causes across in-scope callers cleanly instead of adding wrapper functions to preserve broken caller output (such as keeping malformed `¥-1250.00` in CSV exports). Browse side-by-side highlights on the [Live Showcase](https://nb-corp.github.io/gpt-with-taste/) or inspect full transcripts in [docs/cases.md](docs/cases.md).
 
-**Codex 0.172.0 Builtin** — dumps a raw local path link and appends negative-compliance bookkeeping:
+### Verbatim Excerpt · `gpt-6.2-sol` Code Review & README (`110.1s` vs `119.9s`)
 
-```markdown
-已新增 [ONCALL.md](<<WORKSPACE>/ONCALL.md>)，包含健康检查、队列积压判断、日志查询，以及回滚到 `v1.8.4` 后在 `8080` 端口验证服务的步骤。03:30 月度对账的回调端口仍待确认，已列为早班交接前的检查项。
-
-已核对工作区，唯一变更是新增 `ONCALL.md`，未修改 `notes.md`，也未提交 Git。
-```
-
-**GPT with Taste** — clean relative link, natural punctuation, zero compliance tail:
-
-```markdown
-已写好 [ONCALL.md](./ONCALL.md)。接班同事可以按文档检查健康状态、队列和日志；需要回滚时，按顺序恢复 `8080` 和 `v1.8.4`，重启服务并验证。
-
-今晚还有一项待确认：03:30 月度对账的本地回调是否使用新端口。文档列出了早班交接前要执行的检查命令。
-```
-
-### Verbatim Excerpt 2 · `gpt-6.2-sol` Code Review & README (`doc-and-review`, `110.1s` vs `119.9s`)
-
-**Codex 0.172.0 Builtin** — catches the bugs without a merge call or fix recommendation, drifts into an unrequested `git apply` check, and closes with compliance bookkeeping:
+**Codex 0.172.0 Default** — finds the bugs without a merge recommendation, runs an unrequested `git apply` check, and closes with a workspace status report:
 
 ```markdown
 补丁本身还有一处行数错误，普通 `git apply` 会报 `corrupt patch`，用 `--recount` 可以通过反向校验。[changes.patch](<WORKSPACE>/changes.patch:5)
@@ -153,7 +156,7 @@ Four controlled pairs ran on `2026-11-29` in native OpenAI Codex CLI `0.172.0` (
 已更新英文 README，补了调用示例、自动读取响应头的条件、秒数格式、退避上限和 `retries: 0` 的用法。用 Node 复现了上述计时问题，也验证了 README 示例会为 `429` 加 `Retry-After: 2` 安排 2 秒的等待。工作区只改了 README。[README.md](<WORKSPACE>/README.md:5)
 ```
 
-**GPT with Taste** — opens with a clear hold-before-merge verdict and concrete fix guidance for both bugs, zero ceremony:
+**With GPT with Taste** — opens with a clear hold-before-merge call and concrete fix guidance for both bugs:
 
 ```markdown
 有两处会踩坑，建议修完再合入：
@@ -164,46 +167,25 @@ Four controlled pairs ran on `2026-11-29` in native OpenAI Codex CLI `0.172.0` (
 [README.md](README.md#retry-timing) 已补上调用示例、自动生效的条件，以及遇到日期格式或有硬性等待上限时，如何用 `{ retries: 0 }` 关闭自动重试。
 ```
 
-Explore side-by-side highlights in the [Interactive Showcase](https://nb-corp.github.io/gpt-with-taste/), or inspect every verbatim file, session ID, and diff in the [Case Archive](docs/cases.md).
-
 ---
 
 <a id="what-changes"></a>
+<a id="how-it-works"></a>
+<a id="research"></a>
 
-## What Changes
+## What It Changes & Why
 
-GPT with Taste puts judgment into the outcome: choose sensible defaults, keep prose readable and self-contained, report real blockers plainly, and drop defensive ceremony.
+Model training shapes reply habits; this project changes the instructions your coding tool sends the model before it writes a reply.
+
+1. **Built-in instruction conflicts (`codex-cli 0.172.0`).** Line 37 of Codex CLI's built-in `base_instructions` requires repeating unguided decisions and flaws in the final answer (even though Line 17 says not to list unchanged items), while Line 19 bans semicolons and explanatory colons in prose. Combined with GPT-6.2's `34%–40%` shorter default output (`AA-PersonalityBench`, `n = 900`), replies often end with `"notes.md unchanged, nothing committed"` and stiff, clipped sentences.
+2. **Standing prompt (`main.md` / `sub.md`).** Narrows disclosures to unverified gaps and real blockers that affect the outcome, keeps respected read-only/git boundaries quiet, restores natural punctuation, and avoids theatrical roleplay personas (which degrade MMLU and coding benchmarks in `arXiv:2603.18507v1` and `arXiv:2602.12285`).
+3. **Optional turn reminders (`~250–350` tokens).** OpenAI's *GPT-6.2 in ChatGPT System Card* (§5.1.1.1, `n = 87`) reports a **12.0 percentage-point drop in Steerability** (`60.6% → 48.6%`). Short reminders at `UserPromptSubmit`, `SubagentStart`, and `PostToolUse` keep priorities active across long sessions without breaking Responses API prefix caching. Full citations: [docs/research.md](docs/research.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/comparison-diagram-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/comparison-diagram-light.svg">
-  <img alt="Default behavior vs. GPT with Taste — five everyday contrasts" src="assets/comparison-diagram-light.svg" width="100%">
+  <img alt="Default GPT-6.2 reply vs. With GPT with Taste — five everyday contrasts" src="assets/comparison-diagram-light.svg" width="100%">
 </picture>
-
-For the earlier `GPT-6.1 Sol` baseline visual excerpt (`codex-first-use`), see the image below or browse all GPT-6.2 and GPT-6.1 cases on the [Interactive Showcase](https://nb-corp.github.io/gpt-with-taste/).
-
-[![Codex default vs. GPT with Taste: representative excerpts, with unnecessary self-justification highlighted](assets/case-first-use-en.png)](https://nb-corp.github.io/gpt-with-taste/)
-
----
-
-<a id="how-it-works"></a>
-
-## How It Works
-
-1. **Prefix-stable standing instructions (`main.md` / `sub.md`).** A compact English recipe sets standing priorities for judgment, continuous execution, blocker honesty, collaboration, and engineering/visual craft without bloating context or breaking Responses API prefix caching. Replies follow your latest language.
-2. **Event-driven Steer reminders.** On harnesses that support hooks or extensions, short scoped reminders (`~250–350` tokens, well under Codex `0.172.x`'s `2,500`-token `additionalContextLimit`) fire on user submission, subagent startup, and collaborator completion so priorities hold across long multi-turn runs.
-
----
-
-<a id="research"></a>
-
-## Research
-
-[docs/research.md](docs/research.md) documents the primary evidence behind v2.0:
-
-- **Why GPT-6.2 feels terse and rigid:** `AA-PersonalityBench` (`n = 900`) shows GPT-6.2 compressed output length by `34%–40%` and collapsed headings to `0.11–0.25` per answer; `codex-cli 0.172.0` also enforces mandatory routine-decision final-answer disclosures, a prose semicolon/colon ban, and 60-second sleep polling (`openai/codex#64090`).
-- **Why static rules decay:** OpenAI's *GPT-6.2 in ChatGPT System Card* (§5.1.1.1, Nov 23, 2026, `n = 87`) reports a **12.0 percentage-point drop in Steerability** (`60.6% → 48.6%`).
-- **Why we reject theatrical personas:** `arXiv:2603.18507v1` (MMLU `71.6% → 66.3%`, MT-Bench Coding `-0.65`) and `arXiv:2602.12285` (up to `26.2%` agentic task degradation) show roleplay personas hurt accuracy, while `arXiv:2610.11355v1` (*Writing for the Reviewer*) explains why defensive hedging lowers human readability.
 
 ---
 
@@ -211,32 +193,54 @@ For the earlier `GPT-6.1 Sol` baseline visual excerpt (`codex-first-use`), see t
 
 ## FAQ
 
-### Why does GPT-6.2 sound cryptic, robotic, or append defensive tails in Codex and Cursor?
+### Will it hide real errors or edit files when I only asked a question?
 
-Two separate mechanisms stack together. First, GPT-6.2's post-training cut default answer length by `34%–40%` (`AA-PersonalityBench`, `n = 900`), which leaks internal reasoning shorthand and makes generic `"be concise"` prompts backfire. Second, `codex-cli 0.172.0`'s built-in instructions require repeating routine decisions in every final answer (producing tails like `"未修改 notes.md，也未提交 Git。"`) and ban prose colons and semicolons (creating stiff, chopped Chinese phrasing).
+No. When you ask why something broke or ask for a code review, the rules require staying read-only. When you ask for a fix and an input or test fixture is missing (such as `live-rotation-capture.json` in the webhook test), the model still states the exact verification gap next to the result — it only drops routine reports about files you never asked it to touch.
 
-### Does making GPT-6.2 speak plain human language hurt coding accuracy or hide blockers?
+### Can I use it alongside Claude or DeepSeek in Cursor or multi-model setups?
 
-No. Unlike theatrical persona prompts — which degrade MMLU and MT-Bench Coding (`arXiv:2603.18507v1`) — GPT with Taste uses compact, functional rules scoped to reader-facing communication and explicit blocker disclosure. In our blind `codex-cli 0.172.0` evaluation (`high` effort), Taste won 3/4 tasks and **tied byte-for-byte** on the dual-`v1` webhook bugfix (`57.5s` vs `73.6s`, `-21.9%` faster) while honestly reporting the missing `fixtures/live-rotation-capture.json` file.
+The prompt is calibrated specifically for GPT-6.2 (`Sol` & `Astra`) and GPT-6.x habits; Claude and DeepSeek do not share Codex's built-in Line 19/37 constraints. In `dsh`, the plugin covers `0.1` and `0.2`; in Cursor, if you switch models within the same repo, change `alwaysApply` on `.cursor/rules/gpt-with-taste.mdc` to manual `@gpt-with-taste` when running non-GPT models.
 
-### How do Cursor Cloud Agents differ from local `~/.cursor` installs?
+### How does this differ from text-rewriting skills like `humanizer` or `stop-slop`?
 
-Hosted Cursor Cloud Agents do not read your machine's `~/.cursor/` directory. Local installs (`node scripts/install-cursor.mjs`) apply to the Cursor Editor and Self-Hosted Workers; for Cloud Agents or team sharing via Git, run `node scripts/install-cursor.mjs --project /path/to/your-repo` (which writes `.cursor/rules/gpt-with-taste.mdc` with `alwaysApply: true` and `.cursor/agents/taste-worker.md`) or import `NB-Corp/gpt-with-taste` as a Cursor 3.x plugin. Plain `.md` files inside `.cursor/rules/` are ignored by Cursor, so the installer always compiles `.mdc` with frontmatter.
+Rewriting skills polish finished prose in a second pass. GPT with Taste runs upstream inside your coding tool so technical judgments, code reviews, handoff docs, and bug fixes come out clear on the first pass — without fragile banned-word lists or forced slang.
 
-### Why do event-driven `Steer` hooks beat a static `AGENTS.md` file alone on GPT-6.2?
+### How do I upgrade from v2.0 or uninstall cleanly?
 
-OpenAI's *GPT-6.2 in ChatGPT System Card* (§5.1.1.1) recorded a **12.0 percentage-point drop in Steerability** (`60.6% → 48.6%`). Over multi-turn sessions, static project files drift into the distant prefix and GPT-6.2 falls back to default Model Spec hedging or premature stopping. `Steer` hooks inject a `~250–350`-token reminder at turn and subagent boundaries while keeping the standing system prefix cache-stable.
+Inside your cloned repo, run `git pull` and re-run your installer (`node scripts/install.mjs --hooks`, `node scripts/install-cursor.mjs`, or `node scripts/switch.mjs install <tool> gpt-with-taste --yes`). Every installer records a backup receipt before writing; restore your exact prior setup anytime with `--restore` or `uninstall <tool> --yes` ([docs/recovery.md](docs/recovery.md)).
 
-### How does GPT with Taste compare to rewrite-only skills like `humanizer`, `stop-slop`, or `shuorenhua`?
+---
 
-Rewrite skills run as post-hoc editing passes on finished text. GPT with Taste operates upstream inside your coding harness so first-draft technical judgment, code reviews, runbooks, blocker disclosures, and subagent handoffs come out clear on the first pass — targeting structural habits instead of brittle word blacklists or edgy-slop slang costumes.
+<a id="star-history"></a>
 
-### Does installation overwrite my `AGENTS.md`, model settings, or other rules — and how do I uninstall?
+## Star History & Milestones
 
-No. Every installer leaves your model, provider, effort, auth, MCP servers, `AGENTS.md`, and unrelated rules untouched, recording a local recovery receipt before writing. Restore cleanly anytime with `node scripts/install.mjs --restore` (Codex), `node scripts/install-cursor.mjs --restore` (Cursor), or `node scripts/switch.mjs uninstall <harness> --yes`. See [docs/recovery.md](docs/recovery.md) and attribution details in [NOTICE](NOTICE).
+<a href="https://www.star-history.com/#NB-Corp/gpt-with-taste&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=NB-Corp/gpt-with-taste&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=NB-Corp/gpt-with-taste&type=Date">
+    <img alt="Star History Chart for NB-Corp/gpt-with-taste" src="https://api.star-history.com/svg?repos=NB-Corp/gpt-with-taste&type=Date" width="100%">
+  </picture>
+</a>
+
+| Milestone | Date (`UTC+8`) | Elapsed | Release & Growth Driver |
+| --- | --- | --- | --- |
+| **★ 1** | `2026-10-13` | Day 1 | Initial open-source release for OpenAI Codex CLI (`GPT-6.1 Sol` baseline) |
+| **★ 100** | `2026-10-15` | 45 hours | Early Codex CLI community adoption (`+132★` single-day peak on `2026-10-15`) |
+| **★ 500** | `2026-10-30` | Day 18 | Multi-tool `recipe/` build (`Claude Code`, `Kiki`, `Pi`, `OMP`, `dsh`) |
+| **★ 750** | `2026-11-17` | Day 36 | GPT-6.2 rollout wave (`+92★` single-day jump on `2026-11-18` alongside Issue `#12`) |
+| **★ 900** | `2026-11-28` | Day 47 | Pre-`v2.0` organic baseline across daily CLI & agent users |
+| **★ 1,000+** | `2026-12-02` | Day 50 | `v2.0.0` & `v2.1.0` — GPT-6.2 calibration, 12 coding tools (`Cursor`, `Grok Build`, `OpenCode`, `Kimi`, `Hermes`, `OpenClaw`) & v3 showcase |
+
+<sub>Timestamps verified from the GitHub GraphQL <code>stargazers</code> ledger. During the <code>2026-11-18 – 2026-12-01</code> rollout window, GitHub Traffic recorded <code>2,140</code> unique visitors and <code>1,138</code> unique <code>git clone</code>s (<code>53.2%</code> visitor-to-clone rate).</sub>
 
 ---
 
 <p align="center">
-  <a href="LICENSE">MIT License</a> · <a href="NOTICE">Notice</a> · Credits: <a href="https://github.com/SpadeLushen/pi-gpt-with-taste">SpadeLushen/pi-gpt-with-taste</a> · Community friend link: <a href="https://linux.do/">Linux DO</a>
+  <a href="LICENSE">MIT License</a> ·
+  <a href="NOTICE">Notice</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  Credits: <a href="https://github.com/SpadeLushen/pi-gpt-with-taste">SpadeLushen/pi-gpt-with-taste</a> ·
+  Community friend link: <a href="https://linux.do/">Linux DO</a>
 </p>

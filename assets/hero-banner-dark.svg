@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240">
   <defs>
     <style>
-      .kicker { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2.4px; }
+      .kicker { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2.2px; }
       .display { font-family: Georgia, 'Times New Roman', serif; font-size: 56px; font-weight: 400; }
-      .tagline { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: 0.2px; }
+      .tagline { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: 0.1px; }
     </style>
   </defs>
 
@@ -12,8 +12,8 @@
   <rect x="0.75" y="0.75" width="958.5" height="238.5" rx="13" fill="none" stroke="#30363D" stroke-width="1.5"/>
 
   <!-- Masthead kicker -->
-  <text x="64" y="54" class="kicker" fill="#8B949E">BEHAVIORAL RECIPE ACROSS CODING HARNESSES</text>
-  <text x="896" y="54" text-anchor="end" class="kicker" fill="#FF7B54">GPT-6.2 SOL · GPT-6.2 ASTRA</text>
+  <text x="64" y="54" class="kicker" fill="#8B949E">OPEN-SOURCE PROMPTS FOR 12 CODING TOOLS</text>
+  <text x="896" y="54" text-anchor="end" class="kicker" fill="#FF7B54">GPT-6.2 SOL · GPT-6.2 ASTRA · V2.1</text>
 
   <!-- Masthead double rule -->
   <rect x="64" y="66" width="832" height="3" fill="#F0F6FC"/>
@@ -23,7 +23,7 @@
   <text x="62" y="148" class="display" fill="#F0F6FC">GPT with <tspan font-style="italic" fill="#FF7B54">Taste</tspan></text>
 
   <!-- Tagline -->
-  <text x="64" y="192" class="tagline" fill="#F0F6FC">Better judgment<tspan fill="#FF7B54">.</tspan> Better taste<tspan fill="#FF7B54">.</tspan> Less ceremony<tspan fill="#FF7B54">.</tspan></text>
+  <text x="64" y="192" class="tagline" fill="#F0F6FC">Get a straight answer from GPT-6.2<tspan fill="#FF7B54">.</tspan></text>
 
   <!-- Printer's device: the judgment instrument -->
   <g transform="translate(724, 84) scale(1.12)">

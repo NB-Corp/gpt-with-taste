@@ -13,34 +13,34 @@
   <rect x="0.75" y="0.75" width="958.5" height="358.5" rx="13" fill="none" stroke="#30363D" stroke-width="1.5"/>
 
   <!-- Lane headers -->
-  <text x="64" y="50" class="lane" fill="#F0886C">DEFAULT BEHAVIOR</text>
-  <text x="508" y="50" class="lane" fill="#56D39D">GPT WITH TASTE</text>
+  <text x="64" y="50" class="lane" fill="#F0886C">DEFAULT GPT-6.2 REPLY</text>
+  <text x="508" y="50" class="lane" fill="#56D39D">WITH GPT WITH TASTE</text>
 
   <!-- Header rule and column divider -->
   <rect x="64" y="66" width="832" height="1" fill="#30363D"/>
   <line x1="480" y1="34" x2="480" y2="328" stroke="#30363D" stroke-width="1"/>
 
   <!-- Row 1 -->
-  <text x="64" y="100" class="voice">“Should I proceed? Option A or B?”</text>
-  <text x="508" y="100" class="after">Picks the sensible default and says why</text>
+  <text x="64" y="100" class="voice">“notes.md unchanged, nothing committed to Git.”</text>
+  <text x="508" y="100" class="after">Skips routine sign-offs; flags real open checks</text>
   <rect x="64" y="120" width="832" height="1" fill="#21262D"/>
 
   <!-- Row 2 -->
-  <text x="64" y="154" class="before">Softens solid claims to pre-empt critics</text>
-  <text x="508" y="154" class="after">Keeps grounded claims, drops self-defense</text>
+  <text x="64" y="154" class="voice">“Should I proceed? Option A or B?”</text>
+  <text x="508" y="154" class="after">Picks the sensible default and finishes the task</text>
   <rect x="64" y="174" width="832" height="1" fill="#21262D"/>
 
   <!-- Row 3 -->
-  <text x="64" y="208" class="before">Forwards raw logs and agent receipts</text>
-  <text x="508" y="208" class="after">Digests the noise, reports the delta</text>
+  <text x="64" y="208" class="before">Edits files when you only asked why it broke</text>
+  <text x="508" y="208" class="after">Stays read-only on questions; tests actual fixes</text>
   <rect x="64" y="228" width="832" height="1" fill="#21262D"/>
 
   <!-- Row 4 -->
-  <text x="64" y="262" class="before">Purple gradients and three-card layouts</text>
-  <text x="508" y="262" class="after">Hierarchy, whitespace, restraint</text>
+  <text x="64" y="262" class="before">Stops halfway or wraps shims around broken output</text>
+  <text x="508" y="262" class="after">Fixes shared root causes; names missing inputs plainly</text>
   <rect x="64" y="282" width="832" height="1" fill="#21262D"/>
 
   <!-- Row 5 -->
-  <text x="64" y="316" class="before">Stalls at half-finished states</text>
-  <text x="508" y="316" class="after">Delivers verified, operable slices</text>
+  <text x="64" y="316" class="before">Colon-banned fragments and hedged caveats</text>
+  <text x="508" y="316" class="after">Leads with the conclusion in clear, natural prose</text>
 </svg>

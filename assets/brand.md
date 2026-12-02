@@ -4,9 +4,9 @@
 
 - **Brand Name**: GPT with Taste
 - **Slug**: `gpt-with-taste`
-- **Primary Tagline**: *Better judgment. Better taste. Less ceremony.*
-- **Chinese Tagline**: *敢做判断。保有审美。少些繁文礼节。*
-- **Positioning**: Drop-in behavioral recipe and event steering across coding harnesses, making GPT reasoning models (especially GPT-6.2 Sol and GPT-6.2 Astra) speak plain human language, make ordinary decisions, absorb complexity, and drop defensive ceremony.
+- **Primary Tagline**: *Get a straight answer from GPT-6.2.*
+- **Chinese Tagline**: *让 GPT-6.2 直接说重点。*
+- **Positioning**: Open-source prompts and optional turn reminders across 12 coding tools, helping GPT reasoning models (especially GPT-6.2 Sol and GPT-6.2 Astra) lead with the conclusion, stay read-only on questions, verify actual fixes, and skip routine sign-offs.
 
 ---
 
@@ -60,7 +60,7 @@ In the masthead the instrument renders at ~134px, floating right like a printer'
 
 960×240 canvas, 64px side margins, three horizontal moves:
 
-1. **Kicker row** (baseline y=54): left, the category in letterspaced caps (`BEHAVIORAL RECIPE ACROSS CODING HARNESSES` / `跨编程宿主的行为配方与事件提醒`); right, the model line `GPT-6.2 SOL · GPT-6.2 ASTRA` in vermilion.
+1. **Kicker row** (baseline y=54): left, the category in letterspaced caps (`OPEN-SOURCE PROMPTS FOR 12 CODING TOOLS` / `给 12 款编程工具用的开源提示词`); right, the model line `GPT-6.2 SOL · GPT-6.2 ASTRA · V2.1` in vermilion.
 2. **Double rule**: 3px ink bar at y=66, 1px ink line at y=73 — the newspaper masthead cue.
 3. **Wordmark and tagline**: `GPT with Taste` in 56px Georgia (baseline y=148); the fixed tagline in 19px semibold sans (baseline y=192), its three full stops set in vermilion.
 

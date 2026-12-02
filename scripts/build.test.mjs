@@ -534,3 +534,14 @@ test('resolveCodexCommand resolves Windows npm .cmd shims and .exe binaries with
     {command: 'missing-codex', prefixArgs: []},
   );
 });
+
+test('skills/gpt-with-taste/SKILL.md stays synced with recipe version and compiled Main text', async () => {
+  const {meta, texts} = await loadRecipe(repo, ['codex']);
+  const skill = (await fs.readFile(path.join(repo, 'skills/gpt-with-taste/SKILL.md'), 'utf8')).replaceAll('\r\n', '\n');
+  assert.match(skill, /^---\nname: gpt-with-taste\ndescription: .+\nlicense: MIT\nmetadata:\n  author: NB-Corp\n  version: "([^"]+)"\n  homepage: https:\/\/nb-corp\.github\.io\/gpt-with-taste\/\n---\n\n/);
+  const versionMatch = skill.match(/\n  version: "([^"]+)"\n/);
+  assert.equal(versionMatch?.[1], meta.version);
+  const bodyStart = skill.indexOf('\n---\n\n') + 6;
+  assert.equal(skill.slice(bodyStart), texts.main.replaceAll('\r\n', '\n'));
+});
+
