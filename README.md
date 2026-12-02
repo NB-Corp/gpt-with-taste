@@ -213,7 +213,7 @@ Inside your cloned repo, run `git pull` and re-run your installer (`node scripts
 
 <a id="star-history"></a>
 
-## Star History & Milestones
+## Star History
 
 <a href="https://www.star-history.com/#NB-Corp/gpt-with-taste&Date">
   <picture>
@@ -222,17 +222,6 @@ Inside your cloned repo, run `git pull` and re-run your installer (`node scripts
     <img alt="Star History Chart for NB-Corp/gpt-with-taste" src="https://api.star-history.com/svg?repos=NB-Corp/gpt-with-taste&type=Date" width="100%">
   </picture>
 </a>
-
-| Milestone | Date (`UTC+8`) | Elapsed | Release & Growth Driver |
-| --- | --- | --- | --- |
-| **★ 1** | `2026-10-13` | Day 1 | Initial open-source release for OpenAI Codex CLI (`GPT-6.1 Sol` baseline) |
-| **★ 100** | `2026-10-15` | 45 hours | Early Codex CLI community adoption (`+132★` single-day peak on `2026-10-15`) |
-| **★ 500** | `2026-10-30` | Day 18 | Multi-tool `recipe/` build (`Claude Code`, `Kiki`, `Pi`, `OMP`, `dsh`) |
-| **★ 750** | `2026-11-17` | Day 36 | GPT-6.2 rollout wave (`+92★` single-day jump on `2026-11-18` alongside Issue `#12`) |
-| **★ 900** | `2026-11-28` | Day 47 | Pre-`v2.0` organic baseline across daily CLI & agent users |
-| **★ 1,000+** | `2026-12-02` | Day 50 | `v2.0.0` & `v2.1.0` — GPT-6.2 calibration, 12 coding tools (`Cursor`, `Grok Build`, `OpenCode`, `Kimi`, `Hermes`, `OpenClaw`) & v3 showcase |
-
-<sub>Timestamps verified from the GitHub GraphQL <code>stargazers</code> ledger. During the <code>2026-11-18 – 2026-12-01</code> rollout window, GitHub Traffic recorded <code>2,140</code> unique visitors and <code>1,138</code> unique <code>git clone</code>s (<code>53.2%</code> visitor-to-clone rate).</sub>
 
 ---
 

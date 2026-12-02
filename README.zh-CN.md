@@ -27,7 +27,7 @@
   <a href="#before-after">同题实测对照</a> ·
   <a href="#what-changes">它改了什么</a> ·
   <a href="#faq">常见问题</a> ·
-  <a href="#star-history">Star 增长统计</a>
+  <a href="#star-history">Star 趋势</a>
 </p>
 
 <p>
@@ -213,7 +213,7 @@ node scripts/switch.mjs install opencode gpt-with-taste --yes
 
 <a id="star-history"></a>
 
-## Star 增长统计与里程碑
+## Star 趋势
 
 <a href="https://www.star-history.com/#NB-Corp/gpt-with-taste&Date">
   <picture>
@@ -222,17 +222,6 @@ node scripts/switch.mjs install opencode gpt-with-taste --yes
     <img alt="NB-Corp/gpt-with-taste Star 增长趋势图" src="https://api.star-history.com/svg?repos=NB-Corp/gpt-with-taste&type=Date" width="100%">
   </picture>
 </a>
-
-| 里程碑节点 | 达成日期（`UTC+8`） | 累计历时 | 对应版本与增长节点 |
-| --- | --- | --- | --- |
-| **★ 1** | `2026-10-13` | 第 1 天 | 开源首发，支持 OpenAI Codex CLI（`GPT-6.1 Sol` 实测基线） |
-| **★ 100** | `2026-10-15` | 45 小时 | 首批 Codex CLI 开发者自发传播（`10-15` 单日新增峰值 `+132★`） |
-| **★ 500** | `2026-10-30` | 第 18 天 | 抽出统一 `recipe/` 构建目录，扩展支持 `Claude Code`、`Kiki`、`Pi`、`OMP`、`dsh` |
-| **★ 750** | `2026-11-17` | 第 36 天 | GPT-6.2 灰度上线（`11-18` 单日跃升 `+92★`，社区提出 Issue `#12` 适配需求） |
-| **★ 900** | `2026-11-28` | 第 47 天 | `v2.0` 发布前的日常口碑积累 |
-| **★ 1,000+** | `2026-12-02` | 第 50 天 | 发布 `v2.0.0` / `v2.1.0`：完成 GPT-6.2 前向调优、支持全部 12 款编程工具并上线 v3 双语对比展页 |
-
-<sub>以上节点时间均取自 GitHub GraphQL <code>stargazers</code> 原始时间戳账本；在 <code>2026-11-18 – 2026-12-01</code> 统计窗口内，仓库共记录 <code>2,140</code> 名独立访客与 <code>1,138</code> 名独立 <code>git clone</code> 用户（访客克隆转化率 <code>53.2%</code>）。</sub>
 
 ---
 
