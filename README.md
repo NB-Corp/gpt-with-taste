@@ -11,6 +11,7 @@
   <a href="https://github.com/NB-Corp/gpt-with-taste/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/NB-Corp/gpt-with-taste?color=C84824&label=release"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D6B4F"></a>
   <a href="package.json"><img alt="Node >= 22" src="https://img.shields.io/badge/node-%3E%3D22-30363D"></a>
+  <a href="https://skills.sh/nb-corp/gpt-with-taste/gpt-with-taste"><img alt="skills.sh" src="https://img.shields.io/badge/skills.sh-gpt--with--taste-1D6B4F"></a>
   <a href="https://github.com/NB-Corp/gpt-with-taste/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/NB-Corp/gpt-with-taste?style=flat&color=B45309"></a>
 </p>
 
@@ -100,9 +101,15 @@ node scripts/switch.mjs status
 node scripts/switch.mjs install opencode gpt-with-taste --yes
 ```
 
-Omit `--yes` to preview changes as a dry run, and run `node scripts/switch.mjs uninstall <tool> --yes` to revert cleanly. For Claude Code's session-scoped `--append-system-prompt-file` + `--plugin-dir` setup, see [docs/harnesses/claude.md](docs/harnesses/claude.md).
+Omit `--yes` to preview changes as a dry run, and run `node scripts/switch.mjs uninstall <tool> --yes` to revert cleanly.
 
-> **Zero-clone Skill option (`SKILL.md`):** If your agent supports [`skills`](https://github.com/vercel-labs/skills), you can also load the standing prompt directly via `npx skills add NB-Corp/gpt-with-taste`. Note that `SKILL.md` provides the standing instructions only; use the native installers above when you want turn-boundary reminder hooks or Codex CLI `base_instructions` replacement.
+In **Claude Code** (`2.1.275+`), you can install the turn-reminder hooks and `taste-worker` subagent directly from GitHub in one step, or pass a local checkout explicitly ([docs/harnesses/claude.md](docs/harnesses/claude.md)):
+
+```text
+/plugin install gpt-with-taste --marketplace NB-Corp/gpt-with-taste
+```
+
+> **Zero-clone Skill option ([`skills.sh`](https://skills.sh/nb-corp/gpt-with-taste/gpt-with-taste)):** Load the standing Main prompt into any compatible agent in one command via `npx skills add NB-Corp/gpt-with-taste`. Use the native installers above when you also want turn-boundary reminder hooks or Codex CLI `base_instructions` replacement.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Add GPT with Taste to Claude Code without replacing its built-in instructions or your `CLAUDE.md`. Choose prompt-only guidance or enable Steer reminders as well. Both options preserve your existing roles, model choices, permissions, skills, and plugins.
 
-You need Node.js 22+ on `PATH` and Claude Code with `--append-system-prompt-file`, `--plugin-dir`, and exec-form hook arguments (available in 2.1.296).
+You need Node.js 22+ on `PATH` and Claude Code with `--append-system-prompt-file`, `--plugin-dir`, and exec-form hook arguments (available in 2.1.296). On Claude Code 2.1.275+, you can also install the Steer plugin directly from GitHub via `/plugin install gpt-with-taste --marketplace NB-Corp/gpt-with-taste` (and load the standing Main prompt via `--append-system-prompt-file` or `npx skills add NB-Corp/gpt-with-taste`).
 
 ## Start with Steer
 

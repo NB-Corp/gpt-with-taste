@@ -1,0 +1,29 @@
+{
+  "name": "gpt-with-taste",
+  "description": "GPT with Taste — turn-boundary Steer hooks and taste-worker subagent for Claude Code.",
+  "owner": {
+    "name": "NB Corp"
+  },
+  "plugins": [
+    {
+      "name": "gpt-with-taste",
+      "description": "Turn-boundary Steer reminders (UserPromptSubmit, SubagentStart, PostToolUse) and taste-worker subagent for Claude Code.",
+      "version": "2.1.0",
+      "source": "./dist/claude/plugin",
+      "author": {
+        "name": "NB Corp"
+      },
+      "homepage": "https://nb-corp.github.io/gpt-with-taste/",
+      "repository": "https://github.com/NB-Corp/gpt-with-taste",
+      "license": "MIT",
+      "keywords": [
+        "gpt-6-2",
+        "anti-slop",
+        "plain-language",
+        "hooks",
+        "subagents",
+        "coding-agent"
+      ]
+    }
+  ]
+}

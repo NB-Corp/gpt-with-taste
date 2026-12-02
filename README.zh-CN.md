@@ -11,6 +11,7 @@
   <a href="https://github.com/NB-Corp/gpt-with-taste/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/NB-Corp/gpt-with-taste?color=C84824&label=release"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D6B4F"></a>
   <a href="package.json"><img alt="Node >= 22" src="https://img.shields.io/badge/node-%3E%3D22-30363D"></a>
+  <a href="https://skills.sh/nb-corp/gpt-with-taste/gpt-with-taste"><img alt="skills.sh" src="https://img.shields.io/badge/skills.sh-gpt--with--taste-1D6B4F"></a>
   <a href="https://github.com/NB-Corp/gpt-with-taste/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/NB-Corp/gpt-with-taste?style=flat&color=B45309"></a>
 </p>
 
@@ -100,9 +101,15 @@ node scripts/switch.mjs status
 node scripts/switch.mjs install opencode gpt-with-taste --yes
 ```
 
-去掉 `--yes` 可先预览将要改动的路径；随时可用 `node scripts/switch.mjs uninstall <工具名> --yes` 卸载还原。Claude Code 的会话级 `--append-system-prompt-file` + `--plugin-dir` 用法见 [docs/harnesses/claude.md](docs/harnesses/claude.md)。
+去掉 `--yes` 可先预览将要改动的路径；随时可用 `node scripts/switch.mjs uninstall <工具名> --yes` 卸载还原。
 
-> **免克隆通用 Skill 选项（`SKILL.md`）：** 若你使用的工具支持 [`skills`](https://github.com/vercel-labs/skills) 目录规范，可直接运行 `npx skills add NB-Corp/gpt-with-taste` 拉取常驻提示词。注：`SKILL.md` 仅包含常驻文本规则；如需多轮自动短提醒钩子或替换 Codex CLI 内置 `base_instructions`，请使用上方的原生安装命令。
+在 **Claude Code**（`2.1.275+`）中，也可以直接从 GitHub 一步安装轮次提醒与 `taste-worker` 子代理插件（会话级追加 `main.md` 的完整参数见 [docs/harnesses/claude.md](docs/harnesses/claude.md)）：
+
+```text
+/plugin install gpt-with-taste --marketplace NB-Corp/gpt-with-taste
+```
+
+> **免克隆通用 Skill 选项（已收录 [`skills.sh`](https://skills.sh/nb-corp/gpt-with-taste/gpt-with-taste)）：** 支持 `skills` 规范的工具可直接运行 `npx skills add NB-Corp/gpt-with-taste` 拉取常驻主提示词；如需多轮短提醒钩子或替换 Codex CLI 内置 `base_instructions`，请使用上方的原生安装命令。
 
 ---
 

@@ -535,7 +535,7 @@ test('resolveCodexCommand resolves Windows npm .cmd shims and .exe binaries with
   );
 });
 
-test('skills/gpt-with-taste/SKILL.md stays synced with recipe version and compiled Main text', async () => {
+test('skills/gpt-with-taste/SKILL.md and .claude-plugin/marketplace.json stay synced with recipe', async () => {
   const {meta, texts} = await loadRecipe(repo, ['codex']);
   const skill = (await fs.readFile(path.join(repo, 'skills/gpt-with-taste/SKILL.md'), 'utf8')).replaceAll('\r\n', '\n');
   assert.match(skill, /^---\nname: gpt-with-taste\ndescription: .+\nlicense: MIT\nmetadata:\n  author: NB-Corp\n  version: "([^"]+)"\n  homepage: https:\/\/nb-corp\.github\.io\/gpt-with-taste\/\n---\n\n/);
@@ -543,5 +543,12 @@ test('skills/gpt-with-taste/SKILL.md stays synced with recipe version and compil
   assert.equal(versionMatch?.[1], meta.version);
   const bodyStart = skill.indexOf('\n---\n\n') + 6;
   assert.equal(skill.slice(bodyStart), texts.main.replaceAll('\r\n', '\n'));
+
+  const claudeMkt = JSON.parse(await fs.readFile(path.join(repo, '.claude-plugin/marketplace.json'), 'utf8'));
+  assert.equal(claudeMkt.name, 'gpt-with-taste');
+  assert.equal(claudeMkt.plugins.length, 1);
+  assert.equal(claudeMkt.plugins[0].name, 'gpt-with-taste');
+  assert.equal(claudeMkt.plugins[0].version, meta.version);
+  assert.equal(claudeMkt.plugins[0].source, './dist/claude/plugin');
 });
 
