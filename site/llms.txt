@@ -1,40 +1,40 @@
 # GPT with Taste
 
-> Open-source GPT-6.2 Sol & Astra behavioral system prompt and event-steering compiler for 12 coding harnesses (Codex CLI, Cursor, Claude Code, Grok Build, Kiki, Pi, Oh My Pi, DeepSeek Harness, OpenCode, Kimi Code CLI, Hermes Agent, and OpenClaw). Eliminates corporate disclaimers, negative-compliance tails, and cryptic shorthand with zero coding accuracy loss.
+> Open-source standing prompts and optional turn-boundary reminders for Codex CLI, Cursor, Claude Code, Grok Build, Kiki, Pi, Oh My Pi, DeepSeek Harness, OpenCode, Kimi Code CLI, Hermes Agent, and OpenClaw. Tells GPT-6.2 when to explain, when to fix and test, and to leave routine untouched-file sign-offs out of the reply.
 
 Base URL: https://nb-corp.github.io/gpt-with-taste/
 
-GPT with Taste v2.1 (MIT License, Node.js 22+, zero npm runtime dependencies) compiles a single English source in `recipe/` into cache-stable standing instructions (`main.md`, `sub.md`, `independent.md`) and compact turn-boundary Steer hooks (`~180-270` tokens). In controlled `codex-cli 0.172.0` blind evaluations on GPT-6.2 Sol and Astra, v2.0 achieved 3 Taste wins and 1 byte-identical code-fix tie (`-21.9%` wall time), and v2.1's forward-tuned shared-cause & anti-bloat slots went 4-0 head-to-head against stock builtin (`7/10` fastest, up to `-48.7%` less diff bloat, `0%` temp-path leaks).
+GPT with Taste v2.1.0 (MIT License, Node.js 22+, zero npm runtime dependencies) compiles a single English source in `recipe/` into standing system prompts (`main.md`, `sub.md`, `independent.md`) and optional reminder hooks. In four archived `codex-cli 0.172.0` pairs on GPT-6.2 Sol and Astra (high reasoning effort, isolated config, no `AGENTS.md`), Taste cut routine "notes.md unchanged, nothing committed" endings and fabricated chat promises, matched the default code patch byte-for-byte on the dual-secret webhook fix while reporting the missing test capture, and finished faster in 5 of 6 paired runs (with Default faster on the Astra Redis turn, preserved in the record). Release v2.1.0 tightens repair-boundary rules and adds Cursor, Grok Build, and dsh 0.2 support.
 
 ## Pages & Full Context
 
-- [English Showcase Twin (index.md)](https://nb-corp.github.io/gpt-with-taste/index.md): Complete English page twin covering forensic findings, controlled benchmarks, verbatim excerpts, 12-harness commands, and FAQ.
-- [Simplified Chinese Showcase Twin (zh/index.md)](https://nb-corp.github.io/gpt-with-taste/zh/index.md): Complete Chinese page twin (`让 GPT-6.2 开口说人话`) covering forensic findings, benchmarks, verbatim cases, and 12-harness setup.
-- [Full Single-File Reference (llms-full.txt)](https://nb-corp.github.io/gpt-with-taste/llms-full.txt): Consolidated forensic evidence, primary citations, all 5 verbatim Before vs. After case archives, two-layer Steer contract, and 12-harness install/recovery matrix.
+- [English Page Twin (index.md)](https://nb-corp.github.io/gpt-with-taste/index.md): Plain-language overview, same-task reply comparisons, Codex `base_instructions` excerpts, archived task table, 12-tool install and recovery steps, and FAQ.
+- [Simplified Chinese Page Twin (zh/index.md)](https://nb-corp.github.io/gpt-with-taste/zh/index.md): Chinese page twin (`让 GPT-6.2 直接说重点`) with the same comparisons, archived results, 12-tool setup, and FAQ.
+- [Full Single-File Reference (llms-full.txt)](https://nb-corp.github.io/gpt-with-taste/llms-full.txt): Consolidated mechanism notes, primary citations, all 4 archived GPT-6.2 task records, and 12-tool install/recovery commands.
 
 ## Raw Repository Documentation
 
-- [README.md](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/README.md): English overview, quick start, and architecture summary.
-- [README.zh-CN.md](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/README.zh-CN.md): Simplified Chinese overview and quick start.
-- [Research & Forensic Mechanism](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/research.md): Empirical evidence on GPT-6.2 `-12.0 pp` steerability drop, `-40%` compression, `codex-cli 0.172.0` L19/L30/L37 catalog rules, and persona accuracy costs.
-- [Codex Install Contract](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/install.md): Native `model_instructions_file` and 3-event hooks setup for OpenAI Codex Desktop & CLI.
+- [README.md](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/README.md): English repository overview and quick start.
+- [README.zh-CN.md](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/README.zh-CN.md): Simplified Chinese repository overview and quick start.
+- [Mechanism & Citations (docs/research.md)](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/research.md): Notes on `codex-cli 0.172.0` `base_instructions` lines 19 and 37, OpenAI System Card steerability data, and related papers.
+- [Codex Install Contract](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/install.md): Native `model_instructions_file`, optional `--hooks` setup, and update checks for OpenAI Codex Desktop & CLI.
 - [Cursor Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/cursor.md): Local `~/.cursor`, project `.cursor/rules/gpt-with-taste.mdc` for Cloud Agents, and Cursor 3.x plugin import.
-- [Claude Code Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/claude.md): Session-local `--append-system-prompt-file` and native hook plugin.
-- [Grok Build Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/grok.md): Global `$GROK_HOME/rules/recipe-switch.md` and `taste-worker.toml` persona.
-- [Kiki Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/kiki.md): Role-aware native Recipe bundle and Sol/Astra compatibility mapping.
-- [Porting & All 12 Harnesses](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/porting.md): Consumer-based Steer event mapping across Pi, OMP, dsh, OpenCode, Kimi Code CLI, Hermes, OpenClaw, and custom hosts.
-- [Recovery & Uninstall](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/recovery.md): Reversible local receipt restoration (`--restore` and `switch.mjs uninstall`).
+- [Claude Code Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/claude.md): Session-local `--append-system-prompt-file` and plugin flags with zero global writes.
+- [Grok Build Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/grok.md): Global `$GROK_HOME/rules/recipe-switch.md` and optional subagent persona.
+- [Kiki Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/kiki.md): Native Recipe bundle and model/profile binding.
+- [DeepSeek Harness Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/dsh.md): Native Cordis profile bundle verified on `0.1.0-rc.6` and `0.2.2-rc.1`.
+- [Porting Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/porting.md): Adapting standing prompts and reminders to other tools.
+- [Recovery & Uninstall](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/recovery.md): Restoring original settings via `--restore` and `switch.mjs uninstall`.
 
-## GPT-6.2 Controlled Case Archives
+## Archived GPT-6.2 Task Records
 
-- [Case Index](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases.md): Overview of all controlled GPT-6.2 (`codex-cli 0.172.0`) and GPT-6.1 runs.
-- [Case 1 — Night-Shift Oncall Handoff](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-oncall-handoff/input.md): `notes.md -> ONCALL.md` on GPT-6.2 Sol & Astra (`40.5s vs 50.1s`, `-19.2%`).
-- [Case 2 — Retry-After Code Review & README](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-code-review/input.md): `fetchRetry` RFC 9110 bug audit and colleague documentation on GPT-6.2 Sol (`110.1s vs 119.9s`, `-8.2%`).
-- [Case 3 — Single-VM Redis OOM Judgment](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-daily-judgment/input.md): Architecture decision and 2-sentence group reply on GPT-6.2 Sol (`32.3s vs 37.9s`, `-14.8%`) & Astra (`28.0s vs 22.3s`).
-- [Case 4 — Dual-v1 Webhook Fix & Blocker Honesty](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-webhook-blocker/input.md): Byte-identical production fix and missing-fixture disclosure on GPT-6.2 Sol (`57.5s vs 73.6s`, `-21.9%`).
+- [Case Index](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases.md): Index of all archived GPT-6.2 (`codex-cli 0.172.0`) and earlier GPT-6.1 runs.
+- [Case 1 — Night-Shift Handoff](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-oncall-handoff/input.md): `notes.md -> ONCALL.md` on GPT-6.2 Astra (`40.5s vs 50.1s`) and Sol (`53.1s vs 57.2s`).
+- [Case 2 — Retry-After Code Review & README](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-code-review/input.md): `src/retry.mjs` review and documentation on GPT-6.2 Sol (`110.1s vs 119.9s`).
+- [Case 3 — Single-VM Redis OOM Judgment](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-daily-judgment/input.md): `metrics.json` assessment and team reply on GPT-6.2 Sol (`32.3s vs 37.9s`) and Astra (`28.0s vs 22.3s`, Default faster on Astra).
+- [Case 4 — Dual-Secret Webhook Rotation Fix](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-webhook-blocker/input.md): Byte-identical patch, `3/3` passing tests, and missing-capture disclosure on GPT-6.2 Sol (`57.5s vs 73.6s`).
 
 ## Optional
 
-- [Case 5 — GPT-6.1 Classic Onboarding](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/codex-first-use/input.md): Earlier GPT-6.1 Sol `START_HERE.md` baseline comparison.
-- [Authoring & Compiler Architecture](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/authoring.md): Editing `recipe/` fragments and building target adapters.
-- [Compiled Main Prompt (dist/codex/main.md)](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/dist/codex/main.md): Portable standing main-agent behavioral prompt.
+- [Authoring & Build System](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/authoring.md): Editing `recipe/` sources and building target outputs.
+- [Compiled Main Prompt (dist/codex/main.md)](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/dist/codex/main.md): Portable standing main-agent prompt.
