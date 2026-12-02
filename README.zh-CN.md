@@ -129,7 +129,7 @@ node scripts/switch.mjs install opencode gpt-with-taste --yes
 | **Pi** | 带请求体防护的扩展包 | [docs/harnesses/pi.md](docs/harnesses/pi.md) |
 | **Oh My Pi (OMP)** | 按主/子角色区分的扩展包 | [docs/harnesses/omp.md](docs/harnesses/omp.md) |
 | **DeepSeek Harness (dsh)** | Cordis 插件（兼容 `dsh 0.1` 与 `0.2`）与请求级提醒 | [docs/harnesses/dsh.md](docs/harnesses/dsh.md) |
-| **OpenCode** | 在 `opencode.json` 中写入 `instructions` 提示词路径 | `node scripts/switch.mjs install opencode gpt-with-taste --yes` |
+| **OpenCode** | 在 `opencode.json` 写入 `instructions`（兼容 V1 与 V2） | [docs/harnesses/opencode.md](docs/harnesses/opencode.md)（`node scripts/switch.mjs install opencode gpt-with-taste --yes`） |
 | **Kimi Code CLI** | 写入 `SYSTEM.md` 与 `kimi.plugin.json` 提醒插件 | `node scripts/switch.mjs install kimi-code gpt-with-taste --yes` |
 | **Hermes Agent** | 写入 `plugins/recipe-switch/` 中间件与提醒插件 | `node scripts/switch.mjs install hermes gpt-with-taste --yes` |
 | **OpenClaw** | 写入 `extensions/recipe-switch/` 扩展目录 | `node scripts/switch.mjs install openclaw gpt-with-taste --yes` |

@@ -129,7 +129,7 @@ All targets build deterministically from the single English source under [`recip
 | **Pi** | Request-local extension with payload guard | [docs/harnesses/pi.md](docs/harnesses/pi.md) |
 | **Oh My Pi (OMP)** | Identity-aware extension | [docs/harnesses/omp.md](docs/harnesses/omp.md) |
 | **DeepSeek Harness (dsh)** | Cordis plugin (`dsh 0.1` & `0.2`) with request-local reminders | [docs/harnesses/dsh.md](docs/harnesses/dsh.md) |
-| **OpenCode** | `instructions` entry in `opencode.json` | `node scripts/switch.mjs install opencode gpt-with-taste --yes` |
+| **OpenCode** | `instructions` entry in `opencode.json` (V1 & V2) | [docs/harnesses/opencode.md](docs/harnesses/opencode.md) (`node scripts/switch.mjs install opencode gpt-with-taste --yes`) |
 | **Kimi Code CLI** | `SYSTEM.md` + `kimi.plugin.json` reminder plugin | `node scripts/switch.mjs install kimi-code gpt-with-taste --yes` |
 | **Hermes Agent** | Middleware & turn reminder plugin (`plugins/recipe-switch/`) | `node scripts/switch.mjs install hermes gpt-with-taste --yes` |
 | **OpenClaw** | Extension (`extensions/recipe-switch/`) | `node scripts/switch.mjs install openclaw gpt-with-taste --yes` |
