@@ -12,8 +12,15 @@ export function projectMessages(input, texts, {role, active, steering, completed
     return {...message, sections};
   });
   if (!active) return messages;
-  if (messages[0]?.role !== 'system') throw new Error('GPT with Taste requires Pi\'s leading system message');
-  messages[0] = {...messages[0], sections: {...messages[0].sections, [SECTION]: block(texts, role)}};
+  // A shell command can be recorded before Pi creates its first system message.
+  const systemIndex = messages.findIndex(message => message.role === 'system');
+  const system = messages[systemIndex] ?? {role: 'system', content: '', timestamp: 0};
+  const head = {...system, sections: {...system.sections, [SECTION]: block(texts, role)}};
+  if (systemIndex === 0) messages[0] = head;
+  else {
+    if (systemIndex > 0) messages.splice(systemIndex, 1);
+    messages.unshift(head);
+  }
   if (!steering || role === 'independent') return messages;
   const lastAssistant = messages.findLastIndex(message => message.role === 'assistant');
   return messages.flatMap((message, index) => {
