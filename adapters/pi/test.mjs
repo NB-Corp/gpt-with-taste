@@ -26,6 +26,8 @@ assert.throws(() => module.default(pi), /only one/);
 assert.equal(pi.handlers.get('context_with_system').length, 1);
 for (const [key, name] of Object.entries(recipe.meta.texts)) assert.ok(files.get(name).endsWith(recipe.texts[key]));
 const system = {role: 'system', content: '', sections: {host: 'HOST TOOLS AND PERMISSIONS'}, timestamp: 0};
+const shell = {role: 'bashExecution', command: 'echo hello', output: 'hello\n', exitCode: 0,
+  cancelled: false, truncated: false, timestamp: 1};
 const input = [system, user];
 const original = structuredClone(input);
 const project = async (messages, runtime = pi, context = ctx) =>
@@ -37,6 +39,26 @@ assert.ok(projected[0].sections.gpt_with_taste.includes(sources.main));
 assert.equal(countSteers(projected), 1);
 assert.ok(projected[2].content.includes(sources.userSteer));
 assert.deepEqual(await project(projected), projected);
+const initial = {...system, content: 'HOST PROMPT', timestamp: 2,
+  toolsAdded: [{name: 'read', description: 'Read a file', parameters: {type: 'object'}}]};
+const update = {role: 'system', content: '', sections: {host: 'UPDATED HOST'}, timestamp: 4,
+  toolsRemoved: [{name: 'read'}]};
+const shellFirst = [shell, initial, user, assistant, update];
+const shellSnapshot = structuredClone(shellFirst);
+const reordered = await project(shellFirst);
+assert.deepEqual(reordered, [
+  {...initial, sections: {...initial.sections, gpt_with_taste: `<gpt-with-taste>\n${sources.main}\n</gpt-with-taste>`}},
+  shell, user, assistant, update,
+]);
+assert.deepEqual(shellFirst, shellSnapshot);
+assert.deepEqual(await project(reordered), reordered);
+const shellWithoutSystem = await project([shell, user]);
+assert.equal(shellWithoutSystem[0].role, 'system');
+assert.equal(shellWithoutSystem[0].sections.gpt_with_taste, reordered[0].sections.gpt_with_taste);
+assert.equal(shellWithoutSystem[1], shell);
+assert.equal(shellWithoutSystem[2], user);
+assert.equal(countSteers(shellWithoutSystem), 1);
+assert.equal(shellWithoutSystem[3].details.route, 'user');
 assert.equal(countSteers(await project([system, user, assistant, tool])), 0);
 assert.equal(countSteers(await project([system, user, assistant, tool, {...user, timestamp: 4}])), 1);
 const excluded = await project(input, pi, {...ctx, model: {provider: 'anthropic', id: 'gpt-fixture'}});
@@ -100,6 +122,7 @@ await pi.commands.get('taste').handler('off', ctx);
 const off = await project(projected);
 assert.equal(off[0].sections.gpt_with_taste, undefined);
 assert.equal(countSteers(off), 0);
+assert.deepEqual(await project([shell, user]), [shell, user]);
 assert.equal(await emit(pi, 'before_provider_request', {payload: {model: 'x', input: []}}, ctx), undefined);
 await pi.commands.get('taste').handler('reset', ctx);
 assert.equal(countSteers(await project(input)), 1);
