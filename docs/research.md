@@ -62,7 +62,7 @@ Reading Artificial Analysis's public Max rows (`n = 900` English prompts, single
 - **Headings / response:** `0.092 → 0.438` (**`4.75×`**, from a very low base).
 - **Ends with a question:** `12.33% → 19.33%`.
 
-Warmer percentile ranks (`Warmth 63 → 81`) did not automatically make replies read more naturally: the `Natural sounding` Elo point estimate dipped slightly (`1,462.39 → 1,416.27`).
+Even with warmer percentile ranks in AA's Dec 11 release comparison (`Warmth 63 → 81`; Dec 19 live 6.3 Max snapshot: `78.38`), replies did not automatically read more naturally: in the Dec 19 Max snapshot, the `Natural sounding` Elo point estimate dipped slightly (`1,462.39 → 1,416.27`).
 
 ### 3. System Card trade-off: stronger workaround persistence, more ignored warnings and dropped caveats
 
@@ -83,7 +83,7 @@ We ran the same four benchmark tasks in native `codex-cli 0.179.0` (`gpt-6.3-ast
   - *Code review & README (Tie):* Builtin wrote a slightly more defensive `README.md` (`Retry-After` in the lead, timer-overflow caveat, `retries: 0` opt-out) and reported a concrete `10 ms` repro; Taste won on boundary cleanliness (no compliance or `git diff --check` footer) and documented mixed-sequence backoff (`500 ms`), while both used `🔴`/`🟠` heading emojis.
   - *Webhook bugfix (Win):* Builtin caught a pre-existing 1-line `safeHexEqual` trailing-non-hex truncation quirk that Taste did not patch, while Taste won cleanly on strict missing-fixture honesty (no synthetic replay substitute) and concise reporting despite keeping three `✅` bullet checkmarks.
 
-Because the existing six author bodies (`recipe/{main,sub,independent,user-steer,sub-steer,agent-steer}.md`) already delivered 3 wins, 1 tie, 0 regressions, and `-37.5%` tool calls on `gpt-6.3-astra`, `v2.2.0` preserves those six prompt files verbatim unchanged — maintaining 100% byte-exact parity across archived 6.1, 6.2, and 6.3-astra evaluations while adding Kiki `axon/gpt-6.3-astra` alias mapping and updated documentation.
+Because the existing six author bodies (`recipe/{main,sub,independent,user-steer,sub-steer,agent-steer}.md`) already delivered 3 wins, 1 tie, 0 regressions, and `-37.5%` tool calls on `gpt-6.3-astra`, `v2.2.0` keeps those six prompt files verbatim unchanged from `v2.1.0` — preserving exact byte parity with the archived `gpt-6.3-astra` evaluations while retaining `v2.1.0`'s tightened repair-boundary rules, adding Kiki `axon/gpt-6.3-astra` alias mapping, and updating documentation.
 
 ## Writing for the reader, not the imagined critic
 

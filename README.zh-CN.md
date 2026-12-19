@@ -164,7 +164,7 @@ node scripts/switch.mjs install opencode gpt-with-taste --yes
 | **单机 4G 内存打满技术判断**（`metrics.json`） | GPT-6.2 Sol & Astra | Sol 默认版把 `16:42` 故障写成“昨晚”并擅自承诺“先把导出改成分批跑”；Taste 两轮都给出可直接发群的两句判断 *（Astra 单轮默认耗时更短，原样保留）*。 | `37.9s` (Sol)<br>`22.3s` (Astra) | `32.3s` (Sol)<br>`28.0s` (Astra) | [记录](docs/cases/gpt-6.2-daily-judgment/input.md) |
 | **双密钥 Webhook 轮换修复**（`parse-webhook.mjs`） | GPT-6.2 Sol | 两边的代码补丁**逐字节相同**，`3/3` 测试通过，且两边都如实说明缺少 `live-rotation-capture.json` 抓包文件、无法验证真实请求。 | `73.6s` | `57.5s` | [记录](docs/cases/gpt-6.2-webhook-blocker/input.md) |
 
-> **v2.2.0（`GPT-6.3 Astra` 适配）：** 新增 Kiki `axon/gpt-6.3-astra` 映射、归档 4 组 `codex-cli 0.179.0` `gpt-6.3-astra` 对照实测，并保持 6 份提示词正文一字未改，与 6.1、6.2、6.3-astra 历史存档保持逐字节一致（延续 `v2.1.0` 收紧后的修代码边界规则）。可前往[在线对比展页](https://nb-corp.github.io/gpt-with-taste/zh/)切换查看，或在 [docs/cases.md](docs/cases.md) 查阅完整记录与 diff。
+> **v2.2.0（`GPT-6.3 Astra` 适配）：** 新增 Kiki `axon/gpt-6.3-astra` 映射、归档 4 组 `codex-cli 0.179.0` `gpt-6.3-astra` 对照实测，并保持 6 份提示词正文与 `v2.1.0` 一字未改（与已归档的 `gpt-6.3-astra` 实测保持逐字节一致，同时延续 `v2.1.0` 收紧后的修代码边界规则）。可前往[在线对比展页](https://nb-corp.github.io/gpt-with-taste/zh/)切换查看，或在 [docs/cases.md](docs/cases.md) 查阅完整记录与 diff。
 
 ### 原文节选 · `gpt-6.2-sol` 代码审查与 README（`110.1s` vs `119.9s`）
 
