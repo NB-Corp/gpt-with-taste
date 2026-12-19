@@ -26,8 +26,8 @@ const content = (map, file) => map.get(file).toString();
 
 test('author package is complete, host-neutral and position-specific', async () => {
   const {meta, texts} = await loadRecipe(repo);
-  assert.equal(meta.version, '2.1.0');
-  assert.equal(meta.compatibility.kiki.version, '2.1.0');
+  assert.equal(meta.version, '2.2.0');
+  assert.equal(meta.compatibility.kiki.version, '2.2.0');
   assert.deepEqual(Object.keys(texts), TEXT_KEYS);
   for (const text of Object.values(texts)) {
     assert.doesNotMatch(text, /current Codex|@variant/);
@@ -128,7 +128,7 @@ test('one source edit reaches every implemented target and only its correspondin
   assert.equal(after.get('prompts/sub.md'), before.get('prompts/sub.md'));
 });
 
-test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legacy aliases', async () => {
+test('Kiki schema v1 keeps whole-branch isolation, all Steers and the five compatibility aliases', async () => {
   const files = await compile(repo, ['kiki']);
   const packages = [...files.keys()].filter(file => file.endsWith('.toml'));
   // Assert the declared branch contracts without adding a parser dependency to Node-only tests.
@@ -140,7 +140,7 @@ test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legac
   for (const file of packages) {
     const text = content(files, file), base = path.posix.dirname(file);
     assert.match(text, /schema_version = 1\n/);
-    assert.ok(text.includes(`version = "2.1.0"`));
+    assert.ok(text.includes(`version = "2.2.0"`));
     const common = section(text, 'prompts'), main = section(text, 'prompts.main');
     const independent = section(text, 'prompts.independent');
     const readSlot = (body, key) => {
@@ -175,14 +175,17 @@ test('Kiki schema v1 keeps whole-branch isolation, all Steers and the four legac
     assert.match(independent, /steering_on_input = false/);
     for (const [, reference] of text.matchAll(/file = "([^"]+)"/g)) assert.ok(files.has(`${base}/${reference}`), reference);
   }
-  assert.deepEqual(JSON.parse(content(files, 'dist/kiki/sol-astra/mapping.json')), {schema: 1, models: {
+  const mapping = JSON.parse(content(files, 'dist/kiki/sol-astra/mapping.json'));
+  assert.equal(mapping.models['axon/gpt-6.3-astra'], 'astra.toml');
+  assert.deepEqual(mapping, {schema: 1, models: {
     'axon/gpt-6.2-sol': 'sol.toml',
+    'axon/gpt-6.3-astra': 'astra.toml',
     'axon/gpt-6.2-astra': 'astra.toml',
     'axon-for-test/gpt-6-astra': 'astra.toml',
     'axon/gpt-6-astra-text-recovery': 'astra.toml',
   }});
   assert.match(content(files, 'dist/kiki/sol-astra/sol.toml'), /id = "gpt-6.1-sol-behavior"\nname = "GPT-6.2 Sol — 工作方式"/);
-  assert.match(content(files, 'dist/kiki/sol-astra/astra.toml'), /id = "gpt-6-astra-behavior"\nname = "GPT-6.2 Astra — 工作方式"/);
+  assert.match(content(files, 'dist/kiki/sol-astra/astra.toml'), /id = "gpt-6-astra-behavior"\nname = "GPT-6.2 \/ 6.3 Astra — 工作方式"/);
 });
 
 test('Sol selects its Main section, inline agent/task Steer and main-only guidance without changing other exports', async t => {

@@ -1,10 +1,10 @@
 ---
 name: gpt-with-taste
-description: Get a straight answer from GPT-6.2 and coding agents — lead with the conclusion, stay read-only when asked to explain, verify actual fixes, and skip routine sign-offs.
+description: Get a straight answer from GPT-6.3 Astra, GPT-6.2, and coding agents — lead with the conclusion, stay read-only when asked to explain, verify actual fixes, and skip routine sign-offs.
 license: MIT
 metadata:
   author: NB-Corp
-  version: "2.1.0"
+  version: "2.2.0"
   homepage: https://nb-corp.github.io/gpt-with-taste/
 ---
 

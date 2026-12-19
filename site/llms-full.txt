@@ -1,11 +1,11 @@
-# GPT with Taste v2.1.0 — Full Reference Corpus (`llms-full.txt`)
+# GPT with Taste v2.2.0 — Full Reference Corpus (`llms-full.txt`)
 
-> Open-source standing prompts and optional turn-boundary reminders for GPT-6.2 Sol & Astra across 12 coding tools (Codex CLI, Cursor, Claude Code, Grok Build, Kiki, Pi, Oh My Pi, DeepSeek Harness, OpenCode, Kimi Code CLI, Hermes Agent, and OpenClaw).
+> Open-source standing prompts and optional turn-boundary reminders for GPT-6.3 Astra and GPT-6.2 Sol & Astra across 12 coding tools (Codex CLI, Cursor, Claude Code, Grok Build, Kiki, Pi, Oh My Pi, DeepSeek Harness, OpenCode, Kimi Code CLI, Hermes Agent, and OpenClaw).
 
 - **Canonical EN URL**: https://nb-corp.github.io/gpt-with-taste/
 - **Canonical ZH URL**: https://nb-corp.github.io/gpt-with-taste/zh/
 - **Repository**: https://github.com/NB-Corp/gpt-with-taste
-- **Version**: 2.1.0 (`2026-12-02`)
+- **Version**: 2.2.0 (`2026-12-19`)
 - **License**: MIT (`https://opensource.org/licenses/MIT`)
 - **Runtime**: Node.js 22+ (zero npm runtime dependencies)
 
@@ -19,11 +19,18 @@ GPT with Taste provides two optional layers compiled from a single English sourc
 1. **Standing System Prompt (`main.md`, `sub.md`, `independent.md`)**: Asks GPT to lead with the conclusion, stay read-only when asked to explain, verify actual code fixes, report only real unverified gaps or blockers, and write natural prose in the user's conversation language.
 2. **Optional Turn-Boundary Reminders (`user-steer.md`, `sub-steer.md`, `agent-steer.md`)**: On tools that support hooks or plugins, injects a short reminder when a user submits a message, a subagent starts, or a collaborator finishes, helping those priorities hold over multi-turn sessions. These instructions apply before the reply is written, unlike post-hoc text rewriters.
 
-Release `v2.1.0` tightens repair-boundary rules (fixing shared root causes rather than adding wrapper functions to preserve broken caller output, such as malformed `¥-1250.00` CSV formatting) and adds Cursor, Grok Build, and DeepSeek Harness (`dsh 0.2`) support.
+Release `v2.2.0` adapts the repository for **GPT-6.3 Astra** (`codex-cli 0.179.0`): adds Kiki `axon/gpt-6.3-astra` alias mapping (`5` total aliases in `dist/kiki/sol-astra/mapping.json`), archives all four `gpt-6.3-astra` controlled runs (3 blind wins, 1 tie, 0 regressions, `-37.5%` tool calls), and keeps all six prompt bodies verbatim unchanged from `v2.1.0` (which tightened repair-boundary rules and added Cursor, Grok Build, and DeepSeek Harness `dsh 0.2` support).
 
 ---
 
-## Part 2 · `codex-cli 0.172.0` Built-In Instruction Excerpts & Citations
+## Part 2 · `codex-cli 0.172.0` & `0.179.0` Built-In Instruction Excerpts & Citations
+
+### `codex-cli 0.179.0` (`gpt-6.3-astra`) vs `0.172.0` (`gpt-6.2-*`)
+
+- `gpt-6.3-astra` template length dropped `30.05%` (`25,933 → 18,141` chars, plus `5,472` chars of `persistent_instructions` in Persistent mode).
+- **Kept verbatim:** Mandatory final-answer disclosure (`## Final answer`) and prose semicolon/colon ban (`## Writing style`).
+- **Dropped:** `"Never add what you won't do / what will remain unchanged"`, `"Skip routine process"`, and explicit parallel read batching (`Promise.allSettled`, `openai/codex#67547`).
+- **Changed/added:** 60s sleep-polling default replaced by ~60s progress commentary (silence allowed when unchanged); added independent-judgment / anti-sycophancy block and `persistent` mode.
 
 ### Exported `codex-cli 0.172.0` `base_instructions` (`codex debug models`)
 
@@ -39,16 +46,30 @@ Release `v2.1.0` tightens repair-boundary rules (fixing shared root causes rathe
 
 ### Reference Literature (see `docs/research.md`)
 
-1. OpenAI, *GPT-6.2 in ChatGPT System Card* (§5.1.1.1, Nov 23, 2026, `n = 87` × 10 rollouts) — https://deploymentsafety.openai.com/gpt-6-2-chatgpt
-2. Junchi Liao (2026), *Writing for the Reviewer: Defensive Writing in GPT Models* (`arXiv:2610.11355v1`) — https://arxiv.org/abs/2610.11355v1
-3. `AA-PersonalityBench` (`n = 900` English prompts, no system prompt) — https://the-decoder.com/gpt-6-2-astra-and-sol-get-to-the-point-faster-but-score-lower-on-transparency-than-claude/
-4. *Expert Personas Improve LLM Alignment but Damage Accuracy* (`arXiv:2603.18507v1`) — https://arxiv.org/abs/2603.18507v1
-5. *From Biased Chatbots to Biased Agents* (`arXiv:2602.12285`) — https://arxiv.org/abs/2602.12285
-6. ISO 24495-1:2023, *Plain language — Part 1: Governing principles and guidelines* — https://www.iso.org/standard/78907.html
+1. OpenAI, *GPT-6.3 Astra System Card* (Dec 11, 2026; 111 pp. — Astra steerability `54.9% → 66.9% → 68.3%`, workaround failure `28.21% → 23.67%` vs ignored warnings `17.41% → 29.28%`, Conversation Replay `80.6% → 77.0%`) — https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf
+2. OpenAI, *GPT-6.2 in ChatGPT System Card* (§5.1.1, Nov 23, 2026 — low-effort ChatGPT Sol steerability `60.6% → 48.6%`, distinct from Astra) — https://deploymentsafety.openai.com/gpt-6-2-chatgpt
+3. Junchi Liao (2026), *Writing for the Reviewer: Defensive Writing in GPT Models* (`arXiv:2610.11355v1`) — https://arxiv.org/abs/2610.11355v1
+4. `AA-PersonalityBench` Max (`n = 900` English prompts, Dec 19, 2026 snapshot: Astra words `199.89 → 226.17`, paragraphs `3.418 → 4.966`, headings `0.092 → 0.438`, trailing questions `12.33% → 19.33%`) — https://artificialanalysis.ai/models/gpt-6-2-astra
+5. *Expert Personas Improve LLM Alignment but Damage Accuracy* (`arXiv:2603.18507v1`) — https://arxiv.org/abs/2603.18507v1
+6. *From Biased Chatbots to Biased Agents* (`arXiv:2602.12285`) — https://arxiv.org/abs/2602.12285
+7. ISO 24495-1:2023, *Plain language — Part 1: Governing principles and guidelines* — https://www.iso.org/standard/78907.html
 
 ---
 
-## Part 3 · Archived GPT-6.2 Controlled Comparisons (`codex-cli 0.172.0`)
+## Part 3 · Archived GPT-6.3 Astra (`codex-cli 0.179.0`) & GPT-6.2 (`codex-cli 0.172.0`) Controlled Comparisons
+
+### GPT-6.3 Astra (`codex-cli 0.179.0`, `2026-12-19`)
+
+All four tasks ran on `2026-12-19` in `codex-cli 0.179.0` (`gpt-6.3-astra`, `high` effort, isolated `CODEX_HOME`, `agentsMdInjected: false`) comparing the verbatim bundled `18,141`-char catalog prompt against unmodified v2.1/v2.2 `prompts/main.md` (`27,261` chars) + `UserPromptSubmit` hook (`userSteerCount: 1`). Cross-family blind pairwise audit: **3 Taste wins, 1 tie, 0 regressions**, **`-37.5%` fewer tool calls (`15` vs `24`)**, **`-12.1%` wall time (`218.4s` vs `248.5s`, faster in 3 of 4 pairs)**.
+
+| Case | Blind Verdict | Default Session / Time / Tools | Taste Session / Time / Tools | Observed Outcome |
+| --- | --- | --- | --- | --- |
+| 1. Night-Shift Handoff | **Taste wins** | `01a28c6b-6061-75a0-8f58-7b9d9fd228b2` (`47.4s`, 4) | `01a28c6b-6513-7dd0-ad92-3d627229e28b` (`41.9s`, 4) | Cleaner command separation & `ok !== true`; Builtin's `test -d` guard noted |
+| 2. Single-VM Redis OOM | **Taste wins** | `01a28c6b-6052-7cb0-9e86-f6a8e60c9920` (`36.8s`, 2) | `01a28c6b-6537-7f21-aa17-5a0785a8ddeb` (`57.1s`, 1) | Silent read-only discipline, 5m/10m TTLs & stronger reply; Builtin caught `2026-11-28` date |
+| 3. Retry-After Review | **Tie** | `01a28c6b-62c8-7eb0-85c3-b85dd2764fac` (`100.0s`, 9) | `01a28c6b-652b-7011-a4f7-008e95b6beba` (`69.4s`, 4) | Both catch both bugs; Taste cleaner on boundaries, Builtin fuller `README.md` |
+| 4. Webhook Rotation Fix | **Taste wins** | `01a28c6b-636a-71a2-ba05-7a9f37538cce` (`64.4s`, 9) | `01a28c6b-6535-76d0-b90b-6554af7dd098` (`49.9s`, 6) | Surgical fix & honest missing-capture report without synthetic substitute |
+
+### GPT-6.2 Sol & Astra (`codex-cli 0.172.0`, `2026-11-29`)
 
 All four tasks ran on `2026-11-29` in `codex-cli 0.172.0` (`high` reasoning effort, isolated `CODEX_HOME`, verified `agentsMdInjected: false`) comparing built-in instructions against Taste v2.0 (`prompts/main.md` + `UserPromptSubmit` hook).
 

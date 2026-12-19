@@ -5,16 +5,17 @@
   },
   "metadata": {
     "description": "GPT with Taste — plain-language rules and taste-worker subagent for Cursor.",
-    "version": "2.1.0"
+    "version": "2.2.0"
   },
   "plugins": [
     {
       "name": "gpt-with-taste",
       "source": "./dist/cursor",
-      "description": "Get a straight answer from GPT-6.2 in Cursor.",
-      "version": "2.1.0",
+      "description": "Get a straight answer from GPT-6.3 Astra & GPT-6.2 in Cursor.",
+      "version": "2.2.0",
       "category": "developer-tools",
       "tags": [
+        "gpt-6-3-astra",
         "gpt-6-2",
         "cursor-rules",
         "anti-slop",

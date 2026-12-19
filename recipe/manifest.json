@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "gpt-with-taste",
   "name": "GPT with Taste",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Better judgment. Better taste. Less ceremony.",
   "texts": {
     "main": "main.md",
@@ -14,7 +14,7 @@
   },
   "compatibility": {
     "kiki": {
-      "version": "2.1.0",
+      "version": "2.2.0",
       "packages": [
         {
           "file": "sol.toml",
@@ -46,10 +46,11 @@
         {
           "file": "astra.toml",
           "id": "gpt-6-astra-behavior",
-          "name": "GPT-6.2 Astra — 工作方式",
+          "name": "GPT-6.2 / 6.3 Astra — 工作方式",
           "main": "gpt-6-astra-main.md",
           "independent": "gpt-6-astra-independent.md",
           "aliases": [
+            "axon/gpt-6.3-astra",
             "axon/gpt-6.2-astra",
             "axon-for-test/gpt-6-astra",
             "axon/gpt-6-astra-text-recovery"

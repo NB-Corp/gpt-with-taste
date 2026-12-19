@@ -1,6 +1,6 @@
 {
   "name": "gpt-with-taste",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Better judgment. Better taste. Less ceremony.",
   "author": {
     "name": "NB Corp"
@@ -11,6 +11,7 @@
   "rules": "./dist/cursor/rules",
   "agents": "./dist/cursor/agents",
   "keywords": [
+    "gpt-6-3-astra",
     "gpt-6-2",
     "cursor-rules",
     "anti-slop",

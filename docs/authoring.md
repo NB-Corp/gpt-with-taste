@@ -24,7 +24,7 @@ Edit a source where its responsibility lives. Keep revisions integrated into the
 
 `adapters/` owns harness-specific loading, identity, message events, and packaging. `dist/` contains generated artifacts. The old `prompts/` paths are generated Codex compatibility exports, so the installer and optional plugin retain their existing entry points.
 
-Identity and version come from `recipe/recipe.toml`. `recipe/manifest.json` retains output filenames and Kiki compatibility metadata: the Sol/Astra package IDs, version, overrides, and exact four-alias map. Revisions can change without a version bump during refinement.
+Identity and version come from `recipe/recipe.toml`. `recipe/manifest.json` retains output filenames and Kiki compatibility metadata: the Sol/Astra package IDs, version, overrides, and exact five-alias map (including `axon/gpt-6.3-astra`). Revisions can change without a version bump during refinement.
 
 ## Choose the included guidance
 

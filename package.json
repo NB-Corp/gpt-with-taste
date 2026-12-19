@@ -1,8 +1,8 @@
 {
   "name": "gpt-with-taste",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
-  "description": "Open-source prompts and optional turn reminders that get a straight answer from GPT-6.2 — across Codex CLI, Cursor, Claude Code, Grok Build, Kiki, and 7 more coding tools.",
+  "description": "Open-source prompts and optional turn reminders that get a straight answer from GPT-6.3 Astra & GPT-6.2 — across Codex CLI, Cursor, Claude Code, Grok Build, Kiki, and 7 more coding tools.",
   "repository": { "type": "git", "url": "https://github.com/NB-Corp/gpt-with-taste.git" },
   "homepage": "https://nb-corp.github.io/gpt-with-taste/",
   "bugs": { "url": "https://github.com/NB-Corp/gpt-with-taste/issues" },

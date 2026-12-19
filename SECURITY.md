@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| `2.1.x` | Yes |
-| `< 2.1.0` | Upgrade to `2.1.0` or latest `master` |
+| `2.2.x` | Yes |
+| `< 2.2.0` | Upgrade to `2.2.0` or latest `master` |
 
 ## Security Model & Scope
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GPT with Taste — 让 GPT-6.2 直接说重点｜支持 Codex、Cursor 等 12 款工具</title>
+<title>GPT with Taste — 让 GPT-6.3 Astra 与 GPT-6.2 直接说重点｜支持 Codex、Cursor 等 12 款工具</title>
 <meta name="description" content="给 Codex、Cursor、Claude Code、Grok Build 等 12 款编程工具用的开源提示词。写清什么时候只解释、什么时候动手修并跑测试，省掉结尾“未修改 X、未提交 Git”的例行汇报。">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://nb-corp.github.io/gpt-with-taste/zh/">
@@ -16,15 +16,15 @@
 <meta property="og:site_name" content="GPT with Taste">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="GPT with Taste — 让 GPT-6.2 直接说重点">
-<meta property="og:description" content="给 Codex、Cursor 等 12 款编程工具用的开源提示词：同一任务对比默认回答与装上 Taste 后的差别，附完整实测记录与安装恢复说明。">
+<meta property="og:title" content="GPT with Taste — 让 GPT-6.3 Astra 与 GPT-6.2 直接说重点">
+<meta property="og:description" content="给 Codex、Cursor 等 12 款编程工具用的开源提示词：同一任务对比默认回答与装上 Taste 后的差别，附 GPT-6.3 Astra 与 GPT-6.2 完整实测记录与安装恢复说明。">
 <meta property="og:url" content="https://nb-corp.github.io/gpt-with-taste/zh/">
 <meta property="og:image" content="https://nb-corp.github.io/gpt-with-taste/social-preview-zh.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="GPT with Taste v2.1.0：让 GPT-6.2 直接说重点，划掉“未修改 notes.md，也未提交 Git”这类例行结尾。">
+<meta property="og:image:alt" content="GPT with Taste v2.2.0：让 GPT-6.3 Astra 与 GPT-6.2 直接说重点，划掉“未修改 notes.md，也未提交 Git”这类例行结尾。">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GPT with Taste — 让 GPT-6.2 直接说重点">
+<meta name="twitter:title" content="GPT with Taste — 让 GPT-6.3 Astra 与 GPT-6.2 直接说重点">
 <meta name="twitter:description" content="给 Codex、Cursor 等 12 款编程工具用的开源提示词：同题实测对比、机制说明与按工具安装指南。">
 <meta name="twitter:image" content="https://nb-corp.github.io/gpt-with-taste/social-preview-zh.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='18' fill='%23FBF9F5'/%3E%3Crect x='4' y='4' width='112' height='112' rx='15' fill='none' stroke='%23E2DDD2' stroke-width='4'/%3E%3Cpath d='M24 74 Q60 66 96 44' fill='none' stroke='%23C84824' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -46,10 +46,10 @@
       "@type": "WebPage",
       "@id": "https://nb-corp.github.io/gpt-with-taste/zh/#webpage",
       "url": "https://nb-corp.github.io/gpt-with-taste/zh/",
-      "name": "GPT with Taste — 让 GPT-6.2 直接说重点",
+      "name": "GPT with Taste — 让 GPT-6.3 Astra 与 GPT-6.2 直接说重点",
       "isPartOf": { "@id": "https://nb-corp.github.io/gpt-with-taste/#website" },
       "inLanguage": "zh-Hans",
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-19",
       "description": "给 Codex、Cursor 等 12 款编程工具用的开源提示词。规则里写清了什么时候只解释、什么时候动手修并跑测试，省掉结尾“未修改 X、未提交 Git”的例行汇报。"
     },
     {
@@ -57,14 +57,14 @@
       "@id": "https://nb-corp.github.io/gpt-with-taste/zh/#software",
       "name": "GPT with Taste",
       "alternateName": "gpt-with-taste",
-      "version": "2.1.0",
-      "softwareVersion": "2.1.0",
+      "version": "2.2.0",
+      "softwareVersion": "2.2.0",
       "url": "https://nb-corp.github.io/gpt-with-taste/zh/",
       "codeRepository": "https://github.com/NB-Corp/gpt-with-taste",
       "license": "https://opensource.org/licenses/MIT",
       "runtimePlatform": "Node.js 22+",
       "programmingLanguage": ["JavaScript", "Markdown"],
-      "dateModified": "2026-12-02",
+      "dateModified": "2026-12-19",
       "inLanguage": "zh-Hans",
       "author": { "@type": "Organization", "name": "NB Corp", "url": "https://github.com/NB-Corp" },
       "image": "https://nb-corp.github.io/gpt-with-taste/social-preview-zh.png",
@@ -87,7 +87,7 @@
           "name": "能用在 DeepSeek 或 Claude 上吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "仓库提供了 DeepSeek Harness（兼容 dsh 0.1 与 0.2）和 Claude Code 的接入方式。若你在 Cursor 里经常切用 Claude 等其他模型，可把 .mdc 顶部的 alwaysApply 改为按需调用。本页展示的同题对比跑在 GPT-6.2 Sol 和 Astra 上，没有测 DeepSeek 或 Claude 模型本身的回答变化。"
+            "text": "仓库提供了 DeepSeek Harness（兼容 dsh 0.1 与 0.2）和 Claude Code 的接入方式。若你在 Cursor 里经常切用 Claude 等其他模型，可把 .mdc 顶部的 alwaysApply 改为按需调用。本页展示的同题对比跑在 GPT-6.3 Astra 与 GPT-6.2 Sol/Astra 上，没有测 DeepSeek 或 Claude 模型本身的回答变化。"
           }
         },
         {
@@ -100,10 +100,10 @@
         },
         {
           "@type": "Question",
-          "name": "已经装过旧版，怎么检查更新或升级到 v2.1？",
+          "name": "已经装过旧版，怎么检查更新或升级到 v2.2？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "v2.1 调整了修代码时的边界提示，并新增了 Cursor、Grok Build 和 dsh 0.2 支持。进入当初克隆的仓库目录，运行 node scripts/check-updates.mjs 可对比远端发布版本；确认无本地改动后执行 git pull --ff-only，再按原参数重新运行一次安装命令（装过提醒钩子请保留 --hooks）并新开会话即可。"
+            "text": "v2.2 新增 Kiki axon/gpt-6.3-astra 映射并归档 codex-cli 0.179.0 GPT-6.3 Astra 实测（盲审 3 胜 1 平 0 退化、工具调用 -37.5%），6 份提示词正文与 v2.1 逐字节一致。进入当初克隆的仓库目录，运行 node scripts/check-updates.mjs 可对比远端发布版本；确认无本地改动后执行 git pull --ff-only，再按原参数重新运行一次安装命令（装过提醒钩子请保留 --hooks）并新开会话即可。"
           }
         }
       ]
@@ -140,7 +140,7 @@
           <a class="btn-primary" href="#tools">选工具安装 ↓</a>
           <a class="btn-secondary" href="https://github.com/NB-Corp/gpt-with-taste" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
         </div>
-        <p class="hero-meta">当前版本 v2.1.0 · MIT 协议 · 支持 Codex CLI、Cursor、Claude Code、Grok Build 等 12 款工具</p>
+        <p class="hero-meta">当前版本 v2.2.0 · 适配 GPT-6.3 Astra 与 GPT-6.2 · MIT 协议 · 支持 Codex CLI、Cursor、Claude Code、Grok Build 等 12 款工具</p>
       </div>
 
       <div id="comparison-sheet" class="comparison-sheet" data-marks-hidden="false">
@@ -285,7 +285,7 @@
         </table>
       </div>
 
-      <p class="bench-footnote">补充：v2.1 另针对修代码时“为保错输出而新建兼容包装函数”（如保留错误的 <code>¥-1250.00</code> CSV 导出格式）收紧了边界提示；全部历史案例索引见 <a href="https://github.com/NB-Corp/gpt-with-taste/blob/master/docs/cases.md" target="_blank" rel="noopener">docs/cases.md ↗</a>。</p>
+      <p class="bench-footnote"><strong>GPT-6.3 Astra（<code>codex-cli 0.179.0</code>）：</strong>用相同 4 道题与未改动的 v2.1/v2.2 正文实测，跨模型家族盲审录得 <strong>3 胜 1 平 0 退化</strong>、<strong>工具调用减少 37.5%（15 vs 24 次）</strong>、<strong>总耗时缩短 12.1%（218.4s vs 248.5s）</strong>。v2.2.0 同时新增 Kiki <code>axon/gpt-6.3-astra</code> 映射。全部历史案例索引见 <a href="https://github.com/NB-Corp/gpt-with-taste/blob/master/docs/cases.md" target="_blank" rel="noopener">docs/cases.md ↗</a>。</p>
     </div>
   </section>
 
@@ -705,7 +705,7 @@
             <span>能用在 DeepSeek 或 Claude 上吗？</span>
             <span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
           </summary>
-          <p class="faq-answer">仓库提供了 <a href="#tool-dsh">DeepSeek Harness</a>（兼容 dsh 0.1 与 0.2）和 <a href="#tool-claude">Claude Code</a> 的接入方式（见上方安装列表）。若你在 Cursor 里经常切用 Claude 等其他模型，可把 <code>.mdc</code> 顶部的 <code>alwaysApply</code> 改为按需调用。本页展示的同题对比跑在 GPT-6.2 Sol 和 Astra 上，没有测 DeepSeek 或 Claude 模型本身的回答变化。</p>
+          <p class="faq-answer">仓库提供了 <a href="#tool-dsh">DeepSeek Harness</a>（兼容 dsh 0.1 与 0.2）和 <a href="#tool-claude">Claude Code</a> 的接入方式（见上方安装列表）。若你在 Cursor 里经常切用 Claude 等其他模型，可把 <code>.mdc</code> 顶部的 <code>alwaysApply</code> 改为按需调用。本页展示的同题对比跑在 GPT-6.3 Astra 与 GPT-6.2 Sol/Astra 上，没有测 DeepSeek 或 Claude 模型本身的回答变化。</p>
         </details>
 
         <details class="faq-item">
@@ -718,10 +718,10 @@
 
         <details class="faq-item">
           <summary>
-            <span>已经装过旧版，怎么检查更新或升级到 v2.1？</span>
+            <span>已经装过旧版，怎么检查更新或升级到 v2.2？</span>
             <span class="faq-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
           </summary>
-          <p class="faq-answer">v2.1 调整了修代码时的边界提示，并新增了 Cursor、Grok Build 和 dsh 0.2 支持。进入当初克隆的仓库目录，运行 <code>node scripts/check-updates.mjs</code>（见 <a href="#codex-restore">Codex 更新与恢复步骤</a>）可对比远端发布版本；确认无本地改动后执行 <code>git pull --ff-only</code>，再按原参数重新运行一次安装命令（装过提醒钩子请保留 <code>--hooks</code>）并新开会话即可。</p>
+          <p class="faq-answer">v2.2 新增 Kiki <code>axon/gpt-6.3-astra</code> 映射并归档 <code>codex-cli 0.179.0</code> GPT-6.3 Astra 实测（盲审 3 胜 1 平 0 退化、工具调用 −37.5%），6 份提示词正文与 v2.1 逐字节一致。进入当初克隆的仓库目录，运行 <code>node scripts/check-updates.mjs</code>（见 <a href="#codex-restore">Codex 更新与恢复步骤</a>）可对比远端发布版本；确认无本地改动后执行 <code>git pull --ff-only</code>，再按原参数重新运行一次安装命令（装过提醒钩子请保留 <code>--hooks</code>）并新开会话即可。</p>
         </details>
       </div>
     </div>
@@ -739,7 +739,7 @@
       <a href="./index.md">index.md</a>
       <a href="https://linux.do/" target="_blank" rel="noopener">社区友链：Linux DO</a>
     </div>
-    <span class="footer-signoff">GPT with Taste v2.1.0</span>
+    <span class="footer-signoff">GPT with Taste v2.2.0</span>
   </div>
 </footer>
 

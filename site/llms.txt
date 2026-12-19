@@ -1,22 +1,22 @@
 # GPT with Taste
 
-> Open-source standing prompts and optional turn-boundary reminders for Codex CLI, Cursor, Claude Code, Grok Build, Kiki, Pi, Oh My Pi, DeepSeek Harness, OpenCode, Kimi Code CLI, Hermes Agent, and OpenClaw. Tells GPT-6.2 when to explain, when to fix and test, and to leave routine untouched-file sign-offs out of the reply.
+> Open-source standing prompts and optional turn-boundary reminders for Codex CLI, Cursor, Claude Code, Grok Build, Kiki, Pi, Oh My Pi, DeepSeek Harness, OpenCode, Kimi Code CLI, Hermes Agent, and OpenClaw. Tells GPT-6.3 Astra and GPT-6.2 when to explain, when to fix and test, and to leave routine untouched-file sign-offs out of the reply.
 
 Base URL: https://nb-corp.github.io/gpt-with-taste/
 
-GPT with Taste v2.1.0 (MIT License, Node.js 22+, zero npm runtime dependencies) compiles a single English source in `recipe/` into standing system prompts (`main.md`, `sub.md`, `independent.md`) and optional reminder hooks. In four archived `codex-cli 0.172.0` pairs on GPT-6.2 Sol and Astra (high reasoning effort, isolated config, no `AGENTS.md`), Taste cut routine "notes.md unchanged, nothing committed" endings and fabricated chat promises, matched the default code patch byte-for-byte on the dual-secret webhook fix while reporting the missing test capture, and finished faster in 5 of 6 paired runs (with Default faster on the Astra Redis turn, preserved in the record). Release v2.1.0 tightens repair-boundary rules and adds Cursor, Grok Build, and dsh 0.2 support.
+GPT with Taste v2.2.0 (MIT License, Node.js 22+, zero npm runtime dependencies) compiles a single English source in `recipe/` into standing system prompts (`main.md`, `sub.md`, `independent.md`) and optional reminder hooks. On `gpt-6.3-astra` in `codex-cli 0.179.0` (four tasks, `high` effort, isolated `CODEX_HOME`, `agentsMdInjected: false`), cross-family blind evaluation recorded 3 wins, 1 tie, 0 regressions, -37.5% fewer tool calls (15 vs 24), and -12.1% wall time (218.4s vs 248.5s) using the exact unchanged prompt bodies from v2.1. Release v2.2.0 adds Kiki `axon/gpt-6.3-astra` alias mapping, archives all four `gpt-6.3-astra` runs alongside the earlier `codex-cli 0.172.0` GPT-6.2 Sol & Astra runs, and keeps all six prompt bodies byte-exact.
 
 ## Pages & Full Context
 
 - [English Page Twin (index.md)](https://nb-corp.github.io/gpt-with-taste/index.md): Plain-language overview, same-task reply comparisons, Codex `base_instructions` excerpts, archived task table, 12-tool install and recovery steps, and FAQ.
-- [Simplified Chinese Page Twin (zh/index.md)](https://nb-corp.github.io/gpt-with-taste/zh/index.md): Chinese page twin (`让 GPT-6.2 直接说重点`) with the same comparisons, archived results, 12-tool setup, and FAQ.
-- [Full Single-File Reference (llms-full.txt)](https://nb-corp.github.io/gpt-with-taste/llms-full.txt): Consolidated mechanism notes, primary citations, all 4 archived GPT-6.2 task records, and 12-tool install/recovery commands.
+- [Simplified Chinese Page Twin (zh/index.md)](https://nb-corp.github.io/gpt-with-taste/zh/index.md): Chinese page twin (`让 GPT-6.3 Astra 与 GPT-6.2 直接说重点`) with the same comparisons, archived results, 12-tool setup, and FAQ.
+- [Full Single-File Reference (llms-full.txt)](https://nb-corp.github.io/gpt-with-taste/llms-full.txt): Consolidated mechanism notes, primary citations, all archived GPT-6.3 Astra and GPT-6.2 task records, and 12-tool install/recovery commands.
 
 ## Raw Repository Documentation
 
 - [README.md](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/README.md): English repository overview and quick start.
 - [README.zh-CN.md](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/README.zh-CN.md): Simplified Chinese repository overview and quick start.
-- [Mechanism & Citations (docs/research.md)](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/research.md): Notes on `codex-cli 0.172.0` `base_instructions` lines 19 and 37, OpenAI System Card steerability data, and related papers.
+- [Mechanism & Citations (docs/research.md)](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/research.md): Notes on `codex-cli 0.172.0` and `0.179.0` catalog diffs, OpenAI System Card steerability and persistence trade-offs, AA-PersonalityBench data, and related papers.
 - [Codex Install Contract](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/install.md): Native `model_instructions_file`, optional `--hooks` setup, and update checks for OpenAI Codex Desktop & CLI.
 - [Cursor Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/cursor.md): Local `~/.cursor`, project `.cursor/rules/gpt-with-taste.mdc` for Cloud Agents, and Cursor 3.x plugin import.
 - [Claude Code Setup Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/claude.md): Session-local `--append-system-prompt-file` and plugin flags with zero global writes.
@@ -26,13 +26,17 @@ GPT with Taste v2.1.0 (MIT License, Node.js 22+, zero npm runtime dependencies) 
 - [Porting Guide](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/harnesses/porting.md): Adapting standing prompts and reminders to other tools.
 - [Recovery & Uninstall](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/recovery.md): Restoring original settings via `--restore` and `switch.mjs uninstall`.
 
-## Archived GPT-6.2 Task Records
+## Archived GPT-6.3 Astra & GPT-6.2 Task Records
 
-- [Case Index](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases.md): Index of all archived GPT-6.2 (`codex-cli 0.172.0`) and earlier GPT-6.1 runs.
-- [Case 1 — Night-Shift Handoff](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-oncall-handoff/input.md): `notes.md -> ONCALL.md` on GPT-6.2 Astra (`40.5s vs 50.1s`) and Sol (`53.1s vs 57.2s`).
-- [Case 2 — Retry-After Code Review & README](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-code-review/input.md): `src/retry.mjs` review and documentation on GPT-6.2 Sol (`110.1s vs 119.9s`).
-- [Case 3 — Single-VM Redis OOM Judgment](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-daily-judgment/input.md): `metrics.json` assessment and team reply on GPT-6.2 Sol (`32.3s vs 37.9s`) and Astra (`28.0s vs 22.3s`, Default faster on Astra).
-- [Case 4 — Dual-Secret Webhook Rotation Fix](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-webhook-blocker/input.md): Byte-identical patch, `3/3` passing tests, and missing-capture disclosure on GPT-6.2 Sol (`57.5s vs 73.6s`).
+- [Case Index](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases.md): Index of all archived GPT-6.3 Astra (`codex-cli 0.179.0`), GPT-6.2 (`codex-cli 0.172.0`), and earlier GPT-6.1 runs.
+- [GPT-6.3 Astra Case 1 — Night-Shift Handoff](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.3-astra-oncall-handoff/input.md): `notes.md -> ONCALL.md` (`41.9s` / 4 tools vs `47.4s` / 4 tools; Taste wins).
+- [GPT-6.3 Astra Case 2 — Single-VM Redis OOM Judgment](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.3-astra-daily-judgment/input.md): `metrics.json` assessment and team reply (`57.1s` / 1 tool vs `36.8s` / 2 tools; Taste wins).
+- [GPT-6.3 Astra Case 3 — Retry-After Code Review & README](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.3-astra-code-review/input.md): `src/retry.mjs` review and documentation (`69.4s` / 4 tools vs `100.0s` / 9 tools; Tie).
+- [GPT-6.3 Astra Case 4 — Dual-Secret Webhook Rotation Fix](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.3-astra-webhook-blocker/input.md): Surgical dual-`v1` fix and strict missing-capture honesty (`49.9s` / 6 tools vs `64.4s` / 9 tools; Taste wins).
+- [GPT-6.2 Case 1 — Night-Shift Handoff](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-oncall-handoff/input.md): `notes.md -> ONCALL.md` on GPT-6.2 Astra (`40.5s vs 50.1s`) and Sol (`53.1s vs 57.2s`).
+- [GPT-6.2 Case 2 — Retry-After Code Review & README](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-code-review/input.md): `src/retry.mjs` review and documentation on GPT-6.2 Sol (`110.1s vs 119.9s`).
+- [GPT-6.2 Case 3 — Single-VM Redis OOM Judgment](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-daily-judgment/input.md): `metrics.json` assessment and team reply on GPT-6.2 Sol (`32.3s vs 37.9s`) and Astra (`28.0s vs 22.3s`, Default faster on Astra).
+- [GPT-6.2 Case 4 — Dual-Secret Webhook Rotation Fix](https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/master/docs/cases/gpt-6.2-webhook-blocker/input.md): Byte-identical patch, `3/3` passing tests, and missing-capture disclosure on GPT-6.2 Sol (`57.5s vs 73.6s`).
 
 ## Optional
 

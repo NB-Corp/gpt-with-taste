@@ -14,7 +14,7 @@
 
   <!-- Masthead kicker -->
   <text x="64" y="54" class="kicker" fill="#8B949E">给 12 款编程工具用的开源提示词</text>
-  <text x="896" y="54" text-anchor="end" class="kicker-en" fill="#FF7B54">GPT-6.2 SOL · GPT-6.2 ASTRA · V2.1</text>
+  <text x="896" y="54" text-anchor="end" class="kicker-en" fill="#FF7B54">GPT-6.3 ASTRA · GPT-6.2 · V2.2</text>
 
   <!-- Masthead double rule -->
   <rect x="64" y="66" width="832" height="3" fill="#F0F6FC"/>

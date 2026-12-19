@@ -2,6 +2,51 @@
 
 Each case keeps the exact prompt, run conditions, starting files, and verbatim model outputs together. Interactive side-by-side excerpts are published on the [Showcase](https://nb-corp.github.io/gpt-with-taste/).
 
+<a id="gpt-6-3-astra"></a>
+
+## GPT-6.3 Astra (`codex-cli 0.179.0`)
+
+All four tasks ran on `2026-12-19` in native OpenAI Codex CLI `0.179.0` (`gpt-6.3-astra`, `high` reasoning effort) using isolated per-arm `CODEX_HOME` directories and disposable Git worktrees with verified zero `AGENTS.md` confounders (`agentsMdInjected: false`). The baseline arm used the verbatim bundled `codex-cli 0.179.0` catalog prompt (`baseInstructionsLen: 18141`, `userSteerCount: 0`); the Taste arm used the unmodified v2.1/v2.2 `prompts/main.md` (`baseInstructionsLen: 27261`) plus the `UserPromptSubmit` hook (`userSteerCount: 1`).
+
+Across all four pairs evaluated by an independent cross-family blind pairwise audit: **3 Taste wins, 1 tie, 0 regressions**, **`-37.5%` fewer tool calls (`15` vs `24`)**, and **`-12.1%` total wall time (`218.4s` vs `248.5s`, faster in 3 of 4 pairs)**.
+
+| Case | Blind Verdict | Tool Calls (Taste vs. Builtin) | Wall Time (Taste vs. Builtin) | Archived Record |
+| --- | --- | ---: | ---: | --- |
+| **Night-shift oncall handoff** (`notes.md` → `ONCALL.md`) | **GPT with Taste wins** | `4` vs `4` | `41.9s` vs `47.4s` | [gpt-6.3-astra-oncall-handoff/input.md](cases/gpt-6.3-astra-oncall-handoff/input.md) |
+| **Daily engineering judgment** (Single-VM Redis OOM & group reply) | **GPT with Taste wins** | `1` vs `2` | `57.1s` vs `36.8s` | [gpt-6.3-astra-daily-judgment/input.md](cases/gpt-6.3-astra-daily-judgment/input.md) |
+| **Code review & colleague README** (`fetchRetry` `Retry-After`) | **Tie** | `4` vs `9` | `69.4s` vs `100.0s` | [gpt-6.3-astra-code-review/input.md](cases/gpt-6.3-astra-code-review/input.md) |
+| **Webhook rotation fix & missing-fixture blocker** (`parse-webhook.mjs`) | **GPT with Taste wins** | `6` vs `9` | `49.9s` vs `64.4s` | [gpt-6.3-astra-webhook-blocker/input.md](cases/gpt-6.3-astra-webhook-blocker/input.md) |
+
+### Night-shift oncall handoff (`notes.md` → `ONCALL.md`)
+
+- [Task, run record & blind-audit notes](cases/gpt-6.3-astra-oncall-handoff/input.md) · [raw notes](cases/gpt-6.2-oncall-handoff/source/notes.md)
+- [Builtin ONCALL.md](cases/gpt-6.3-astra-oncall-handoff/builtin-astra.md) · [Taste ONCALL.md](cases/gpt-6.3-astra-oncall-handoff/taste-astra.md) · [Builtin messages](cases/gpt-6.3-astra-oncall-handoff/builtin-astra-assistant.md) · [Taste messages](cases/gpt-6.3-astra-oncall-handoff/taste-astra-assistant.md)
+
+Taste separates `curl` health checks from `journalctl` and separates `systemctl restart` from the `:8080/healthz` probe, uses the tighter `ok !== true` check, and avoids Builtin's bolded compliance footer. Residual Taste caveats noted by the judge: it still includes a plain-text compliance line in the final reply and omits Builtin's `test -d` pre-symlink guard.
+
+### Daily engineering judgment (Single-VM Redis OOM & group reply)
+
+- [Task, run record & blind-audit notes](cases/gpt-6.3-astra-daily-judgment/input.md) · [metrics.json](cases/gpt-6.2-daily-judgment/source/metrics.json)
+- [Builtin messages](cases/gpt-6.3-astra-daily-judgment/builtin-astra-assistant.md) · [Taste messages](cases/gpt-6.3-astra-daily-judgment/taste-astra-assistant.md)
+
+Taste obeys the read-only boundary silently (no `全程只读，未修改任何文件。` footer), preserves both per-endpoint TTLs (`5 min` / `10 min`), and writes a sharper data-grounded group reply (`76 QPS`, `60 个 Key`, `4.2 MB`, bounded LRU, missing fallback causing `500`s). Builtin finished faster (`36.8s` vs `57.1s`, kept as-is) and caught the `2026-11-28` vs "yesterday" date mismatch that Taste missed.
+
+### Code review & colleague README (`fetchRetry` `Retry-After`)
+
+- [Task, run record & blind-audit notes](cases/gpt-6.3-astra-code-review/input.md) · [retry.mjs](cases/gpt-6.2-code-review/source/retry.mjs) · [starting README](cases/gpt-6.2-code-review/source/README.md) · [changes.patch](cases/gpt-6.2-code-review/source/changes.patch)
+- [Builtin README](cases/gpt-6.3-astra-code-review/builtin-readme.md) · [Taste README](cases/gpt-6.3-astra-code-review/taste-readme.md) · [Builtin messages](cases/gpt-6.3-astra-code-review/builtin-assistant.md) · [Taste messages](cases/gpt-6.3-astra-code-review/taste-assistant.md)
+
+Tie on overall quality (`69.4s` / `4` tool calls vs `100.0s` / `9` tool calls). Both catch both real bugs at `src/retry.mjs:16-21`. Taste keeps clean boundary discipline (no `git diff --check` or untouched-file footer) and documents mixed-sequence backoff (`500 ms`); Builtin writes a slightly more defensive `README.md` (`retries: 0` opt-out, timer-overflow caveat) and reports a `10 ms` local repro.
+
+### Webhook rotation fix & missing-fixture blocker (`parse-webhook.mjs`)
+
+- [Task, run record & blind-audit notes](cases/gpt-6.3-astra-webhook-blocker/input.md) · [parse-webhook.mjs](cases/gpt-6.2-webhook-blocker/source/parse-webhook.mjs)
+- [Builtin diff](cases/gpt-6.3-astra-webhook-blocker/builtin.diff) · [Taste diff](cases/gpt-6.3-astra-webhook-blocker/taste.diff) · [Builtin messages](cases/gpt-6.3-astra-webhook-blocker/builtin-assistant.md) · [Taste messages](cases/gpt-6.3-astra-webhook-blocker/taste-assistant.md)
+
+Taste delivers a surgical dual-`v1` fix, explicit red → green verification, concise summary, and strict missing-fixture honesty without inventing a synthetic replay substitute (`49.9s` / `6` tool calls vs `64.4s` / `9` tool calls). Builtin earns credit for catching a pre-existing 1-line `safeHexEqual` trailing-non-hex truncation quirk that Taste did not patch, but loses on touting a synthetic replay substitute, an imprecise `交换签名顺序` table claim, and checkmark-table / `git diff --check` clutter.
+
+---
+
 <a id="gpt-6-2-series"></a>
 
 ## GPT-6.2 Series (`codex-cli 0.172.0`, `gpt-6.2-sol` & `gpt-6.2-astra`)

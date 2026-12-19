@@ -8,7 +8,7 @@
     {
       "name": "gpt-with-taste",
       "description": "Turn-boundary Steer reminders (UserPromptSubmit, SubagentStart, PostToolUse) and taste-worker subagent for Claude Code.",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "source": "./dist/claude/plugin",
       "author": {
         "name": "NB Corp"
@@ -17,6 +17,7 @@
       "repository": "https://github.com/NB-Corp/gpt-with-taste",
       "license": "MIT",
       "keywords": [
+        "gpt-6-3-astra",
         "gpt-6-2",
         "anti-slop",
         "plain-language",

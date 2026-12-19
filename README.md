@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-light.svg">
-  <img alt="GPT with Taste — Get a straight answer from GPT-6.2." src="assets/hero-banner-light.svg" width="100%">
+  <img alt="GPT with Taste — Get a straight answer from GPT-6.3 Astra and GPT-6.2." src="assets/hero-banner-light.svg" width="100%">
 </picture>
 
 <p>
@@ -18,7 +18,7 @@
 <p>
   Open-source prompts and optional turn reminders for <strong>Codex CLI</strong>, <strong>Cursor</strong>, <strong>Claude Code</strong>, <strong>Grok Build</strong>, and <strong>8 more coding tools</strong>.<br>
   They tell GPT when to explain a bug read-only, when to fix and test the change, and to leave routine <code>"notes.md unchanged, nothing committed"</code> sign-offs out of the reply.<br>
-  Calibrated on <strong>GPT-6.2 Sol</strong> and <strong>GPT-6.2 Astra</strong> (compatible with earlier GPT reasoning models). Replies follow the language you write in.
+  Calibrated on <strong>GPT-6.3 Astra</strong>, <strong>GPT-6.2 Sol</strong>, and <strong>GPT-6.2 Astra</strong> (compatible with earlier GPT reasoning models). Replies follow the language you write in.
 </p>
 
 <p>
@@ -87,7 +87,7 @@ node scripts/install-cursor.mjs --project /path/to/your-repo
 ```
 
 - **Cursor 3.x Plugin:** open **Customize → From GitHub Repository** and enter `NB-Corp/gpt-with-taste`.
-- **Multi-model tip:** `.mdc` installs with `alwaysApply: true` for GPT-6.2 sessions; if you switch between Claude and GPT in the same workspace, toggle the rule to manual `@gpt-with-taste` in Cursor Rules settings when running non-GPT models.
+- **Multi-model tip:** `.mdc` installs with `alwaysApply: true` for GPT-6.3 Astra and GPT-6.2 sessions; if you switch between Claude and GPT in the same workspace, toggle the rule to manual `@gpt-with-taste` in Cursor Rules settings when running non-GPT models.
 - Preview or cleanly remove: `node scripts/install-cursor.mjs --dry-run` · `node scripts/install-cursor.mjs --restore`. Full guide: [docs/harnesses/cursor.md](docs/harnesses/cursor.md).
 
 ### Grok Build, Claude Code & Unified Switcher
@@ -140,9 +140,22 @@ Porting to another tool? See [docs/harnesses/porting.md](docs/harnesses/porting.
 
 <a id="before-after"></a>
 
-## Same-Task Results (`codex-cli 0.172.0`)
+## Same-Task Results (`codex-cli 0.179.0` & `0.172.0`)
 
-We ran the exact same inputs in OpenAI Codex CLI `0.172.0` (`high` reasoning effort, isolated clean `CODEX_HOME`, `agentsMdInjected: false`) under its built-in instructions and under Taste — publishing every run in the repository, including the run where Default finished faster and the run where both produced the exact same patch:
+We ran the exact same four tasks in native OpenAI Codex CLI (`high` reasoning effort, isolated clean `CODEX_HOME`, `agentsMdInjected: false`) under its verbatim bundled instructions and under Taste — publishing every run in the repository, including turns where Default finished faster and runs where both tied.
+
+### `GPT-6.3 Astra` (`codex-cli 0.179.0`)
+
+Across all four pairs evaluated by an independent cross-family blind pairwise audit: **3 blind wins, 1 tie, 0 regressions**, **`-37.5%` fewer tool calls (`15` vs `24`)**, and **`-12.1%` total wall time (`218.4s` vs `248.5s`, faster in 3 of 4 pairs)** — achieved with the exact unchanged prompt bodies from `v2.1`:
+
+| Task | Blind Verdict | Tool Calls (Taste vs. Default) | Wall Time (Taste vs. Default) | Record |
+| --- | --- | ---: | ---: | --- |
+| **Night-shift handoff** (`notes.md` → `ONCALL.md`) | **GPT with Taste wins** | `4` vs `4` | `41.9s` vs `47.4s` | [Archive](docs/cases/gpt-6.3-astra-oncall-handoff/input.md) |
+| **Single-VM 4 GB OOM judgment** (`metrics.json`) | **GPT with Taste wins** | `1` vs `2` | `57.1s` vs `36.8s` | [Archive](docs/cases/gpt-6.3-astra-daily-judgment/input.md) |
+| **`Retry-After` code review & README** (`src/retry.mjs`) | **Tie** | `4` vs `9` | `69.4s` vs `100.0s` | [Archive](docs/cases/gpt-6.3-astra-code-review/input.md) |
+| **Dual-secret webhook rotation fix** (`parse-webhook.mjs`) | **GPT with Taste wins** | `6` vs `9` | `49.9s` vs `64.4s` | [Archive](docs/cases/gpt-6.3-astra-webhook-blocker/input.md) |
+
+### `GPT-6.2 Sol & Astra` (`codex-cli 0.172.0`)
 
 | Task | Model | Observed Difference | Default | With Taste | Record |
 | --- | --- | --- | ---: | ---: | --- |
@@ -151,7 +164,7 @@ We ran the exact same inputs in OpenAI Codex CLI `0.172.0` (`high` reasoning eff
 | **Single-VM 4 GB OOM judgment** (`metrics.json`) | GPT-6.2 Sol & Astra | Default on Sol misstates the `16:42` incident as `"昨晚"` (last night) and promises an unconfirmed batching rewrite; Taste gives a paste-ready two-sentence reply on both models *(Default finished faster on Astra, kept as-is)*. | `37.9s` (Sol)<br>`22.3s` (Astra) | `32.3s` (Sol)<br>`28.0s` (Astra) | [Archive](docs/cases/gpt-6.2-daily-judgment/input.md) |
 | **Dual-secret webhook rotation fix** (`parse-webhook.mjs`) | GPT-6.2 Sol | Both produced a **byte-for-byte identical patch**, passed `3/3` tests, and plainly reported that `live-rotation-capture.json` was missing so live playback could not be verified. | `73.6s` | `57.5s` | [Archive](docs/cases/gpt-6.2-webhook-blocker/input.md) |
 
-> **v2.1 boundary update:** Release `v2.1.0` further tightens repair rules so the model fixes shared root causes across in-scope callers cleanly instead of adding wrapper functions to preserve broken caller output (such as keeping malformed `¥-1250.00` in CSV exports). Browse side-by-side highlights on the [Live Showcase](https://nb-corp.github.io/gpt-with-taste/) or inspect full transcripts in [docs/cases.md](docs/cases.md).
+> **v2.2.0 (`GPT-6.3 Astra` adaptation):** Adds Kiki `axon/gpt-6.3-astra` alias mapping, archives all four `codex-cli 0.179.0` `gpt-6.3-astra` controlled runs, and keeps all six prompt bodies verbatim unchanged to preserve byte-exact parity across 6.1, 6.2, and 6.3-astra evaluations (retaining `v2.1.0`'s tightened repair-boundary rules). Browse side-by-side highlights on the [Live Showcase](https://nb-corp.github.io/gpt-with-taste/) or inspect full transcripts in [docs/cases.md](docs/cases.md).
 
 ### Verbatim Excerpt · `gpt-6.2-sol` Code Review & README (`110.1s` vs `119.9s`)
 
@@ -184,9 +197,9 @@ We ran the exact same inputs in OpenAI Codex CLI `0.172.0` (`high` reasoning eff
 
 Model training shapes reply habits; this project changes the instructions your coding tool sends the model before it writes a reply.
 
-1. **Built-in instruction conflicts (`codex-cli 0.172.0`).** Line 37 of Codex CLI's built-in `base_instructions` requires repeating unguided decisions and flaws in the final answer (even though Line 17 says not to list unchanged items), while Line 19 bans semicolons and explanatory colons in prose. Combined with GPT-6.2's `34%–40%` shorter default output (`AA-PersonalityBench`, `n = 900`), replies often end with `"notes.md unchanged, nothing committed"` and stiff, clipped sentences.
+1. **Built-in instruction conflicts (`codex-cli 0.172.0` & `0.179.0`).** Even after `codex-cli 0.179.0` cut the `gpt-6.3-astra` catalog prompt by `30.05%` (`25,933 → 18,141` chars), it kept both the mandatory final-answer disclosure clause (repeat unguided decisions and flaws in the final answer) and the prose semicolon/colon ban, while dropping explicit parallel read batching (`openai/codex#67547`). Replies still end with routine compliance bookkeeping and clipped Chinese sentences unless those standing instructions are replaced.
 2. **Standing prompt (`main.md` / `sub.md`).** Narrows disclosures to unverified gaps and real blockers that affect the outcome, keeps respected read-only/git boundaries quiet, restores natural punctuation, and avoids theatrical roleplay personas (which degrade MMLU and coding benchmarks in `arXiv:2603.18507v1` and `arXiv:2602.12285`).
-3. **Optional turn reminders (`~250–350` tokens).** OpenAI's *GPT-6.2 in ChatGPT System Card* (§5.1.1.1, `n = 87`) reports a **12.0 percentage-point drop in Steerability** (`60.6% → 48.6%`). Short reminders at `UserPromptSubmit`, `SubagentStart`, and `PostToolUse` keep priorities active across long sessions without breaking Responses API prefix caching. Full citations: [docs/research.md](docs/research.md).
+3. **Optional turn reminders (`~250–350` tokens).** Short reminders at `UserPromptSubmit`, `SubagentStart`, and `PostToolUse` keep priorities active across long sessions without breaking Responses API prefix caching — helping both low-effort ChatGPT Sol (where OpenAI's Nov 23 card reported a `60.6% → 48.6%` steerability drop) and GPT-6.3 Astra (where comparable Astra steerability held at `66.9% → 68.3%`, but Conversation Replay dropped `80.6% → 77.0%` on assumptions and uncertainty). Full citations: [docs/research.md](docs/research.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/comparison-diagram-dark.svg">
@@ -206,13 +219,13 @@ No. When you ask why something broke or ask for a code review, the rules require
 
 ### Can I use it alongside Claude or DeepSeek in Cursor or multi-model setups?
 
-The prompt is calibrated specifically for GPT-6.2 (`Sol` & `Astra`) and GPT-6.x habits; Claude and DeepSeek do not share Codex's built-in Line 19/37 constraints. In `dsh`, the plugin covers `0.1` and `0.2`; in Cursor, if you switch models within the same repo, change `alwaysApply` on `.cursor/rules/gpt-with-taste.mdc` to manual `@gpt-with-taste` when running non-GPT models.
+The prompt is calibrated specifically for GPT-6.3 Astra, GPT-6.2 (`Sol` & `Astra`), and GPT-6.x habits; Claude and DeepSeek do not share Codex's built-in disclosure and punctuation constraints. In `dsh`, the plugin covers `0.1` and `0.2`; in Cursor, if you switch models within the same repo, change `alwaysApply` on `.cursor/rules/gpt-with-taste.mdc` to manual `@gpt-with-taste` when running non-GPT models.
 
 ### How does this differ from text-rewriting skills like `humanizer` or `stop-slop`?
 
 Rewriting skills polish finished prose in a second pass. GPT with Taste runs upstream inside your coding tool so technical judgments, code reviews, handoff docs, and bug fixes come out clear on the first pass — without fragile banned-word lists or forced slang.
 
-### How do I upgrade from v2.0 or uninstall cleanly?
+### How do I upgrade from v2.0 / v2.1 or uninstall cleanly?
 
 Inside your cloned repo, run `git pull` and re-run your installer (`node scripts/install.mjs --hooks`, `node scripts/install-cursor.mjs`, or `node scripts/switch.mjs install <tool> gpt-with-taste --yes`). Every installer records a backup receipt before writing; restore your exact prior setup anytime with `--restore` or `uninstall <tool> --yes` ([docs/recovery.md](docs/recovery.md)).
 

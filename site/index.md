@@ -1,11 +1,11 @@
-# GPT with Taste v2.1.0 — Get a straight answer from GPT-6.2
+# GPT with Taste v2.2.0 — Get a straight answer from GPT-6.3 Astra & GPT-6.2
 
 - **Canonical URL**: https://nb-corp.github.io/gpt-with-taste/
 - **Chinese Edition**: https://nb-corp.github.io/gpt-with-taste/zh/
 - **Repository**: https://github.com/NB-Corp/gpt-with-taste
 - **License**: MIT · **Runtime**: Node.js 22+ (zero npm runtime dependencies)
 
-Open-source prompts for Codex, Cursor, Claude Code, Grok Build, and 8 more coding tools. They tell GPT when to explain a bug, when to fix and test the change, and to leave routine "notes.md unchanged, nothing committed" sign-offs out of the reply.
+Open-source prompts for Codex, Cursor, Claude Code, Grok Build, and 8 more coding tools. Calibrated on GPT-6.3 Astra and GPT-6.2 Sol/Astra, they tell GPT when to explain a bug, when to fix and test the change, and to leave routine "notes.md unchanged, nothing committed" sign-offs out of the reply.
 
 ---
 
@@ -29,7 +29,7 @@ Open-source prompts for Codex, Cursor, Claude Code, Grok Build, and 8 more codin
 
 ## 2. What does it change?
 
-Training shapes how a model replies; this project changes the instructions your coding tool sends it. In Codex CLI (0.172.0), built-in line 37 tells the model to repeat disclosures about unguided decisions and flaws in the final answer (even though line 17 says not to list unchanged items), while line 19 restricts semicolons and explanatory colons in prose. In day-to-day work, that combination produces routine "notes.md unchanged, nothing committed" tails and clipped, unnatural sentences.
+Training shapes how a model replies; this project changes the instructions your coding tool sends it. In Codex CLI (`0.172.0` and `0.179.0` for `gpt-6.3-astra`), the built-in instructions keep telling the model to repeat disclosures about unguided decisions and flaws in the final answer and keep restricting semicolons and explanatory colons in prose — even after `0.179.0` trimmed the `gpt-6.3-astra` template by 30% (`25,933 → 18,141` chars) and dropped explicit parallel read batching. In day-to-day work, that combination produces routine "notes.md unchanged, nothing committed" tails and clipped, unnatural sentences.
 
 Taste gives you two optional layers: a standing prompt that asks GPT to lead with the conclusion, stay read-only when asked to explain, verify actual fixes, and report only real gaps or blockers; plus an optional reminder hook when you send a message or spawn a subagent so those priorities hold over longer sessions. Unlike post-hoc text rewriters, these instructions apply before the reply is written.
 
@@ -43,7 +43,20 @@ Taste gives you two optional layers: a standing prompt that asks GPT to lead wit
 
 ## 3. What changed on the same tasks?
 
-We ran the exact same inputs in the same version of Codex CLI (0.172.0, high reasoning effort, isolated clean config, no AGENTS.md) under its default instructions and under Taste — including the run where Default finished faster and the run where both produced the exact same code patch:
+We ran the exact same four tasks in native Codex CLI (`high` reasoning effort, isolated clean config, no AGENTS.md) under its verbatim default instructions and under Taste — including turns where Default finished faster and runs where both tied.
+
+### GPT-6.3 Astra (`codex-cli 0.179.0`)
+
+Across all four pairs in an independent cross-family blind audit: **3 blind wins, 1 tie, 0 regressions**, **`-37.5%` fewer tool calls (`15` vs `24`)**, and **`-12.1%` total wall time (`218.4s` vs `248.5s`, faster in 3 of 4 pairs)** using the exact unchanged v2.1/v2.2 prompt bodies:
+
+| Task | Blind verdict | Tool calls (Taste vs. Default) | Wall time (Taste vs. Default) | Record |
+| --- | --- | ---: | ---: | --- |
+| Night-shift handoff (`notes.md -> ONCALL.md`) | GPT with Taste wins | 4 vs 4 | 41.9s vs 47.4s | [Record](https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.3-astra-oncall-handoff) |
+| Single-VM Redis OOM judgment (`metrics.json`) | GPT with Taste wins | 1 vs 2 | 57.1s vs 36.8s | [Record](https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.3-astra-daily-judgment) |
+| `Retry-After` code review & README (`src/retry.mjs`) | Tie | 4 vs 9 | 69.4s vs 100.0s | [Record](https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.3-astra-code-review) |
+| Dual-secret webhook rotation fix (`parse-webhook.mjs`) | GPT with Taste wins | 6 vs 9 | 49.9s vs 64.4s | [Record](https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.3-astra-webhook-blocker) |
+
+### GPT-6.2 Sol & Astra (`codex-cli 0.172.0`)
 
 | Task | Model | Observed difference | Default | With Taste | Record |
 | --- | --- | --- | ---: | ---: | --- |
@@ -52,7 +65,7 @@ We ran the exact same inputs in the same version of Codex CLI (0.172.0, high rea
 | Single-VM Redis OOM judgment (`metrics.json`) | GPT-6.2 Sol & Astra | Default on Sol misstates the `16:42` incident as "last night" and promises an unconfirmed batching rewrite; Taste delivers a paste-ready two-sentence reply on both models (Default finished faster on the Astra run, kept as-is). | 37.9s (Sol) / 22.3s (Astra) | 32.3s (Sol) / 28.0s (Astra) | [Record](https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.2-daily-judgment) |
 | Dual-secret webhook rotation fix (`parse-webhook.mjs`) | GPT-6.2 Sol | Both produced a byte-for-byte identical patch, passed `3/3` tests, and reported that `live-rotation-capture.json` was missing so live playback could not be verified. | 73.6s | 57.5s | [Record](https://github.com/NB-Corp/gpt-with-taste/tree/master/docs/cases/gpt-6.2-webhook-blocker) |
 
-Note: Release v2.1 further tightens repair boundaries so the model fixes shared root causes instead of inventing wrapper functions to preserve broken caller output (such as keeping malformed `¥-1250.00` in CSV exports). Full archive index: https://github.com/NB-Corp/gpt-with-taste/blob/master/docs/cases.md.
+Note: Release v2.2.0 adds Kiki `axon/gpt-6.3-astra` alias mapping, archives all four `codex-cli 0.179.0` `gpt-6.3-astra` runs, and keeps all six prompt bodies verbatim unchanged (retaining v2.1's tightened repair-boundary rules). Full archive index: https://github.com/NB-Corp/gpt-with-taste/blob/master/docs/cases.md.
 
 ---
 
@@ -104,12 +117,12 @@ GitHub Copilot users: if your repository has no custom instructions yet, copy `d
 1. **What happens when a file or test fixture is missing?**
    In the webhook rotation test above, Default and Taste produced the exact same code patch, and both explicitly stated that `fixtures/live-rotation-capture.json` was missing so a live capture could not be verified. The prompt cuts routine "untouched file" recitals, not missing-verification warnings.
 2. **Can I use it with DeepSeek or Claude?**
-   Yes — the repository includes integrations for DeepSeek Harness (dsh 0.1 and 0.2) and Claude Code in the installer above. If you switch to Claude or other models in Cursor, you can toggle `alwaysApply` off in the generated `.mdc` frontmatter. Note that the controlled comparisons on this page were run on GPT-6.2 Sol and Astra, and do not measure DeepSeek or Claude model behavior.
+   Yes — the repository includes integrations for DeepSeek Harness (dsh 0.1 and 0.2) and Claude Code in the installer above. If you switch to Claude or other models in Cursor, you can toggle `alwaysApply` off in the generated `.mdc` frontmatter. Note that the controlled comparisons on this page were run on GPT-6.3 Astra and GPT-6.2 Sol/Astra, and do not measure DeepSeek or Claude model behavior.
 3. **Isn't this tone baked in during model training?**
    Training shapes the model's default habits, and prompts cannot alter model weights. However, coding tools prepend their own built-in instructions on every turn — such as Codex's rule to repeat unguided decisions in the final answer. Our four archived comparisons held the model and inputs constant and changed only those instructions, showing how much of the clutter comes from tool-level rules.
-4. **Already installed — how do I check for updates or upgrade to v2.1?**
-   Release v2.1 refines repair-boundary rules and adds Cursor, Grok Build, and dsh 0.2 support. From your original checkout folder, run `node scripts/check-updates.mjs` to compare against the latest GitHub release, pull with `git pull --ff-only`, rerun your install command (keep `--hooks` if you enabled reminders), and start a new session.
+4. **Already installed — how do I check for updates or upgrade to v2.2?**
+   Release v2.2 adds Kiki `axon/gpt-6.3-astra` mapping and archived `codex-cli 0.179.0` GPT-6.3 Astra evaluations while keeping all six prompt bodies byte-exact with v2.1. From your original checkout folder, run `node scripts/check-updates.mjs` to compare against the latest GitHub release, pull with `git pull --ff-only`, rerun your install command (keep `--hooks` if you enabled reminders), and start a new session.
 
 ---
 
-MIT License · [GitHub](https://github.com/NB-Corp/gpt-with-taste) · Community friend link: [Linux DO](https://linux.do/) · GPT with Taste v2.1.0
+MIT License · [GitHub](https://github.com/NB-Corp/gpt-with-taste) · Community friend link: [Linux DO](https://linux.do/) · GPT with Taste v2.2.0

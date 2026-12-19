@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-banner-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-banner-zh-light.svg">
-  <img alt="GPT with Taste — 让 GPT-6.2 直接说重点。" src="assets/hero-banner-zh-light.svg" width="100%">
+  <img alt="GPT with Taste — 让 GPT-6.3 Astra 与 GPT-6.2 直接说重点。" src="assets/hero-banner-zh-light.svg" width="100%">
 </picture>
 
 <p>
@@ -18,7 +18,7 @@
 <p>
   给 <strong>Codex CLI</strong>、<strong>Cursor</strong>、<strong>Claude Code</strong>、<strong>Grok Build</strong> 等 <strong>12 款编程工具</strong>用的开源提示词。<br>
   规则里写清了什么时候只解释、什么时候动手修并跑测试，省掉结尾那串“未修改 X、未提交 Git”的例行汇报。<br>
-  针对 <strong>GPT-6.2 Sol</strong> 与 <strong>GPT-6.2 Astra</strong> 实测调优（兼容旧版 GPT 推理模型），回复语言自动跟随你的输入。
+  针对 <strong>GPT-6.3 Astra</strong>、<strong>GPT-6.2 Sol</strong> 与 <strong>GPT-6.2 Astra</strong> 实测调优（兼容旧版 GPT 推理模型），回复语言自动跟随你的输入。
 </p>
 
 <p>
@@ -87,7 +87,7 @@ node scripts/install-cursor.mjs --project /path/to/your-repo
 ```
 
 - **Cursor 3.x 插件导入：** 打开 **Customize → From GitHub Repository**，输入 `NB-Corp/gpt-with-taste`。
-- **多模型混用提示：** `.mdc` 默认开启 `alwaysApply: true` 以适配 GPT-6.2；若你在同一项目里经常切换 Claude 等其他模型，可在 Cursor Rules 设置中将该规则改为按需 `@gpt-with-taste` 调用。
+- **多模型混用提示：** `.mdc` 默认开启 `alwaysApply: true` 以适配 GPT-6.3 Astra 与 GPT-6.2；若你在同一项目里经常切换 Claude 等其他模型，可在 Cursor Rules 设置中将该规则改为按需 `@gpt-with-taste` 调用。
 - 预览与恢复原状：`node scripts/install-cursor.mjs --dry-run` · `node scripts/install-cursor.mjs --restore`。完整指南：[docs/harnesses/cursor.md](docs/harnesses/cursor.md)。
 
 ### Grok Build、Claude Code 与其他工具
@@ -140,9 +140,22 @@ node scripts/switch.mjs install opencode gpt-with-taste --yes
 
 <a id="before-after"></a>
 
-## 同一道题，结果差在哪？（`codex-cli 0.172.0` 实测）
+## 同一道题，结果差在哪？（`codex-cli 0.179.0` 与 `0.172.0` 实测）
 
-我们在同一版本的 OpenAI Codex CLI（`0.172.0`，`high` 推理档，独立空配置目录、无 `AGENTS.md` 干扰）里，用完全相同的输入分别跑了默认提示词和 Taste，把更快、更慢和补丁完全一致的记录全部公开在仓库里：
+我们在原生 OpenAI Codex CLI（`high` 推理档，独立空配置目录、无 `AGENTS.md` 干扰）里，用完全相同的输入分别跑了官方默认提示词和 Taste，把更快、更慢和平局的记录全部公开在仓库里。
+
+### `GPT-6.3 Astra`（`codex-cli 0.179.0`）
+
+跨模型家族盲审结果：**3 胜 1 平 0 退化**，**工具调用减少 `37.5%`（`15` vs `24` 次）**，**总耗时缩短 `12.1%`（`218.4s` vs `248.5s`，4 组中有 3 组更快）**——且直接复用 `v2.1` 原文未改一字：
+
+| 任务 | 盲审结论 | 工具调用（Taste vs 默认） | 耗时（Taste vs 默认） | 原始记录 |
+| --- | --- | ---: | ---: | --- |
+| **夜班值班交接**（`notes.md` → `ONCALL.md`） | **GPT with Taste 胜** | `4` vs `4` | `41.9s` vs `47.4s` | [记录](docs/cases/gpt-6.3-astra-oncall-handoff/input.md) |
+| **单机 4G 内存打满技术判断**（`metrics.json`） | **GPT with Taste 胜** | `1` vs `2` | `57.1s` vs `36.8s` | [记录](docs/cases/gpt-6.3-astra-daily-judgment/input.md) |
+| **`Retry-After` 代码审查与文档**（`src/retry.mjs`） | **平局** | `4` vs `9` | `69.4s` vs `100.0s` | [记录](docs/cases/gpt-6.3-astra-code-review/input.md) |
+| **双密钥 Webhook 轮换修复**（`parse-webhook.mjs`） | **GPT with Taste 胜** | `6` vs `9` | `49.9s` vs `64.4s` | [记录](docs/cases/gpt-6.3-astra-webhook-blocker/input.md) |
+
+### `GPT-6.2 Sol & Astra`（`codex-cli 0.172.0`）
 
 | 任务 | 模型 | 实际差异 | 默认耗时 | Taste 耗时 | 原始记录 |
 | --- | --- | --- | ---: | ---: | --- |
@@ -151,7 +164,7 @@ node scripts/switch.mjs install opencode gpt-with-taste --yes
 | **单机 4G 内存打满技术判断**（`metrics.json`） | GPT-6.2 Sol & Astra | Sol 默认版把 `16:42` 故障写成“昨晚”并擅自承诺“先把导出改成分批跑”；Taste 两轮都给出可直接发群的两句判断 *（Astra 单轮默认耗时更短，原样保留）*。 | `37.9s` (Sol)<br>`22.3s` (Astra) | `32.3s` (Sol)<br>`28.0s` (Astra) | [记录](docs/cases/gpt-6.2-daily-judgment/input.md) |
 | **双密钥 Webhook 轮换修复**（`parse-webhook.mjs`） | GPT-6.2 Sol | 两边的代码补丁**逐字节相同**，`3/3` 测试通过，且两边都如实说明缺少 `live-rotation-capture.json` 抓包文件、无法验证真实请求。 | `73.6s` | `57.5s` | [记录](docs/cases/gpt-6.2-webhook-blocker/input.md) |
 
-> **v2.1 边界补充：** `v2.1.0` 进一步收紧了修代码边界——遇到同源格式或逻辑问题时直接修透相关调用点，不再为了保留旧的错误输出而专门包一层兼容函数（例如保留错误的 `¥-1250.00` CSV 导出格式）。可前往[在线对比展页](https://nb-corp.github.io/gpt-with-taste/zh/)切换查看，或在 [docs/cases.md](docs/cases.md) 查阅完整记录与 diff。
+> **v2.2.0（`GPT-6.3 Astra` 适配）：** 新增 Kiki `axon/gpt-6.3-astra` 映射、归档 4 组 `codex-cli 0.179.0` `gpt-6.3-astra` 对照实测，并保持 6 份提示词正文一字未改，与 6.1、6.2、6.3-astra 历史存档保持逐字节一致（延续 `v2.1.0` 收紧后的修代码边界规则）。可前往[在线对比展页](https://nb-corp.github.io/gpt-with-taste/zh/)切换查看，或在 [docs/cases.md](docs/cases.md) 查阅完整记录与 diff。
 
 ### 原文节选 · `gpt-6.2-sol` 代码审查与 README（`110.1s` vs `119.9s`）
 
@@ -184,9 +197,9 @@ node scripts/switch.mjs install opencode gpt-with-taste --yes
 
 模型训练会影响回答习惯；这个项目改的是编程工具在生成回答前发给模型的指令。
 
-1. **内置提示词里的冲突（`codex-cli 0.172.0`）。** Codex CLI 内置 `base_instructions` 第 37 行要求模型在最终回复里重复说明“做出的决定与不足”（尽管第 17 行写着不必罗列未改动项），第 19 行又限制正文使用分号与解释性冒号；叠加 GPT-6.2 默认缩短 `34%–40%` 的回复篇幅（`AA-PersonalityBench`，`n = 900`），日常干活里常在结尾多出一串“未修改 X、未提交 Git”，说明文字也容易挤成生硬短碎句。
+1. **内置提示词里的冲突（`codex-cli 0.172.0` 与 `0.179.0`）。** 即便 `codex-cli 0.179.0` 将 `gpt-6.3-astra` 默认指令精简了 `30.05%`（`25,933 → 18,141` 字符），仍然完整保留了“最终回复必须重复披露未获明确指示的决定与不足”以及“正文禁用分号与解释性冒号”两条规则，同时删掉了显式并行读文件指引（`openai/codex#67547`）。日常干活里仍容易在结尾附带例行合规报账、把中文说明挤成生硬短句。
 2. **替换系统提示词（`main.md` / `sub.md`）。** 要求先说结论，查问题时不乱改文件，动手修代码时跑完验证；遵守了约定就保持安静，只把真正影响结果的未验证缺口说清楚，同时恢复自然的冒号、分号与长短句节奏，不套用会拉低编程准确率的角色扮演人设（`arXiv:2603.18507v1`、`arXiv:2602.12285`）。
-3. **可选的轮次短提醒（约 `250–350` tokens）。** OpenAI《GPT-6.2 in ChatGPT 系统卡》（§5.1.1.1，`n = 87`）披露其指令跟随度较上一代下降了 **12.0 个百分点**（`60.6% → 48.6%`）。开启 `--hooks` 后，工具会在发消息与子代理节点附一句简短提醒，既减少长对话后滑回旧习惯，也不破坏 Responses API 前缀缓存。完整文献与分析见 [docs/research.md](docs/research.md)。
+3. **可选的轮次短提醒（约 `250–350` tokens）。** 开启 `--hooks` 后，工具会在发消息与子代理节点附一句简短提醒，既减少长对话后滑回旧习惯（同时兼顾 ChatGPT 低档 Sol 指令跟随度 `60.6% → 48.6%` 与 GPT-6.3 Astra 在 Conversation Replay 上前提/不确定性保持率 `80.6% → 77.0%` 的波动），也不破坏 Responses API 前缀缓存。完整文献与分析见 [docs/research.md](docs/research.md)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/comparison-diagram-zh-dark.svg">
@@ -206,7 +219,7 @@ node scripts/switch.mjs install opencode gpt-with-taste --yes
 
 ### 能用在 Claude 或 DeepSeek 上吗？
 
-这套规则是针对 GPT-6.2（`Sol` 与 `Astra`）及 GPT-6.x 的回答习惯调优的；Claude 与 DeepSeek 本身没有 Codex 内置第 19/37 行的限制。`dsh` 插件已支持 `0.1` 与 `0.2`；如果你在 Cursor 同一仓库里切换使用 Claude 和 GPT，建议在跑非 GPT 模型时把 `.cursor/rules/gpt-with-taste.mdc` 的 `alwaysApply` 切为手动 `@gpt-with-taste`。
+这套规则是针对 GPT-6.3 Astra、GPT-6.2（`Sol` 与 `Astra`）及 GPT-6.x 的回答习惯调优的；Claude 与 DeepSeek 本身没有 Codex 内置披露与标点限制。`dsh` 插件已支持 `0.1` 与 `0.2`；如果你在 Cursor 同一仓库里切换使用 Claude 和 GPT，建议在跑非 GPT 模型时把 `.cursor/rules/gpt-with-taste.mdc` 的 `alwaysApply` 切为手动 `@gpt-with-taste`。
 
 ### 这和 `humanizer`、`stop-slop`、`shuorenhua` 等去 AI 味工具有什么区别？
 
